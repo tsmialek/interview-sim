@@ -177,7 +177,21 @@ Artifact = Annotated[
 artifact_adapter = TypeAdapter(Artifact)
 
 
-class RunResults(BaseModel):
+class MetricsCounts(BaseModel):
+    ref_chars: int
+    char_errors: int
+    ref_words: int
+    word_errors: int
+    terms_known: int
+    hits_known: int
+    form_hits_known: int
+    terms_hidden: int
+    hits_hidden: int
+    form_hits_hidden: int
+    false_replacements: int
+
+
+class RunResults(MetricsCounts):
     """Raw counts for one recording in one run, used to compute the metrics.
 
     Counts are stored instead of ratios so results can be summed over
@@ -190,17 +204,6 @@ class RunResults(BaseModel):
 
     run_id: str
     rec_id: str
-    ref_chars: int
-    char_errors: int
-    ref_words: int
-    word_errors: int
-    terms_known: int
-    hits_known: int
-    form_hits_known: int
-    terms_hidden: int
-    hits_hidden: int
-    form_hits_hidden: int
-    false_replacements: int
     duration_s: float
 
 
@@ -234,7 +237,7 @@ class RunRepository(ABC):
         pass
 
     @abstractmethod
-    def get_artifact(self, run_id: str, rec_id: str) -> RunArtifact:
+    def get_artifact(self, run_id: str, rec_id: str) -> Artifact:
         pass
 
     @abstractmethod
@@ -258,7 +261,7 @@ class RunRepository(ABC):
         pass
 
     @abstractmethod
-    def get_results(self, run_id: str, rec_id: str | None) -> RunResults:
+    def get_results(self, run_id: str, rec_id: str | None = None) -> list[RunResults]:
         pass
 
     @abstractmethod
@@ -351,7 +354,7 @@ class ActiveRun:
         self.rec_ids.append(artifact.rec_id)
         self.logger.save_artifact(self.run_id, artifact)
 
-    def get_artifact(self, rec_id: str) -> RunArtifact:
+    def get_artifact(self, rec_id: str) -> Artifact:
         return self.logger.get_artifact(self.run_id, rec_id)
 
 

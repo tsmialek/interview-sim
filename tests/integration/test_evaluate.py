@@ -1,0 +1,71 @@
+import pytest
+
+from evaluate import evaluate_run
+from log_runs import FileRunRepository, TranscribeArtifact
+from project_data import ProjectRepository
+
+
+@pytest.fixture
+def evaluated_setup(tmp_path, make_data_dir, get_default_run):
+    """Run with two recordings: rec_201 (Jira, known) and rec_203 (Jenkins, hidden)."""
+    data_dir = make_data_dir()
+    transcripts = data_dir / "transcripts"
+    transcripts.joinpath("rec_201.txt").write_text(
+        "pracuję w {Jirze|Jira}", encoding="utf-8"
+    )
+    transcripts.joinpath("rec_203.txt").write_text(
+        "buduję na {Jenkinsie|Jenkins}", encoding="utf-8"
+    )
+    (data_dir / "hidden_terms.txt").write_text("Jenkins\n", encoding="utf-8")
+
+    run_repo = FileRunRepository(tmp_path / "runs")
+    run = get_default_run.model_copy(update={"rec_ids": ["rec_201", "rec_203"]})
+    run_repo.save_run(run)
+    (tmp_path / "runs" / run.run_id).mkdir()
+    for rec_id, text in [("rec_201", "pracuję w jirze"), ("rec_203", "buduję na dżenkinsie")]:
+        run_repo.save_artifact(
+            run.run_id,
+            TranscribeArtifact(rec_id=rec_id, final_text=text, words=[], transcribe_s=2.0),
+        )
+
+    return run, run_repo, ProjectRepository(data_dir)
+
+
+def test_evaluate_run_saves_one_row_per_recording(evaluated_setup):
+    run, run_repo, project_repo = evaluated_setup
+
+    evaluate_run(run.run_id, run_repo, project_repo)
+
+    saved = {result.rec_id: result for result in run_repo.get_results(run.run_id)}
+    assert set(saved) == {"rec_201", "rec_203"}
+    assert (saved["rec_201"].terms_known, saved["rec_201"].form_hits_known) == (1, 1)
+    assert (saved["rec_203"].terms_hidden, saved["rec_203"].hits_hidden) == (1, 0)
+    assert saved["rec_201"].word_errors == 0
+    assert saved["rec_201"].duration_s == 2.0
+
+
+def test_evaluate_run_twice_raises_and_keeps_rows(evaluated_setup):
+    run, run_repo, project_repo = evaluated_setup
+    evaluate_run(run.run_id, run_repo, project_repo)
+
+    with pytest.raises(ValueError, match="already evaluated"):
+        evaluate_run(run.run_id, run_repo, project_repo)
+    assert len(run_repo.get_results(run.run_id)) == 2
+
+
+def test_evaluate_run_missing_reference_saves_nothing(evaluated_setup):
+    run, run_repo, project_repo = evaluated_setup
+    (project_repo._transcripts_folder / "rec_203.txt").unlink()
+
+    with pytest.raises(ValueError, match="rec_203"):
+        evaluate_run(run.run_id, run_repo, project_repo)
+    assert run_repo.get_results(run.run_id) == []
+
+
+def test_evaluate_run_failed_run_raises(evaluated_setup):
+    run, run_repo, project_repo = evaluated_setup
+    failed = run.model_copy(update={"run_id": "failed", "status": "failed"})
+    run_repo.save_run(failed)
+
+    with pytest.raises(ValueError, match="status"):
+        evaluate_run("failed", run_repo, project_repo)
