@@ -233,7 +233,7 @@ class RunRepository(ABC):
         pass
 
     @abstractmethod
-    def save_artifact(self, run_id: str, run_artifact: RunArtifact) -> None:
+    def save_artifact(self, run_id: str, run_artifact: Artifact) -> None:
         pass
 
     @abstractmethod
@@ -350,7 +350,7 @@ class ActiveRun:
         self.logger.save_run(run)
         return False
 
-    def save_artifact(self, artifact: RunArtifact) -> None:
+    def save_artifact(self, artifact: Artifact) -> None:
         self.rec_ids.append(artifact.rec_id)
         self.logger.save_artifact(self.run_id, artifact)
 
