@@ -268,6 +268,10 @@ class RunRepository(ABC):
     def save_code_patch(self, run_id: str, diff: str) -> None:
         pass
 
+    @abstractmethod
+    def get_runs(self, split: str | None = None, status: str = "ok") -> list[Run]:
+        pass
+
 
 class ActiveRun:
     """A run in progress, used as a context manager.
@@ -533,3 +537,20 @@ class FileRunRepository(RunRepository):
                         results.append(result)
 
         return results
+
+    def get_runs(self, split: str | None = None, status: str = "ok") -> List[Run]:
+        if not self._runs_file_path.exists():
+            return []
+
+        result: list[Run] = []
+        with open(self._runs_file_path, "r", encoding="utf-8") as file:
+            for line in file:
+                run = Run.model_validate_json(line)
+                if status != run.status:
+                    continue
+                if split is not None and split != run.split:
+                    continue
+
+                result.append(run)
+
+        return result

@@ -42,6 +42,7 @@ def transcribe(
         transcribe_s=duration_s,
     )
 
+
 def build_hotwords(dictionary: pd.DataFrame) -> list[str]:
     """Return dictionary terms in CSV order, to be passed as Whisper hotwords.
 
@@ -60,6 +61,11 @@ def build_hotwords(dictionary: pd.DataFrame) -> list[str]:
         hotwords.append(term)
         seen.add(term)
     return hotwords
+
+
+class Tokenizer(Protocol):
+    def encode(self, text: str) -> list[int]: ...
+
 
 def count_hotword_tokens(hotwords: list[str], tokenizer: Tokenizer) -> int:
     """Return the number of tokens Whisper sees for `hotwords`.
@@ -113,10 +119,10 @@ def ensure_hotwords_fit(
         )
 
 
-
 # Every correction step only PROPOSES replacements (list[Replacement]).
 # apply_replacements is the only function that changes the text.
 # None of these functions read files or know about run_id / RunRepository.
+
 
 def find_dictionary_replacements(
     text: str,

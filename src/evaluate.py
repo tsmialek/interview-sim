@@ -110,11 +110,32 @@ def summarize(run_id: str, results: list[RunResults]) -> RunMetrics:
 
 
 def metrics_table(run_ids: list[str], run_repo: RunRepository) -> pd.DataFrame:
-    """One row of RunMetrics per run, for comparing variants in the notebook."""
-    rows = [
-        summarize(run_id, run_repo.get_results(run_id)).model_dump()
-        for run_id in run_ids
-    ]
+    """One row per run for comparing variants in the notebook.
+
+    The first columns say what was run (variant, config_id, source_run_id,
+    started_at), the rest are the RunMetrics of that run. Raises ValueError
+    when a run or its config is missing.
+    """
+    rows = []
+    for run_id in run_ids:
+        run = run_repo.get_run(run_id)
+        if run is None:
+            raise ValueError(f"Run {run_id} not found")
+        config = run_repo.get_config(run.config_id)
+        if config is None:
+            raise ValueError(f"Config {run.config_id} of run {run_id} not found")
+
+        metrics = summarize(run_id, run_repo.get_results(run_id))
+        rows.append(
+            {
+                "run_id": run_id,
+                "variant": config.variant,
+                "config_id": run.config_id,
+                "source_run_id": run.source_run_id,
+                "started_at": run.started_at,
+                **metrics.model_dump(exclude={"run_id"}),
+            }
+        )
     return pd.DataFrame(rows).set_index("run_id")
 
 

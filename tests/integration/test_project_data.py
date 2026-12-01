@@ -46,6 +46,12 @@ def test_get_hidden_terms(make_data_dir):
     assert result == ["Jira", "GitHub"]
 
 
+def test_get_hotwords(make_data_dir):
+    repo = ProjectRepository(make_data_dir())
+
+    assert repo.get_hotwords() == ["Docker", "Kafka"]
+
+
 def test_get_hidden_terms_raises_exception_if_file_is_missing(tmp_path):
     repo = ProjectRepository(tmp_path)
     with pytest.raises(FileNotFoundError, match="hidden_terms"):
