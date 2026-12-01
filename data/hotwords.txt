@@ -1,0 +1,16 @@
+pgvector
+Vocare
+RAG
+feature
+C#
+Railway
+Hangfire
+Vercel
+branch
+Jira
+merge request
+CI/CD
+PostgreSQL
+cache
+Kafka
+hotfix

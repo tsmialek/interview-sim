@@ -1,6 +1,10 @@
+from typing import Callable
+
 import pytest
 import subprocess
 from pathlib import Path
+
+from log_runs import FileRunRepository, Run
 
 
 @pytest.fixture
@@ -25,6 +29,25 @@ def git_repo(tmp_path) -> Path:
     subprocess.run(["git", "commit", "-m", "Iinitial commit"], cwd=repo_dir, check=True)
 
     return repo_dir
+
+
+@pytest.fixture
+def make_runs(tmp_path, get_default_run):
+    def _factory(
+        run_variants: list[dict[str, str]],
+    ) -> tuple[FileRunRepository, list[Run]]:
+        runs_dir = tmp_path / "runs"
+        repo = FileRunRepository(runs_dir)
+
+        created_runs: list[Run] = []
+        for run_change in run_variants:
+            run_copy = get_default_run.model_copy(update=run_change)
+            repo.save_run(run_copy)
+            created_runs.append(run_copy)
+
+        return (repo, created_runs)
+
+    return _factory
 
 
 @pytest.fixture
@@ -70,6 +93,9 @@ def make_data_dir(tmp_path):
         )
         (data_dir / "hidden_terms.txt").write_text(
             "Jira \n\nGitHub\n", encoding="utf-8"
+        )
+        (data_dir / "hotwords.txt").write_text(
+            "Docker\n\n Kafka \n", encoding="utf-8"
         )
 
         recordings_path = data_dir / "recordings.csv"

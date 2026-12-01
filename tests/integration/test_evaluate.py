@@ -1,12 +1,12 @@
 import pytest
 
-from evaluate import evaluate_run
+from evaluate import evaluate_run, metrics_table
 from log_runs import FileRunRepository, TranscribeArtifact
 from project_data import ProjectRepository
 
 
 @pytest.fixture
-def evaluated_setup(tmp_path, make_data_dir, get_default_run):
+def evaluated_setup(tmp_path, make_data_dir, get_default_run, default_run_config):
     """Run with two recordings: rec_201 (Jira, known) and rec_203 (Jenkins, hidden)."""
     data_dir = make_data_dir()
     transcripts = data_dir / "transcripts"
@@ -19,7 +19,10 @@ def evaluated_setup(tmp_path, make_data_dir, get_default_run):
     (data_dir / "hidden_terms.txt").write_text("Jenkins\n", encoding="utf-8")
 
     run_repo = FileRunRepository(tmp_path / "runs")
-    run = get_default_run.model_copy(update={"rec_ids": ["rec_201", "rec_203"]})
+    config_id = run_repo.save_config(default_run_config)
+    run = get_default_run.model_copy(
+        update={"rec_ids": ["rec_201", "rec_203"], "config_id": config_id}
+    )
     run_repo.save_run(run)
     (tmp_path / "runs" / run.run_id).mkdir()
     for rec_id, text in [("rec_201", "pracuję w jirze"), ("rec_203", "buduję na dżenkinsie")]:
@@ -69,3 +72,26 @@ def test_evaluate_run_failed_run_raises(evaluated_setup):
 
     with pytest.raises(ValueError, match="status"):
         evaluate_run("failed", run_repo, project_repo)
+
+
+def test_metrics_table_shows_variant_and_config_of_each_run(
+    evaluated_setup, default_run_config
+):
+    run, run_repo, project_repo = evaluated_setup
+    evaluate_run(run.run_id, run_repo, project_repo)
+
+    table = metrics_table([run.run_id], run_repo)
+
+    row = table.loc[run.run_id]
+    assert row["variant"] == default_run_config.variant
+    assert row["config_id"] == run.config_id
+    assert row["recordings"] == 2
+
+
+def test_metrics_table_run_without_saved_config_raises(evaluated_setup):
+    run, run_repo, _ = evaluated_setup
+    orphan = run.model_copy(update={"run_id": "orphan", "config_id": "missing"})
+    run_repo.save_run(orphan)
+
+    with pytest.raises(ValueError, match="Config missing"):
+        metrics_table(["orphan"], run_repo)

@@ -296,3 +296,68 @@ def test_get_results_with_rec_id_returns_only_given_record_result(
     repo.save_results(second_result)
 
     assert repo.get_results(run_id, "rec_2") == [second_result]
+
+
+def test_get_runs_without_split_returns_all_runs_with_matching_status(make_runs):
+    run_variants = [
+        {"run_id": "1", "status": "ok"},
+        {"run_id": "2", "status": "nok"},
+        {"run_id": "3", "split": "test"},
+    ]
+    repo, created = make_runs(run_variants)
+    result = repo.get_runs()
+
+    assert [created[0], created[2]] == result
+
+
+def test_get_runs_returns_runs_with_given_split(make_runs):
+    run_variants = [
+        {"run_id": "1", "status": "ok"},
+        {"run_id": "2", "status": "nok"},
+        {"run_id": "3", "split": "test"},
+    ]
+    repo, created = make_runs(run_variants)
+    result = repo.get_runs(split="test")
+
+    assert [created[2]] == result
+
+
+def test_get_runs_returns_runs_with_given_status_and_split(make_runs):
+    run_variants = [
+        {"run_id": "1", "status": "nok", "split": "dev"},
+        {"run_id": "2", "status": "nok", "split": "test"},
+        {"run_id": "3", "status": "ok", "split": "test"},
+    ]
+    repo, created = make_runs(run_variants)
+    result = repo.get_runs(split="test", status="nok")
+
+    assert [created[1]] == result
+
+
+def test_get_runs_returns_runs_with_proper_order(make_runs):
+    run_variants = [
+        {"run_id": "3", "status": "ok"},
+        {"run_id": "1", "status": "ok"},
+        {"run_id": "2", "status": "ok"},
+    ]
+    repo, created = make_runs(run_variants)
+    result = repo.get_runs()
+
+    assert created == result
+
+
+def test_get_runs_returns_empty_list_when_there_is_no_run_that_matches(make_runs):
+    run_variants = [
+        {"run_id": "1", "status": "ok"},
+        {"run_id": "2", "status": "ok"},
+        {"run_id": "3", "status": "ok"},
+    ]
+    repo, _ = make_runs(run_variants)
+    result = repo.get_runs(status="nok")
+    assert result == []
+
+
+def test_get_runs_returns_empty_list_when_there_are_no_runs_file(tmp_path):
+    repo = FileRunRepository(tmp_path)
+    result = repo.get_runs()
+    assert result == []

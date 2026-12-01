@@ -20,6 +20,7 @@ class ProjectRepository:
         self._transcripts_folder = self._data_dir / "transcripts"
         self._dictionary_csv = self._data_dir / "terms_it.csv"
         self._hidden_terms_txt = self._data_dir / "hidden_terms.txt"
+        self._hotwords_txt = self._data_dir / "hotwords.txt"
 
     def get_recordings(self, split: AudioSplit) -> list[Path]:
         """Sorted .wav paths for `split`; raises ValueError if a listed file is missing."""
@@ -59,6 +60,17 @@ class ProjectRepository:
         terms_it.csv; empty lines are ignored.
         """
         with open(self._hidden_terms_txt, "r", encoding="utf-8") as file:
+            return [term.strip() for term in file.read().splitlines() if term.strip()]
+
+    def get_hotwords(self) -> list[str]:
+        """Whisper hotwords for variant 2 from data/hotwords.txt.
+
+        Format: one canonical term per line, exactly as in the `term` column of
+        terms_it.csv; empty lines are ignored. A short fixed list of terms Whisper
+        gets wrong (chosen on dev): the full dictionary as hotwords made Whisper
+        skip and repeat fragments.
+        """
+        with open(self._hotwords_txt, "r", encoding="utf-8") as file:
             return [term.strip() for term in file.read().splitlines() if term.strip()]
 
     def get_dictionary(self, exclude_hidden: bool = True) -> pd.DataFrame:
