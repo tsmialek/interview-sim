@@ -61,7 +61,9 @@ To, z którego słowa pochodzi kawałek, podaje `word_ids()` tokenizera HuggingF
 
 **Uzasadnienie.** Polskie odmiany i zepsute aliasy tną się na wiele kawałków: `Kubernetesie` na 5, `dżirze` na 3, a `na` na 1. Gdyby etykietę dostawał każdy kawałek, długie słowa liczyłyby się do błędu wielokrotnie. Przy tej regule każde słowo waży tyle samo. Ocena i tak odbywa się na poziomie słów.
 
-Uwaga techniczna: tokenizer HerBERT wymaga pakietu `sacremoses`, którego nie ma w `environment.yml`. Trzeba go dodać przy tasku treningu.
+**Predykcja musi używać tej samej reguły:** `pipeline("token-classification", ..., aggregation_strategy="first")`. Model uczy się oceniać tylko pierwsze kawałki słów, więc jego odpowiedzi dla dalszych kawałków są przypadkowe. Przy `"simple"` każdy kawałek liczy się osobno i termin się rozpada. W teście na próbce `grafany` dało `gra` + `f`, a przy `"first"` jedno słowo `grafany`.
+
+Uwaga techniczna: tokenizer HerBERT wymaga pakietu `sacremoses`, a `Trainer` z `transformers` wymaga pakietu `accelerate`. Żadnego z nich nie ma w `environment.yml`. Trzeba je dodać przy tasku treningu.
 
 ## 2. Prompty generujące
 
