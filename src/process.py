@@ -1,10 +1,11 @@
-from typing import Protocol
+from typing import Iterator, Protocol
 from faster_whisper.tokenizer import Tokenizer
 import re
 from rapidfuzz import fuzz
 from rapidfuzz.process import extractOne
 
 from log_runs import (
+    Detection,
     TranscribeArtifact,
     Replacement,
     WhisperConfig,
@@ -15,6 +16,8 @@ from faster_whisper import WhisperModel
 import pandas as pd
 from pathlib import Path
 import time
+
+from terms import starts_like_term, strip_separators
 
 
 def transcribe(
@@ -134,7 +137,7 @@ def build_alias_index(
 ) -> dict[int, tuple[list[str], list[str]]]:
     """Group lowercased aliases by word count, with their term at the same index.
 
-    Words are counted with WORD_PATTERN, the same way find_dictionary_replacements
+    Words are counted with WORD_PATTERN, the same way find_dictionary_detections
     splits the text, so "e-commerce'owy" counts as one word.
     """
     index = {}
@@ -157,78 +160,150 @@ def build_alias_index(
     return index
 
 
-def find_dictionary_replacements(
+MAX_ENDING_LENGTH = 4
+MIN_FUZZY_LENGTH = 5
+
+
+def build_term_index(dictionary: pd.DataFrame) -> dict[int, list[str]]:
+    """Group terms by word count, counted with WORD_PATTERN like the text."""
+    index: dict[int, list[str]] = {}
+    for term in dictionary["term"]:
+        n = len(re.findall(WORD_PATTERN, term))
+        if n:
+            index.setdefault(n, []).append(term)
+    return index
+
+
+def iter_windows(
+    text: str, words: list[tuple[int, int]], n: int, used: set[int]
+) -> Iterator[tuple[int, int, int]]:
+    """Yield (i, start, end) of every n-word window that can still be matched.
+
+    i is the index of the first word in `words`, start/end are character
+    indices in `text`. A window is skipped when one of its words is in `used`
+    or when its words are separated by anything but whitespace ("Jira, Docker").
+    `used` is checked at every step, so words used while iterating are skipped.
+    """
+    for i in range(len(words) - n + 1):
+        if not used.isdisjoint(range(i, i + n)):
+            continue
+        if any(
+            not text[words[j][1] : words[j + 1][0]].isspace()
+            for j in range(i, i + n - 1)
+        ):
+            continue
+        yield i, words[i][0], words[i + n - 1][1]
+
+
+def looks_like_term(fragment: str, term: str, strict: bool = False) -> bool:
+    """True when `fragment` is `term` in some inflected form ("Kubernetesie").
+
+    Starts like the term (terms.starts_like_term) and is at most 1 character
+    shorter or MAX_ENDING_LENGTH characters longer, separators not counted.
+
+    strict=True (detection only) keeps one more character of 5-character terms
+    ("stack" -> "stac"), so "stałych" or "staramy" are not taken for "stack".
+    Detection checks every word against every term, so a 3-character prefix hits
+    ordinary Polish words; the metric only checks terms from the reference.
+    """
+    fragment = strip_separators(fragment.lower())
+    term = strip_separators(term.lower())
+    length_diff = len(fragment) - len(term)
+    if not -1 <= length_diff <= MAX_ENDING_LENGTH:
+        return False
+    if strict and len(term) == 5:
+        return fragment.startswith(term[:-1])
+    return starts_like_term(fragment, term)
+
+
+def find_dictionary_detections(
     text: str,
     dictionary: pd.DataFrame,
     config: DictionaryConfig,
-) -> list[Replacement]:
-    """Variant 3: find misrecognised dictionary terms in `text`.
+) -> list[Detection]:
+    """Variant 3: find every dictionary term in `text`, written correctly or not.
 
-    `dictionary`: ProjectRepository.get_dictionary(), hidden terms already removed.
-    Returns replacements with source="dictionary", sorted by `position`, which
-    refers to `text`. r_to and base_term are the canonical term, not inflected.
+    Two passes, each over windows of 1-4 words, longest first ("pull request"
+    wins over "request"); every word is used by at most one detection:
+    1. the window looks like a term of the same word count (looks_like_term,
+       strict prefix),
+    2. on the words left: the window has at least MIN_FUZZY_LENGTH characters
+       and matches an alias with fuzz.ratio >= rapidfuzz_threshold (0-100).
+    `dictionary` must already be without hidden terms.
 
-    Rules:
-    - Only whole words (WORD_PATTERN) are compared, so "dotnet" inside
-      "dotnetowy" is never matched; the whole word "dotnetowy" is compared
-      instead (fuzz.ratio 80 against "dotnet", below a threshold of 85).
-    - Windows of up to 4 words are tried, longest first. Words matched once
-      are not matched again, so the replacements never overlap.
-    - A window joins words separated by whitespace only, never punctuation.
-    - Similarity is fuzz.ratio (0-100) against aliases with the same number
-      of words; matches below config.rapidfuzz_threshold are ignored.
-    - A fragment that already starts with its term ("Dockera", "pull requesta")
-      is left unchanged, and its words stay taken.
+    Returns detections sorted by position; position is the character index of
+    the fragment in `text`, so text[position:position + len(d.text)] == d.text.
     """
-    index = build_alias_index(dictionary)
+    alias_index = build_alias_index(dictionary)
+    term_index = build_term_index(dictionary)
     words = [(match.start(), match.end()) for match in re.finditer(WORD_PATTERN, text)]
-    used = [False] * len(words)
-    replacements = []
+    used: set[int] = set()
+    detections: list[Detection] = []
 
-    for n in sorted(index, reverse=True):
-        aliases, terms = index[n]
-        for i in range(len(words) - n + 1):
-            window = words[i : i + n]
-            if any(used[i : i + n]):
+    def detect(i: int, n: int, start: int, end: int, term: str) -> None:
+        used.update(range(i, i + n))
+        detections.append(
+            Detection(
+                text=text[start:end],
+                position=start,
+                base_term=term,
+                source="dictionary",
+            )
+        )
+
+    for n in sorted(term_index, reverse=True):
+        for i, start, end in iter_windows(text, words, n, used):
+            candidate = " ".join(text[start:end].lower().split())
+            term = next(
+                (
+                    t
+                    for t in term_index[n]
+                    if looks_like_term(candidate, t, strict=True)
+                ),
+                None,
+            )
+            if term is not None:
+                detect(i, n, start, end, term)
+
+    for n in sorted(alias_index, reverse=True):
+        aliases, alias_terms = alias_index[n]
+        for i, start, end in iter_windows(text, words, n, used):
+            candidate = " ".join(text[start:end].lower().split())
+            if len(candidate) < MIN_FUZZY_LENGTH:
                 continue
-
-            if any(
-                not text[words[j][1] : words[j + 1][0]].isspace()
-                for j in range(i, i + n - 1)
-            ):
-                continue
-
-            start = window[0][0]
-            end = window[-1][1]
-            r_from = text[start:end]
-            candidate = " ".join(r_from.lower().split())
-
             match = extractOne(
                 candidate,
                 aliases,
                 scorer=fuzz.ratio,
                 score_cutoff=config.rapidfuzz_threshold,
             )
-            if match is None:
-                continue
+            if match is not None:
+                detect(i, n, start, end, alias_terms[match[2]])
 
-            term = terms[match[2]]
-            used[i : i + n] = [True] * n
+    return sorted(detections, key=lambda detection: detection.position)
 
-            if candidate.startswith(term.lower()):
-                continue
 
-            replacements.append(
-                Replacement(
-                    r_from=r_from,
-                    r_to=term,
-                    base_term=term,
-                    position=start,
-                    source="dictionary",
-                )
-            )
+def build_dictionary_replacements(detections: list[Detection]) -> list[Replacement]:
+    """Variant 3: replacements for detections that are not the term in some form.
 
-    return sorted(replacements, key=lambda r: r.position)
+    A detection that starts like its term ("Kubernetesie", "brancza",
+    "RAG-owego") is left as it is: replacing it with the canonical term would
+    break a correct inflection or derived word. Only the stem is checked, with
+    no length limit and the loose prefix, so a correct form found by alias
+    ("Kafce", "supportowych") stays. The others ("dżirze") get r_to = base_term.
+    """
+    replacements = [
+        Replacement(
+            r_from=detection.text,
+            r_to=detection.base_term,
+            base_term=detection.base_term,
+            position=detection.position,
+            source="dictionary",
+        )
+        for detection in detections
+        if not starts_like_term(detection.text.lower(), detection.base_term.lower())
+    ]
+    return sorted(replacements, key=lambda replacement: replacement.position)
 
 
 class SlmClient(Protocol):

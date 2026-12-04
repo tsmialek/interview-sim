@@ -13,8 +13,9 @@ SOURCE_TEXTS = {
 class FakeProject:
     """Stands in for ProjectRepository: a two-term dictionary and fixed hashes."""
 
-    def __init__(self, hidden_terms=None):
+    def __init__(self, hidden_terms=None, filter_hidden=True):
         self.hidden_terms = hidden_terms or []
+        self.filter_hidden = filter_hidden
 
     def get_dictionary(self, exclude_hidden=True):
         dictionary = pd.DataFrame(
@@ -23,7 +24,7 @@ class FakeProject:
                 "aliases": [["dżira", "dżirze"], ["doker", "dokera"]],
             }
         )
-        if not exclude_hidden:
+        if not exclude_hidden or not self.filter_hidden:
             return dictionary
         hidden = {term.lower() for term in self.hidden_terms}
         return dictionary[~dictionary["term"].str.lower().isin(hidden)]
@@ -101,6 +102,7 @@ def test_corrects_every_recording_of_source_run(
     assert [r.r_from for r in first.replacements] == ["dżirze"]
     assert first.rejected == []
     assert first.replace_s >= 0
+    assert [(d.text, d.base_term) for d in first.detections] == [("dżirze", "Jira")]
     assert second.final_text == "obraz Docker jest gotowy"
 
 
@@ -169,3 +171,36 @@ def test_raises_for_hidden_term_not_in_dictionary(
         )
 
     assert read_runs_dir(repo) == before
+
+
+def test_raises_when_dictionary_still_contains_hidden_term(
+    repo, parent_config_id, source_run_id, default_whisper_config
+):
+    before = read_runs_dir(repo)
+
+    with pytest.raises(ValueError, match="Docker"):
+        run_third(
+            repo,
+            make_config(parent_config_id, default_whisper_config),
+            project=FakeProject(hidden_terms=["Docker"], filter_hidden=False),
+        )
+
+    assert read_runs_dir(repo) == before
+
+
+def test_keeps_correctly_written_term_as_detection_without_replacement(
+    repo, parent_config_id, default_whisper_config
+):
+    with repo.start_run(config_id=parent_config_id, split="dev", key_packages=[]) as run:
+        run.save_artifact(
+            TranscribeArtifact(
+                rec_id="rec_1", final_text="pracuję w Jirze", words=[], transcribe_s=1.0
+            )
+        )
+
+    run_id = run_third(repo, make_config(parent_config_id, default_whisper_config))
+
+    artifact = repo.get_artifact(run_id, "rec_1")
+    assert artifact.final_text == "pracuję w Jirze"
+    assert artifact.replacements == []
+    assert [(d.text, d.base_term) for d in artifact.detections] == [("Jirze", "Jira")]

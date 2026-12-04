@@ -135,10 +135,8 @@ class Replacement(BaseModel):
     Contract shared by all correction steps (dictionary, SLM, later HerBERT):
     - r_from: fragment exactly as it appears in the INPUT text (case included)
     - r_to: text to insert in its place, already inflected (e.g. "Jirze", "GraphQL-u")
-    - base_term: canonical term from data/terms_it.csv ("Jira"); for terms outside
-      the dictionary, the canonical form proposed by the SLM
-    - position: 0-based character index in the INPUT text (final_text of the source
-      artifact) where r_from starts, i.e. text[position:position + len(r_from)] == r_from
+    - base_term: canonical term from data/terms_it.csv ("Jira"); for terms outside the dictionary, the canonical form proposed by the SLM
+    - position: 0-based character index in the INPUT text (final_text of the source artifact) where r_from starts, i.e. text[position:position + len(r_from)] == r_from
     - source: which step proposed it: "dictionary" | "slm" (later "herbert")
     """
 
@@ -146,7 +144,7 @@ class Replacement(BaseModel):
     r_to: str
     base_term: str
     position: int
-    source: str
+    source: Literal["dictionary", "slm"]
 
 
 class RunArtifact(BaseModel):
@@ -156,17 +154,25 @@ class RunArtifact(BaseModel):
     final_text: str
 
 
+class Detection(BaseModel):
+    text: str
+    position: int
+    base_term: str
+    source: Literal["dictionary"]  # later: HerBERT
+
+
 class TranscribeArtifact(RunArtifact):
     kind: Literal["transcribe"] = "transcribe"
-    words: List[Word]
+    words: list[Word]
     transcribe_s: float
 
 
 class ReplaceArtifact(RunArtifact):
     kind: Literal["replace"] = "replace"
-    replacements: List[Replacement]
-    rejected: List[Replacement]
+    replacements: list[Replacement]
+    rejected: list[Replacement]
     replace_s: float
+    detections: list[Detection]
 
 
 # Any artifact type. The ``kind`` field tells pydantic which class to build when

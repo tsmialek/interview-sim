@@ -9,6 +9,7 @@ from log_runs import (
     DictionaryConfig,
 )
 import datetime
+import pandas as pd
 
 
 @pytest.fixture
@@ -43,7 +44,7 @@ def default_dictionary_config() -> DictionaryConfig:
     return DictionaryConfig(
         terms_sha="123#123",
         hidden_terms_sha="",
-        rapidfuzz_threshold=0.7,
+        rapidfuzz_threshold=85,
     )
 
 

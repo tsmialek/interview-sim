@@ -28,5 +28,5 @@ def make_replacement(w_from: str, w_to: str) -> Replacement:
         r_to=w_to,
         base_term=w_to,
         position=1,
-        source="test",
+        source="dictionary",
     )

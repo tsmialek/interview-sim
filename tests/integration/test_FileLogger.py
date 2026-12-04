@@ -213,6 +213,7 @@ def test_save_and_get_artifact_returns_proper_instance(tmp_path):
             make_replacement("replejsment", "replacement"),
         ],
         replace_s=10.0,
+        detections=[],
     )
 
     repo.save_artifact(run_id, t_art)

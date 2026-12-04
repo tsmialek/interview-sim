@@ -50,7 +50,7 @@ SQL,es kju el|eskjuel|sequel|sikłel|eskuel,acronym,język zapytań do baz danyc
 DevOps,dewops|dewopsa|dewopsem|devopsa|devopsie,acronym,łączenie developmentu i utrzymania
 QA,kju ej|kjuej,acronym,zapewnienie jakości i testy
 e-commerce,ikomers|ikomersu|ikomersie|ikomersowy|ikomersowego|e-commerce'owy,concept,handel internetowy
-C#,si szarp|si szarpa|si szarpie|ci szarp|ci szarpie|csiarp|csiarpie|c sharp|siszarp|si szarpem|siszarpie,technology,język programowania Microsoftu
+C#,si szarp|si szarpa|si szarpie|ci szarp|ci szarpie|csiarp|csiarpie|c sharp|siszarp|c-sharpie|si szarpem|siszarpie,technology,język programowania Microsoftu
 Entity Framework,entiti frejmłork|entiti fremłork|entity frejmłork|entity frameworka|entityframework,technology,ORM do baz danych w .NET
 ClickUp,klikap|klikapa|klikapie|klikapem|clickupa,tool,narzędzie do zarządzania zadaniami
 Hangfire,hengfajer|hengfajera|hengfajerze|hengfajerem|hangfajer|hangfire'a|hagfajer|hangfajerem|hangfajera|hagfajera,technology,biblioteka .NET do zadań w tle
@@ -84,10 +84,10 @@ fix,fiks|fiksem|fixować|fiksowi,concept,poprawka błędu w kodzie
 merge request,merdż rikłest|merdż rikłestowi|merdż rikłeście|merdż request,concept,prośba o włączenie zmian do kodu w GitLabie
 develop,dewelop|dewelopie|dewelopem,concept,gałąź integracyjna w repozytorium
 support,saport|suport|saportem|suportowi|saportowych,concept,gałąź utrzymaniowa starszej wersji systemu
-hosting,hostować|hostuje,concept,utrzymywanie aplikacji na serwerze
+hosting,hołsting|hostink|hostin,concept,utrzymywanie aplikacji na serwerze
 self-hosting,self hosting|self hostować|self hostowany,concept,hostowanie usługi na własnym serwerze
 serverless,serwerlesowym|serwerles|serwerlesowy,concept,model chmury bez zarządzania serwerami
-microservice,mikroserwis|mikro serwis|mikroserwisowe|mikroserwisy,concept,mała niezależna usługa w architekturze mikroserwisów
+microservice,majkro serwis|mikro serwis|majkro serwisy|mikro serwisów,concept,mała niezależna usługa w architekturze mikroserwisów
 AI,ejaj|ej aj,acronym,artificial intelligence - sztuczna inteligencja
 LLM,elelemów|el el emów|elelem|ele lem,acronym,large language model - duży model językowy
 RAG,ragowego|ragowym|ragowych,acronym,retrieval-augmented generation - generowanie wspierane wyszukiwaniem

@@ -9,7 +9,8 @@ from process import (
     apply_replacements,
     build_hotwords,
     ensure_hotwords_fit,
-    find_dictionary_replacements,
+    build_dictionary_replacements,
+    find_dictionary_detections,
     transcribe,
 )
 from project_data import ProjectRepository
@@ -117,12 +118,16 @@ def run_variant_third(
     `dictionary.rapidfuzz_threshold` on the 0-100 scale. `variant`, `whisper`
     (copied from the parent config) and the dictionary hashes are filled in here.
     Corrects every recording of the latest "ok" run of the parent config on
-    `split` and saves one ReplaceArtifact per recording. `rejected` stays empty,
-    because find_dictionary_replacements never proposes overlapping replacements.
+    `split` and saves one ReplaceArtifact per recording: all detections
+    (find_dictionary_detections) and the replacements built from them
+    (build_dictionary_replacements). `rejected` stays empty, because detections
+    never overlap, so neither do the replacements.
 
     Raises ValueError before anything is saved if the parent config or its run
-    is missing, the threshold is not on the 0-100 scale, or hidden_terms.txt
-    names a term that is not in the dictionary.
+    is missing, the threshold is not on the 0-100 scale, hidden_terms.txt names
+    a term that is not in the dictionary, or the dictionary passed on to
+    detection still contains a hidden term (recall_hidden would stop measuring
+    terms outside the dictionary).
     """
     if config.parent_config_id is None or config.dictionary is None:
         raise ValueError("Variant 3 needs parent_config_id and dictionary in config")
@@ -145,9 +150,16 @@ def run_variant_third(
         )
 
     all_terms = project_repo.get_dictionary(exclude_hidden=False)["term"].tolist()
-    missing = find_missing_hidden_terms(all_terms, project_repo.get_hidden_terms())
+    hidden_terms = project_repo.get_hidden_terms()
+    missing = find_missing_hidden_terms(all_terms, hidden_terms)
     if missing:
         raise ValueError(f"Hidden terms not in dictionary: {missing}")
+
+    dictionary = project_repo.get_dictionary()
+    hidden = {term.lower() for term in hidden_terms}
+    leaked = [term for term in dictionary["term"] if term.lower() in hidden]
+    if leaked:
+        raise ValueError(f"Dictionary for detection contains hidden terms: {leaked}")
 
     dictionary_config = config.dictionary.model_copy(
         update={
@@ -162,8 +174,12 @@ def run_variant_third(
             "dictionary": dictionary_config,
         }
     )
+    if not config.dictionary:
+        raise ValueError(
+            f"config {config.config_id}: dictionary configuration is missing"
+        )
+
     config_id = run_repo.save_config(config)
-    dictionary = project_repo.get_dictionary()
 
     with run_repo.start_run(
         config_id=config_id,
@@ -175,9 +191,12 @@ def run_variant_third(
             text = run_repo.get_artifact(source_run.run_id, rec_id).final_text
 
             start = time.perf_counter()
-            replacements = find_dictionary_replacements(
-                text, dictionary, dictionary_config
+            detections = find_dictionary_detections(
+                text=text,
+                config=config.dictionary,
+                dictionary=dictionary,
             )
+            replacements = build_dictionary_replacements(detections)
             final_text = apply_replacements(text, replacements)
             replace_s = time.perf_counter() - start
 
@@ -188,100 +207,7 @@ def run_variant_third(
                     replacements=replacements,
                     rejected=[],
                     replace_s=replace_s,
-                )
-            )
-
-        return run.run_id
-
-    raise RuntimeError(
-        "Returned run_id is empty. Something went wrong during run execution"
-    )
-
-
-def run_variant_third(
-    config: RunConfig,
-    split: AudioSplit,
-    run_repo: RunRepository,
-    project_repo: ProjectRepository,
-    key_packages: list[str] = KEY_PROJECT_PACKAGES,
-) -> str:
-    """Run variant 3: dictionary correction of the latest variant 2 run, no Whisper.
-
-    `config` needs `parent_config_id` (the variant 2 config) and
-    `dictionary.rapidfuzz_threshold` on the 0-100 scale. `variant`, `whisper`
-    (copied from the parent config) and the dictionary hashes are filled in here.
-    Corrects every recording of the latest "ok" run of the parent config on
-    `split` and saves one ReplaceArtifact per recording. `rejected` stays empty,
-    because find_dictionary_replacements never proposes overlapping replacements.
-
-    Raises ValueError before anything is saved if the parent config or its run
-    is missing, the threshold is not on the 0-100 scale, or hidden_terms.txt
-    names a term that is not in the dictionary.
-    """
-    if config.parent_config_id is None or config.dictionary is None:
-        raise ValueError("Variant 3 needs parent_config_id and dictionary in config")
-
-    threshold = config.dictionary.rapidfuzz_threshold
-    if not 1 < threshold <= 100:
-        raise ValueError(
-            f"rapidfuzz_threshold must be on the 0-100 scale, got {threshold}"
-        )
-
-    parent = run_repo.get_config(config.parent_config_id)
-    if parent is None:
-        raise ValueError(f"Parent config not found: {config.parent_config_id}")
-
-    source_run = run_repo.get_latest_run(config.parent_config_id, split)
-    if source_run is None:
-        raise ValueError(
-            f"No 'ok' run of config {config.parent_config_id} on {split}, "
-            "run variant 2 first"
-        )
-
-    all_terms = project_repo.get_dictionary(exclude_hidden=False)["term"].tolist()
-    missing = find_missing_hidden_terms(all_terms, project_repo.get_hidden_terms())
-    if missing:
-        raise ValueError(f"Hidden terms not in dictionary: {missing}")
-
-    dictionary_config = config.dictionary.model_copy(
-        update={
-            "terms_sha": project_repo.get_dictionary_sha(),
-            "hidden_terms_sha": project_repo.get_hidden_terms_sha(),
-        }
-    )
-    config = config.model_copy(
-        update={
-            "variant": 3,
-            "whisper": parent.whisper,
-            "dictionary": dictionary_config,
-        }
-    )
-    config_id = run_repo.save_config(config)
-    dictionary = project_repo.get_dictionary()
-
-    with run_repo.start_run(
-        config_id=config_id,
-        split=split,
-        key_packages=key_packages,
-        source_run_id=source_run.run_id,
-    ) as run:
-        for rec_id in source_run.rec_ids:
-            text = run_repo.get_artifact(source_run.run_id, rec_id).final_text
-
-            start = time.perf_counter()
-            replacements = find_dictionary_replacements(
-                text, dictionary, dictionary_config
-            )
-            final_text = apply_replacements(text, replacements)
-            replace_s = time.perf_counter() - start
-
-            run.save_artifact(
-                ReplaceArtifact(
-                    rec_id=rec_id,
-                    final_text=final_text,
-                    replacements=replacements,
-                    rejected=[],
-                    replace_s=replace_s,
+                    detections=detections,
                 )
             )
 
