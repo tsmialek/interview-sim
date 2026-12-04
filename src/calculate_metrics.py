@@ -4,10 +4,10 @@ import jiwer
 from pydantic import BaseModel
 
 from log_runs import MetricsCounts
+from terms import starts_like_term, strip_separators
 
 # Finds "{Term Form|Base Term}"
 TERM_PATTERN = re.compile(r"\{([^|]+)\|([^}]+)\}")
-INFLICTED_TERM_PATTERN = re.compile(r"[/\-'.]")
 
 cer_wer_normalizer = jiwer.Compose(
     [
@@ -144,29 +144,13 @@ def match_terms(
     return matches
 
 
-def term_prefix(term: str) -> str:
-    """Part of the term every inflected form starts with.
-
-    Terms of up to 3 characters must appear in full (AWS -> AWS-ie),
-    terms of 4 characters lose their last character.
-    Longer terms lose their last 2 characters (Jira -> Jirze, Kafka -> Kafce). Same rule as
-    validate_slm_replacements.
-    """
-    if len(term) <= 3:
-        return term
-    elif len(term) == 4:
-        return term[:-1]
-    else:
-        return term[:-2]
-
-
 def _is_inflected_term(text: str, form: str, term: str) -> bool:
-    text = INFLICTED_TERM_PATTERN.sub("", text)
-    form = INFLICTED_TERM_PATTERN.sub("", form)
-    term = INFLICTED_TERM_PATTERN.sub("", term)
+    form = strip_separators(form)
+    term = strip_separators(term)
+    text = strip_separators(text)
 
     close_length = abs(len(text) - len(form)) <= 1 or abs(len(text) - len(term)) <= 1
-    return text.startswith(term_prefix(term)) and close_length
+    return starts_like_term(text, term) and close_length
 
 
 def parse_reference(text: str) -> Tuple[str, list[Tuple[str, str]]]:
