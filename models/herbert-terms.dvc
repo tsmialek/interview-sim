@@ -1,0 +1,6 @@
+outs:
+- md5: 3f4f4515f9f711339985daf237a61ff2.dir
+  size: 500595876
+  nfiles: 8
+  hash: md5
+  path: herbert-terms
