@@ -1,0 +1,746 @@
+najbardziej jestem dumny z systemu rezerwacji, który pisaliśmy w {Reakcie|React} z {backendem|backend} w {Django|Django}
+no i ten projekt to był taki sklep, {frontend|frontend} w {Vue|Vue}, a płatności szły przez {Stripe'a|Stripe}
+w sumie najwięcej dał mi projekt, gdzie przepisywaliśmy stary moduł z {PHP|PHP} na {Node.js|Node.js}
+robiliśmy aplikację do zamawiania jedzenia, mobilka w {Flutterze|Flutter}, a dane w {Firebase|Firebase}
+to był taki wewnętrzny panel, wiesz, {Angular|Angular} plus {NestJS|NestJS} i wszystko na {TypeScripcie|TypeScript}
+jestem dumny z tego, że sam postawiłem całe {CI/CD|CI/CD} na {GitHub Actions|GitHub Actions}, wcześniej nikt tego nie miał
+najfajniejszy był projekt z rekomendacjami, model w {PyTorchu|PyTorch}, a wyniki wystawialiśmy przez {FastAPI|FastAPI}
+no i ten system raportowy, to, to był {Spring Boot|Spring Boot} i {Hibernate|Hibernate}, klasyka w sumie
+zrobiłem od zera wyszukiwarkę ofert na {Elasticsearchu|Elasticsearch}, a {frontend|frontend} dostał autouzupełnianie
+pisaliśmy czat dla klientów, wiadomości szły przez {WebSockety|WebSocket}, a historia lądowała w {MongoDB|MongoDB}
+taki mały projekt, ale fajny, {Next.js|Next.js} na {Vercelu|Vercel} i baza w {Supabase|Supabase}
+dumny jestem z migracji z {MySQL-a|MySQL} na {PostgreSQL-a|PostgreSQL}, bez ani minuty przestoju
+najwięcej się nauczyłem przy aplikacji w {Kotlinie|Kotlin}, bo pierwszy raz robiłem coś natywnie na {Androida|Android}
+mieliśmy system do faktur, {backend|backend} w {.NET|.NET}, a do zadań w tle {Hangfire|Hangfire}
+w sumie to był mój pierwszy projekt z {GraphQL-em|GraphQL} i na początku to, to nic nie rozumiałem
+zrobiliśmy dashboard dla działu sprzedaży, dane z {BigQuery|BigQuery}, wykresy w {Lookerze|Looker}
+no i tam cała logika była w {Pythonie|Python}, a harmonogram zadań ogarniał {Airflow|Airflow}
+projekt z rozpoznawaniem dokumentów, używaliśmy {OCR-a|OCR} i potem jeszcze {LLM-a|LLM} do wyciągania pól
+pisałem integrację z {Twilio|Twilio}, żeby klienci dostawali powiadomienia SMS-em o statusie zamówienia
+taki sklep internetowy na {Shopify|Shopify}, ale dopisywaliśmy własne {pluginy|plugin} w {JavaScripcie|JavaScript}
+dumny jestem z tego, że zbiłem czas ładowania strony o połowę, głównie przez {lazy loading|lazy loading} i {CDN|CDN}
+robiliśmy platformę do kursów, wideo trzymaliśmy na {S3|S3}, a przed tym stał {CloudFront|CloudFront}
+to było {e-commerce|e-commerce} dla dużej sieci, my robiliśmy tylko moduł koszyka w {Reakcie|React}
+mój ulubiony projekt to bot na {Discorda|Discord} w {Pythonie|Python}, niby hobby, a nauczył mnie najwięcej
+przepisywaliśmy aplikację z {jQuery|jQuery} na {Reacta|React}, kawałek po kawałku, żeby nic nie wybuchło
+no i tam pierwszy raz użyłem {Dockera|Docker} na serio, wcześniej to tylko jakieś tutoriale
+zrobiliśmy system do ankiet, {frontend|frontend} w {Svelte|Svelte}, bo chcieliśmy coś lekkiego
+najciekawszy był projekt z mapami, liczyliśmy trasy w {PostGIS-ie|PostGIS} i to było naprawdę trudne
+pisaliśmy aplikację desktopową w {Electronie|Electron}, bo klient chciał to samo na Windowsie i na Macu
+taki projekt badawczy, trenowaliśmy modele w {TensorFlow|TensorFlow}, a eksperymenty śledziliśmy w {MLflow|MLflow}
+zrobiłem narzędzie do porównywania cen, {scraper|scraper} w {Scrapy|Scrapy}, a dane szły do {ClickHouse'a|ClickHouse}
+w sumie najbardziej dumny jestem z {refactoringu|refactoring}, po którym nowe funkcje dodawało się w dzień, a nie w tydzień
+to był {MVP|MVP} dla startupu, więc wszystko na {PocketBase|PocketBase}, żeby szybko pokazać inwestorom
+robiliśmy aplikację dla szpitala, {frontend|frontend} w {Angularze|Angular} i bardzo dużo pracy z {RODO|RODO}
+pisałem {SDK|SDK} dla partnerów, w {TypeScripcie|TypeScript}, z dokumentacją w {Swaggerze|Swagger}
+no to był system kolejkowy, wiadomości przez {RabbitMQ|RabbitMQ}, a przetwarzanie w {Celery|Celery}
+projekt z wyszukiwaniem semantycznym, {embeddingi|embedding} trzymaliśmy w {pgvectorze|pgvector}
+zrobiłem chatbota do dokumentacji, klasyczny {RAG|RAG}, a {LLM|LLM} szedł przez {OpenAI|OpenAI}
+dumny jestem z tego, że zespół dalej używa mojego {frameworka|framework} do testów, a minęły już dwa lata
+taki projekt na zaliczenie, ale porządny, {Spring|Spring} plus {Thymeleaf|Thymeleaf} i baza w {H2|H2}
+robiliśmy aplikację mobilną w {React Native|React Native}, jeden kod na dwie platformy, no prawie jeden
+pisałem moduł płatności w {Go|Go}, bo potrzebowaliśmy dużej wydajności przy szczytach
+zrobiliśmy system rezerwacji sal, {backend|backend} w {Laravelu|Laravel}, prosty, ale działał latami
+no i tam był taki {stack|stack}, {Ruby on Rails|Ruby on Rails} i {Sidekiq|Sidekiq}, trochę już stary
+przepisałem raportowanie z {Excela|Excel} na skrypty w {pandasie|pandas} i ludzie zyskali dzień w tygodniu
+najfajniejszy był projekt z {IoT|IoT}, czujniki wysyłały dane przez {MQTT|MQTT}, a my je zbieraliśmy w {InfluxDB|InfluxDB}
+pisaliśmy grę w {Unity|Unity}, ja robiłem cały {backend|backend} do rankingów w {Node.js|Node.js}
+to była aplikacja do nauki języków, {frontend|frontend} w {Nuxt|Nuxt}, a {backend|backend} na {Firebase|Firebase}
+robiłem integrację z {Salesforce'em|Salesforce} i to był chyba najbardziej męczący projekt w życiu
+dumny jestem z tego, że wprowadziłem {feature flagi|feature flag}, wcześniej każda zmiana szła do wszystkich naraz
+u nas każda zmiana idzie przez {pull request|pull request} i dopiero po {code review|code review} trafia na {staging|staging}
+wdrażanie mamy w {GitLab CI|GitLab CI}, testy, budowanie obrazu w {Dockerze|Docker} i potem automatycznie na {staging|staging}
+no i na produkcję wypuszczamy przez {ArgoCD|ArgoCD}, bo wszystko stoi na {Kubernetesie|Kubernetes}
+każdy {PR|pull request} musi mieć zielone testy, inaczej po prostu nie da się go zatwierdzić
+mamy {pipeline|pipeline} w {GitHub Actions|GitHub Actions}, który na koniec wrzuca obraz do {ECR|ECR}
+wcześniej wypuszczaliśmy ręcznie przez {SSH|SSH} i to, to był koszmar, teraz wszystko leci z {CI/CD|CI/CD}
+na produkcję wchodzimy raz dziennie, a {hotfixy|hotfix} od razu, jak tylko przejdą testy
+konfigurację trzymamy w {Helm chartach|Helm chart} i każde środowisko ma swój plik z wartościami
+infrastrukturę stawiamy {Terraformem|Terraform}, więc nowe środowisko to w sumie jedna komenda
+no i używamy {canary release|canary release}, czyli nowa wersja najpierw idzie do pięciu procent ruchu
+po wypuszczeniu patrzymy w {Grafanę|Grafana}, czy nie skoczyły błędy, i dopiero wtedy idziemy dalej
+jak coś nie gra, to robimy {rollback|rollback} jednym kliknięciem w {ArgoCD|ArgoCD}
+mamy osobny {branch|branch} na każdą wersję i z niego budujemy paczkę
+wydania opisujemy w {changelogu|changelog}, generowanym automatycznie z {commitów|commit}
+testy {end-to-end|end-to-end} w {Cypressie|Cypress} odpalają się na {stagingu|staging} przed każdym wydaniem
+no i u nas wypuszcza się przez {TeamCity|TeamCity}, trochę stare, ale działa i nikt nie chce ruszać
+obrazy podpisujemy i skanujemy {Trivy|Trivy}, zanim w ogóle trafią do rejestru
+{frontend|frontend} wrzucamy na {Netlify|Netlify}, a {backend|backend} na {Railway|Railway}, bo tak było najszybciej
+wdrażanie to u nas {blue-green|blue-green}, czyli stawiamy drugą kopię i tylko przełączamy ruch
+sekrety trzymamy w {Vaulcie|Vault}, a nie w zmiennych w repozytorium, bo raz już się przejechaliśmy
+każda zmiana w bazie idzie przez migracje w {Flywayu|Flyway}, nikt nie klika w produkcyjną bazę ręcznie
+no i mamy {feature flagi|feature flag} w {LaunchDarkly|LaunchDarkly}, więc kod może być na produkcji, a funkcja wyłączona
+{QA|QA} dostaje osobne środowisko na każdy {PR|pull request}, takie środowisko podglądowe
+wypuszczaliśmy przez {Octopusa|Octopus}, bo cała firma siedziała na {.NET|.NET}
+obrazy budujemy w {Kaniko|Kaniko}, bo na klastrze nie mamy dostępu do demona
+u nas jest zasada, że w piątek po południu nic nie wypuszczamy, no chyba że {hotfix|hotfix}
+wersje numerujemy według {semver|semver}, więc od razu widać, czy zmiana coś psuje
+po każdym wydaniu {Slack|Slack} dostaje automatyczną wiadomość z listą zmian
+mamy {pre-commit|pre-commit} z {linterem|linter}, więc brzydki kod w ogóle nie wychodzi z laptopa
+testy jednostkowe idą w {pytest|pytest}, a pokrycie mierzymy {coverage'em|coverage}
+w sumie najdłużej trwa budowanie {frontendu|frontend}, bo {Webpack|Webpack} mieli to z pięć minut
+przeszliśmy z {Webpacka|Webpack} na {Vite|Vite} i budowanie spadło do kilkunastu sekund
+całe wdrażanie opisaliśmy w {Confluence|Confluence}, żeby nowa osoba mogła to zrobić sama
+wcześniej mieliśmy {Travis CI|Travis CI}, ale po zmianie cennika przenieśliśmy się na {CircleCI|CircleCI}
+każda zmiana konfiguracji {Nginxa|Nginx} też idzie przez {code review|code review}, bo raz położyliśmy całą stronę
+no i na koniec {pipeline'u|pipeline} są testy dymne, takie {smoke testy|smoke test}, na produkcji
+paczki publikujemy do prywatnego rejestru w {Artifactory|Artifactory}
+lambdy wrzucamy przez {Serverless Framework|Serverless Framework}, jedna komenda i jest na {AWS-ie|AWS}
+wszystkie obrazy bazują na {Alpine|Alpine}, żeby były małe i szybko się pobierały
+{commit|commit} na głównym {branchu|branch} automatycznie buduje wersję na {staging|staging}
+mamy {Dependabota|Dependabot}, który sam otwiera {PR-y|pull request} z aktualizacjami zależności
+ruch przełączamy na poziomie {load balancera|load balancer}, więc użytkownik nic nie zauważa
+wypuszczanie aplikacji mobilnej to osobna historia, bo {App Store|App Store} potrafi sprawdzać kilka dni
+{testy kontraktowe|contract testing} w {Pact|Pact} pilnują, żeby {backend|backend} nie zepsuł {frontendu|frontend}
+mamy {GitOpsa|GitOps}, czyli stan klastra jest dokładnie tym, co jest w repozytorium
+po każdym wydaniu {Sentry|Sentry} oznacza nową wersję i od razu widać, czy przybyło błędów
+całą infrastrukturę na {AWS-ie|AWS} opisaliśmy w {CDK|CDK}, w {TypeScripcie|TypeScript}
+no i pierwszy raz wypuszczałem coś na {Kubernetesa|Kubernetes} po trzech miesiącach, ręce mi się trzęsły
+zanim zmiana trafi dalej, {SonarQube|SonarQube} musi dać zielone światło
+wypuszczamy kontenery na {ECS|ECS}, bo {Kubernetes|Kubernetes} byłby dla nas za ciężki
+raz w nocy padła baza, bo {Postgres|PostgreSQL} skończył miejsce na dysku przez logi, których nikt nie czyścił
+no i po wydaniu nagle w {Sentry|Sentry} pojawiło się kilka tysięcy błędów na minutę
+okazało się, że nowa wersja {ORM-a|ORM} inaczej budowała zapytania i wszystko zwolniło dziesięć razy
+zrobiliśmy {rollback|rollback}, ale problem został, bo migracja w bazie już się wykonała
+alert przyszedł z {PagerDuty|PagerDuty} o trzeciej w nocy, a ja miałem akurat dyżur
+w {Kibanie|Kibana} było widać, że wszystkie błędy idą z jednego {endpointu|endpoint}
+no i przyczyną był {deadlock|deadlock} w bazie, dwa procesy blokowały sobie nawzajem te same wiersze
+{Kafka|Kafka} przestała przyjmować wiadomości, bo zapchała się partycja i konsumenci nie nadążali
+wyszło na to, że wygasł certyfikat {TLS|TLS} i nikt nie dostał przypomnienia
+zrobiliśmy {hotfix|hotfix} w dwadzieścia minut, ale potem tydzień szukaliśmy, czemu to się w ogóle stało
+po awarii napisaliśmy {postmortem|postmortem} i od tego czasu mamy monitoring na wszystko
+{OOM killer|OOM killer} zabijał nam kontenery, bo ktoś ustawił za mały limit pamięci
+{Elasticsearch|Elasticsearch} przeszedł w tryb tylko do odczytu, bo dysk zapełnił się w dziewięćdziesięciu procentach
+okazało się, że {cache|cache} trzymał stare ceny i klienci płacili mniej, niż powinni
+problem był w {DNS-ie|DNS}, jak zawsze zresztą, każdy, kto robił {DevOps|DevOps}, to zna
+no i {CloudFlare|Cloudflare} miał awarię, więc nasza strona leżała razem z połową internetu
+{memory leak|memory leak} w {Node.js|Node.js}, aplikacja co kilka godzin zjadała całą pamięć
+w {Datadogu|Datadog} zobaczyliśmy, że czas odpowiedzi skoczył z dwustu milisekund do kilku sekund
+zawiódł {load balancer|load balancer}, bo jeden z serwerów odpowiadał, ale zwracał same błędy
+wyłączyliśmy nową funkcję {feature flagą|feature flag} i od razu wszystko wróciło do normy
+dostaliśmy atak {DDoS|DDoS} w czasie największej promocji w roku, masakra
+{race condition|race condition} w koszyku sprawiał, że dwie osoby kupowały ten sam ostatni produkt
+no i {cron|cron} odpalał zadanie dwa razy, bo stał na dwóch serwerach zamiast na jednym
+logi z {Lokiego|Loki} pokazały, że błąd zaczął się dokładnie po zmianie konfiguracji
+{Jaeger|Jaeger} pokazał, że cały czas ucieka na jednym wywołaniu do zewnętrznej usługi
+padł nam {GitLab|GitLab} i przez pół dnia nikt nie mógł nic wypuścić
+{timeout|timeout} był ustawiony na trzydzieści sekund, a usługa obok odpowiadała po czterdziestu
+{webhook|webhook} od dostawcy płatności przychodził podwójnie i naliczaliśmy dwa razy
+od tej awarii mamy {circuit breaker|circuit breaker} na każdym połączeniu z zewnętrznym serwisem
+replikacja w {MySQL-u|MySQL} się rozjechała i odczyty pokazywały dane sprzed godziny
+wszystko przez jedną literówkę w pliku {YAML|YAML}, wcięcie o jedną spację za dużo
+po aktualizacji {Javy|Java} jedna z bibliotek przestała działać i nikt tego nie złapał w testach
+{Prometheus|Prometheus} nie alarmował, bo próg był ustawiony tak wysoko, że nigdy nie strzelał
+okazało się, że {backup|backup} robił się codziennie, ale nikt nigdy nie sprawdził, czy da się go odtworzyć
+{SSL|SSL} na jednej z domen wygasł w sobotę rano i tak sobie leżało do poniedziałku
+{health check|health check} zwracał zawsze ok, nawet jak baza była niedostępna
+usługa w {Go|Go} wpadła w nieskończoną pętlę przy pustej odpowiedzi z {Stripe'a|Stripe}
+no i {Celery|Celery} miał zapchaną kolejkę na kilkaset tysięcy zadań
+problem był w {connection poolu|connection pool}, aplikacja otwierała połączenia i ich nie oddawała
+napisałem skrypt w {Bashu|Bash}, który ręcznie restartował usługę co godzinę, zanim znaleźliśmy prawdziwą przyczynę
+wywaliło się {SMTP|SMTP} i przez dwa dni nie wychodziły żadne maile do klientów
+{CDN|CDN} serwował starą wersję plików i pół użytkowników miało rozjechany wygląd strony
+po incydencie dodaliśmy {rate limiting|rate limiting}, żeby jeden klient nie mógł położyć całego systemu
+{index|index} w bazie zniknął po migracji i proste zapytanie liczyło się minutę
+zawiódł {failover|failover}, bo zapasowa baza miała inną wersję niż główna
+{GraphQL|GraphQL} pozwalał na tak głębokie zapytania, że jeden klient położył serwer
+w nocy skończyły się {inode'y|inode} na dysku, czego w ogóle nie monitorowaliśmy
+{retry|retry} bez przerwy między próbami tylko dobił usługę, która i tak ledwo żyła
+od tamtej pory na każdy incydent mamy {runbook|runbook} w {Confluence|Confluence}
+{Kubernetes|Kubernetes} w kółko restartował poda, bo {liveness probe|liveness probe} był za agresywny
+na co dzień siedzę w {VS Code|VS Code}, a do zapytań do bazy używam {DBeavera|DBeaver}
+zadania mamy w {Jirze|Jira}, a dokumentację w {Confluence|Confluence}, standard w sumie
+komunikacja to głównie {Slack|Slack}, maile prawie zniknęły
+do testowania zapytań używam {Postmana|Postman}, mam tam całe kolekcje dla każdego środowiska
+w {IntelliJ|IntelliJ} piszę {Javę|Java}, a do {Pythona|Python} wolę {PyCharma|PyCharm}
+no i ostatnio dużo korzystam z {GitHub Copilota|GitHub Copilot}, chociaż czasem podpowiada głupoty
+makiety dostajemy z {Figmy|Figma} i stamtąd od razu biorę kolory i odstępy
+taski trzymamy w {ClickUpie|ClickUp}, a wcześniej było {Trello|Trello}, ale się nie skalowało
+terminal to u mnie {iTerm|iTerm} z {zsh|zsh}, i do tego masa aliasów
+do diagramów architektury używamy {draw.io|draw.io}, a na warsztaty {Miro|Miro}
+{Notion|Notion} służy nam za bazę wiedzy, wszystko od procesów po notatki ze spotkań
+logi przeglądam w {Kibanie|Kibana}, metryki w {Grafanie|Grafana}, a błędy w {Sentry|Sentry}
+do kontenerów lokalnie mam {Docker Desktop|Docker Desktop}, chociaż ostatnio testuję {Podmana|Podman}
+w sumie najważniejsze narzędzie to {Git|Git}, bez niego to nie wyobrażam sobie pracy
+{Insomnia|Insomnia} czasem zamiast {Postmana|Postman}, bo jest lżejsza
+notatki techniczne piszę w {Obsidianie|Obsidian}, w zwykłym {Markdownie|Markdown}
+spotkania z klientem mamy na {Zoomie|Zoom}, a wewnętrzne na {Google Meet|Google Meet}
+do code review używam rozszerzenia {GitLens|GitLens}, widać od razu, kto i kiedy zmienił linijkę
+{Jupyter|Jupyter} do szybkich analiz, a potem przepisuję to na normalny skrypt
+{Bitbucket|Bitbucket} był u nas wcześniej, teraz wszystko przeszło na {GitHuba|GitHub}
+w {Linearze|Linear} zgłoszenia ładują się błyskawicznie, po {Jirze|Jira} to była ulga
+{Vim|Vim} tylko na serwerach, jak coś trzeba szybko poprawić w konfiguracji
+{Homebrew|Homebrew} do instalowania wszystkiego na Macu, bez tego ani rusz
+paczki w {Pythonie|Python} instaluję przez {Poetry|Poetry}, bo pilnuje wersji
+do zarządzania wersjami {Node'a|Node.js} używam {nvm|nvm}, bo każdy projekt ma inną
+{Outlook|Outlook} tylko do kalendarza, bo firma tak wymaga
+w {Xcode|Xcode} robię tylko to, co muszę, resztę wolę pisać w zwykłym edytorze
+lokalnie testuję maile przez {Mailpita|Mailpit}, żeby przypadkiem nic nie poszło do klientów
+{Loom|Loom} do nagrywania krótkich filmików, jak coś jest trudno opisać słowami
+{Sourcetree|Sourcetree} używałem na początku, teraz już wszystko w terminalu
+{ESLint|ESLint} i {Prettier|Prettier} pilnują, żeby kod wyglądał tak samo u wszystkich
+do baz {NoSQL|NoSQL} używam {MongoDB Compass|MongoDB Compass}, bo da się szybko przejrzeć dokumenty
+do tłumaczeń w aplikacji mamy {Crowdin|Crowdin}, tłumacze pracują tam bez nas
+{Raycast|Raycast} zamiast zwykłej wyszukiwarki na Macu, oszczędza mi masę klikania
+{tmux|tmux} na serwerze, żeby długie zadania nie padały po zerwaniu połączenia
+{Wireshark|Wireshark} raz uratował nam tydzień, jak szukaliśmy problemu z siecią
+{Chrome DevTools|Chrome DevTools} to chyba narzędzie, którego używam najczęściej, zaraz po edytorze
+{k9s|k9s} do podglądania klastra, bo samo {kubectl|kubectl} to za dużo pisania
+dokumentację {endpointów|endpoint} generujemy ze {Swaggera|Swagger}, więc zawsze jest aktualna
+{Dependabot|Dependabot} i {Snyk|Snyk} pilnują dziurawych zależności
+{Lens|Lens} do {Kubernetesa|Kubernetes}, jak muszę coś pokazać komuś mniej technicznemu
+do {SQL-a|SQL} piszę w {DataGripie|DataGrip}, bo ma najlepsze podpowiedzi
+w {Excalidraw|Excalidraw} rysuję szybkie szkice na spotkaniach
+{Grammarly|Grammarly} poprawia mi angielski w dokumentacji, bo piszemy wszystko po angielsku
+{Zapier|Zapier} łączy nam formularze z {Slackiem|Slack}, bez pisania kodu
+do profilowania {Javy|Java} używam {VisualVM|VisualVM}, jak coś zjada za dużo pamięci
+{Storybook|Storybook} to nasz katalog komponentów, projektanci tam zaglądają codziennie
+{Raindrop|Raindrop} trzyma mi wszystkie linki do dokumentacji, posortowane po projektach
+{Tableau|Tableau} tylko do raportów dla zarządu, bo oni to lubią
+do szyfrowanych haseł zespołu mamy {Bitwardena|Bitwarden}, nikt nie trzyma ich w notatkach
+pracujemy w {Kanbanie|Kanban}, bez stałych iteracji, bierzemy zadania z góry tablicy
+codziennie rano jest {daily|daily}, piętnaście minut, każdy mówi, co robi i czy ma {blockera|blocker}
+{backlog|backlog} porządkujemy raz w tygodniu z {product ownerem|product owner}
+zadania szacujemy w {story pointach|story points}, chociaż szczerze to nikt w nie do końca nie wierzy
+mamy {limit WIP|WIP limit}, więc nie można zacząć nowego zadania, dopóki stare nie skończy się
+co dwa tygodnie jest {retro|retrospective}, gdzie mówimy, co poszło dobrze, a co nie
+wcześniej pracowaliśmy kaskadowo, wszystko było rozpisane w {MS Project|MS Project} na pół roku do przodu
+zadanie trafia do {QA|QA}, zanim ktokolwiek uzna je za skończone
+mamy {definition of done|definition of done}, czyli listę rzeczy, które zadanie musi spełnić
+{tech lead|tech lead} pilnuje, żeby w każdym tygodniu było trochę czasu na dług techniczny
+{refinement|refinement} robimy w środy, żeby zadania były gotowe przed planowaniem
+{OKR-y|OKR} ustalamy na kwartał i do nich dopasowujemy priorytety
+każde zgłoszenie ma {acceptance criteria|acceptance criteria}, inaczej nie bierzemy go do pracy
+pracujemy w parach, takie {pair programming|pair programming}, zwłaszcza przy trudnych rzeczach
+{SAFe|SAFe} wprowadzili u nas na poziomie całej firmy i spotkań zrobiło się dwa razy więcej
+{lead time|lead time} spadł nam o połowę, odkąd przeszliśmy na mniejsze zadania
+{Shape Up|Shape Up} testowaliśmy przez kwartał, sześć tygodni pracy i dwa tygodnie przerwy
+{PM|PM} pilnuje terminów, a my pilnujemy, żeby jakość nie poszła w dół
+na tablicy w {Jirze|Jira} mamy kolumny od pomysłu aż do produkcji
+{user story|user story} piszemy z perspektywy użytkownika, a nie systemu
+{spike|spike} robimy, jak nie wiemy, ile coś zajmie, i najpierw badamy temat dzień czy dwa
+{velocity|velocity} liczymy, ale nie porównujemy zespołów między sobą, bo to bez sensu
+demo dla klienta jest co miesiąc na {stagingu|staging}, pokazujemy działające rzeczy, a nie slajdy
+{burndown chart|burndown chart} wisiał u nas na ekranie, ale nikt na niego nie patrzył
+{mob programming|mob programming} raz w tygodniu, cały zespół nad jednym problemem
+{Kanban|Kanban} lepiej się sprawdził w utrzymaniu, bo zgłoszenia przychodzą nieregularnie
+{roadmapę|roadmap} trzymamy w {Productboardzie|Productboard}, żeby było widać, co jest dalej
+zadania w {Jirze|Jira} dzielimy tak, żeby każde dało się zrobić w maksymalnie dwa dni
+{cycle time|cycle time} mierzymy automatycznie z historii zadań w {Linearze|Linear}
+na {planningu|planning} biorę tylko tyle, ile naprawdę mogę zrobić, nie więcej
+{BDD|BDD} wprowadziliśmy, żeby biznes i programiści mówili tym samym językiem
+{TDD|TDD} stosuję przy logice biznesowej, przy interfejsie raczej nie
+{dług techniczny|technical debt} oznaczamy osobną etykietą i spłacamy go co tydzień
+{kick-off|kick-off} projektu robimy zawsze z klientem na miejscu
+{SLA|SLA} na zgłoszenia od klientów to cztery godziny w dni robocze
+{on-call|on-call} mamy rotacyjnie, każdy jeden tydzień w miesiącu
+na tablicy {Kanban|Kanban} widać od razu, gdzie się korkuje praca
+{grooming|grooming} to u nas to samo co {refinement|refinement}, po prostu stara nazwa
+{scope creep|scope creep} był największym problemem, klient co tydzień dorzucał coś nowego
+{MVP|MVP} ustalamy na początku, żeby wiedzieć, co jest naprawdę potrzebne na start
+pracujemy w {LeSS|LeSS}, kilka zespołów na jednym produkcie
+{Lean|Lean} w praktyce oznaczał u nas wyrzucenie połowy spotkań
+{RACI|RACI} rozpisaliśmy, żeby było jasne, kto za co odpowiada
+{design review|design review} jest przed każdym większym zadaniem, żeby nie kodować w ciemno
+priorytety ustalamy metodą {MoSCoW|MoSCoW}, wszystko, co nie jest musem, czeka
+sync z innym zespołem mamy raz w tygodniu, bo dzielimy jedną bazę w {MongoDB|MongoDB}
+{hackathon|hackathon} raz na kwartał, dwa dni na dowolny pomysł
+{ADR-y|ADR} spisujemy przy każdej ważnej decyzji architektonicznej
+{standup|standup} na stojąco, żeby nikt nie miał ochoty go przeciągać
+{release train|release train} co miesiąc, wszystkie zespoły wypuszczają razem
+o jakość dbam głównie przez {code review|code review}, każdy {PR|pull request} ogląda co najmniej jedna osoba
+piszę {unit testy|unit test} do całej logiki biznesowej, a do reszty testy integracyjne
+{linter|linter} odpala się przy każdym {commicie|commit}, więc literówek w stylu nie ma
+{refactoring|refactoring} robię na bieżąco, zasada skauta, zostaw kod lepszym, niż go zastałeś
+w {Javie|Java} testujemy w {JUnicie|JUnit}, a zależności podmieniamy {Mockito|Mockito}
+{SonarQube|SonarQube} pokazuje {code smelle|code smell} i duplikaty, więc od razu wiadomo, co poprawić
+pokrycie testami w {Codecov|Codecov} mamy na poziomie osiemdziesięciu procent, ale bardziej patrzę, co jest przetestowane
+{testy mutacyjne|mutation testing} w {Stryker|Stryker} pokazały, że połowa naszych testów nic nie sprawdzała
+w {TypeScripcie|TypeScript} mamy {strict mode|strict mode}, więc kompilator łapie masę błędów
+typy w {Pythonie|Python} sprawdzamy {mypy|mypy}, inaczej w dużym projekcie się nie da
+{QA|QA} pisze scenariusze w {Gherkinie|Gherkin}, a my je potem automatyzujemy
+{SOLID|SOLID} to dla mnie bardziej zdrowy rozsądek niż reguły do wkuwania
+{clean code|clean code} czytałem na studiach i dopiero w pracy zrozumiałem, o co tam chodziło
+{testy snapshotowe|snapshot testing} w {Jeście|Jest} pilnują, żeby komponenty nie zmieniały się przypadkiem
+{Playwright|Playwright} do testów w przeglądarce, odkąd przestaliśmy walczyć z niestabilnym {Selenium|Selenium}
+mamy {pre-commit hooki|pre-commit hook}, które formatują kod {Blackiem|Black} przed każdym zapisem
+{design patterns|design patterns} stosuję, jak naprawdę pasują, a nie na siłę
+{dependency injection|dependency injection} bardzo ułatwia testowanie, wszystko da się podmienić
+dokumentację piszę w kodzie, w {docstringach|docstring}, żeby była blisko tego, co opisuje
+każda funkcja w {Ruście|Rust} jest sprawdzona przez {Clippy|Clippy}, zanim w ogóle trafi do przeglądu
+{mocki|mock} staram się ograniczać, bo potem testy sprawdzają {mocki|mock}, a nie kod
+w {PHP|PHP} używamy {PHPStana|PHPStan} na najwyższym poziomie i to, to bardzo pomaga
+{feature toggle|feature toggle} pozwala nam testować na produkcji bez ryzyka
+{pair review|pair review} robimy przy trudnych zmianach, siadamy razem i przechodzimy przez kod
+{test pyramid|test pyramid}, czyli dużo szybkich testów na dole i mało wolnych na górze
+{contract testy|contract testing} sprawdzają, czy {mikroserwisy|microservice} dalej się rozumieją
+w {React Testing Library|React Testing Library} testuję to, co widzi użytkownik, a nie szczegóły
+{static analysis|static analysis} w {CI|CI} blokuje zmiany z oczywistymi błędami
+{Checkstyle|Checkstyle} w projekcie {Javowym|Java} pilnuje nazw i formatowania
+mierzymy {cyclomatic complexity|cyclomatic complexity} i za skomplikowane funkcje wracają do poprawki
+{property-based testing|property-based testing} w {Hypothesis|Hypothesis} znalazł błędy, o których nikt nie pomyślał
+{Storybook|Storybook} z testami wizualnymi łapie zmiany w wyglądzie, zanim zobaczy je klient
+{Ruff|Ruff} zastąpił nam trzy różne narzędzia i działa sto razy szybciej
+{testy obciążeniowe|load testing} robimy w {k6|k6} przed każdą dużą kampanią
+{fixtures|fixtures} w {pytest|pytest} bardzo upraszczają przygotowanie danych do testów
+{boy scout rule|boy scout rule} to chyba najważniejsza zasada w naszym zespole
+po każdym błędzie na produkcji dopisujemy {test regresyjny|regression test}, żeby nie wrócił
+{Detekt|Detekt} dla {Kotlina|Kotlin}, bo inaczej każdy pisze trochę po swojemu
+{coverage|coverage} poniżej progu blokuje {pipeline|pipeline}, ale próg ustawiliśmy rozsądnie
+{Testcontainers|Testcontainers} stawiają prawdziwą bazę do testów, a nie jakąś podróbkę
+w {Go|Go} testy są wbudowane w język, więc nie ma wymówek
+{code owners|code owners} wymuszają, żeby zmiany w krytycznych miejscach oglądał ktoś, kto je zna
+{SonarCloud|SonarCloud} komentuje bezpośrednio w {PR-ach|pull request}, więc nic nie umknie
+{TDD|TDD} na początku spowalnia, ale potem oszczędza godziny debugowania
+{Cypress|Cypress} nagrywa wideo z nieudanych testów i od razu widać, co poszło nie tak
+{Lighthouse|Lighthouse} sprawdza wydajność i dostępność przy każdym wydaniu {frontendu|frontend}
+{axe|axe} do testów dostępności, bo klient wymagał zgodności z {WCAG|WCAG}
+{README|README} w każdym repozytorium musi mówić, jak uruchomić projekt w pięć minut
+{code coverage|code coverage} to tylko liczba, ważniejsze są dobre asercje
+{Pact|Pact} i {Wiremock|WireMock} do testowania integracji bez prawdziwych usług
+pracujemy na {GitHubie|GitHub}, każdy ma swój {branch|branch} na zadanie
+{branche|branch} nazywamy od numeru zadania w {Jirze|Jira}, więc od razu wiadomo, czego dotyczą
+{commity|commit} piszemy według {Conventional Commits|Conventional Commits}, żeby generować {changelog|changelog}
+przed wysłaniem do przeglądu robię {rebase|rebase} na główną gałąź, żeby historia była czysta
+{squash|squash} przy zatwierdzaniu {PR-a|pull request}, więc na głównej gałęzi jest jeden {commit|commit} na zadanie
+{Git Flow|Git Flow} był u nas za ciężki, przeszliśmy na {trunk-based development|trunk-based development}
+konflikty rozwiązuję w {VS Code|VS Code}, ma bardzo wygodny widok trzech stron
+{cherry-pick|cherry-pick} robię, jak poprawka musi trafić też do starszej wersji
+{tagi|tag} w {Gicie|Git} oznaczają każdą wydaną wersję
+{monorepo|monorepo} w {Nx|Nx}, wszystkie aplikacje i biblioteki w jednym miejscu
+{GitLab|GitLab} ma u nas wszystko w jednym, repozytoria, {CI|CI} i rejestr obrazów
+{.gitignore|.gitignore} pilnuje, żeby nikt nie wrzucił przypadkiem pliku z hasłami
+{Git LFS|Git LFS} do dużych plików, bo inaczej repozytorium puchło do gigabajtów
+{stash|stash} ratuje mi życie, jak muszę nagle przełączyć się na inne zadanie
+{bisect|bisect} w {Gicie|Git} znalazł {commit|commit}, który zepsuł wydajność, w dziesięć minut
+{branch protection|branch protection} na głównej gałęzi, nikt nie może wrzucić bez przeglądu
+{submoduły|submodule} mieliśmy kiedyś i szczerze, nigdy więcej
+{draft PR|draft pull request} otwieram wcześnie, żeby ktoś mógł zerknąć, zanim skończę
+{pre-receive hook|pre-receive hook} na serwerze blokuje zbyt duże pliki
+historię {commitów|commit} trzymamy krótką, jeden {commit|commit} to jedna logiczna zmiana
+{forka|fork} robię, jak chcę coś poprawić w bibliotece open source
+{Gerrit|Gerrit} mieliśmy w poprzedniej firmie, każdy {commit|commit} przeglądany osobno
+{reflog|reflog} uratował mi kiedyś cały dzień pracy po złym {resecie|reset}
+{GitHub Copilot|GitHub Copilot} podpowiada mi nawet opisy {commitów|commit}, chociaż nie zawsze trafnie
+{Lerna|Lerna} zarządza wersjami paczek w naszym {monorepo|monorepo}
+{semantic release|semantic release} sam podbija wersję na podstawie {commitów|commit}
+{revert|revert} robimy zamiast przepisywania historii na wspólnej gałęzi
+{CODEOWNERS|CODEOWNERS} automatycznie dodaje właściwe osoby do przeglądu
+{pull requesty|pull request} staramy się trzymać małe, maksymalnie kilkaset linijek
+{GitHub Issues|GitHub Issues} do zgłoszeń od społeczności, a wewnętrzne w {Jirze|Jira}
+{hooki|hook} w {Husky|Husky} odpalają testy przed wypchnięciem zmian
+{gitk|gitk} używałem do oglądania historii, teraz robię to w {GitLensie|GitLens}
+{release branch|release branch} tworzymy tydzień przed wydaniem i tam idą tylko poprawki
+{blame|blame} w {Gicie|Git} to nie szukanie winnych, tylko szukanie kontekstu
+{feature branch|feature branch} żyje maksymalnie kilka dni, potem robi się bałagan
+{GitHub Codespaces|GitHub Codespaces} pozwala nowej osobie pracować od pierwszej godziny
+{Gitea|Gitea} postawiliśmy na własnym serwerze dla projektów wewnętrznych
+{worktree|worktree} w {Gicie|Git} pozwala mi mieć dwie gałęzie naraz w osobnych katalogach
+{pre-push hook|pre-push hook} blokuje wypchnięcie, jak testy nie przechodzą
+{signed commits|signed commits} wymagamy w projektach dla klienta z sektora finansowego
+{Sourcegraph|Sourcegraph} do przeszukiwania kodu we wszystkich repozytoriach naraz
+{GitHub Actions|GitHub Actions} odpala się przy każdym {pushu|push}, nawet na {draft PR-ach|draft pull request}
+{PR template|PR template} wymusza opis, testy i zrzuty ekranu przy zmianach w wyglądzie
+{bitbucketowe|Bitbucket} {pipelines|pipelines} mieliśmy wcześniej, teraz wszystko w {GitHub Actions|GitHub Actions}
+{rebase interaktywny|interactive rebase} robię, żeby posprzątać {commity|commit} przed przeglądem
+{Gitflow|Git Flow} zostawiliśmy tylko w aplikacji mobilnej, bo tam wydania są rzadkie
+{shallow clone|shallow clone} przyspieszył nam {pipeline|pipeline} o kilka minut
+{CODEOWNERS|CODEOWNERS} i {branch protection|branch protection} razem dają naprawdę spokój
+{GitKraken|GitKraken} polecam ludziom, którzy boją się terminala
+system był podzielony na {mikroserwisy|microservice}, każdy z własną bazą w {PostgreSQL-u|PostgreSQL}
+komunikacja między usługami szła przez {Kafkę|Kafka}, a synchroniczne wywołania przez {gRPC|gRPC}
+przed wszystkim stał {gateway|gateway} w {Kongu|Kong}, który pilnował autoryzacji
+sesje trzymaliśmy w {Memcached|Memcached}, bo potrzebowaliśmy szybkiego dostępu
+wyszukiwanie produktów było na {Elasticsearchu|Elasticsearch}, synchronizowane z bazą przez {Debezium|Debezium}
+{event sourcing|event sourcing} w module zamówień, każda zmiana zapisana jako zdarzenie
+{CQRS|CQRS} rozdzielał nam zapis i odczyt, odczyty szły z osobnej repliki
+całość stała na {Kubernetesie|Kubernetes}, każda usługa miała swój {Helm chart|Helm chart}
+{service mesh|service mesh} w {Istio|Istio} dawał nam szyfrowanie i metryki bez zmian w kodzie
+pliki trzymaliśmy w {MinIO|MinIO}, bo klient nie chciał chmury publicznej
+{monolit|monolith} w {Django|Django} rozbijaliśmy stopniowo, kawałek po kawałku
+{DDD|DDD} pomógł nam podzielić system na sensowne {bounded contexty|bounded context}
+analityka szła do {ClickHouse'a|ClickHouse}, bo zwykła baza nie dawała rady z ilością danych
+{Nginx|Nginx} robił za {reverse proxy|reverse proxy} i serwował pliki statyczne
+{hexagonal architecture|hexagonal architecture} w nowych usługach, logika oddzielona od infrastruktury
+{saga|saga} koordynowała zamówienie przez kilka usług, z kompensacją przy błędzie
+{Kafka Streams|Kafka Streams} liczyło nam statystyki w czasie rzeczywistym
+dane historyczne lądowały w {S3|S3} w formacie {Parquet|Parquet}
+{Docker|Docker} lokalnie, a na produkcji to samo na {Kubernetesie|Kubernetes}
+{outbox pattern|outbox pattern} gwarantował, że zdarzenie wyjdzie dokładnie wtedy, kiedy zapisze się zmiana
+{backend for frontend|backend for frontend} dla aplikacji mobilnej, bo potrzebowała innych danych niż strona
+{Cassandra|Cassandra} do danych z czujników, miliony zapisów na minutę
+{Consul|Consul} do odkrywania usług, zanim przeszliśmy na {Kubernetesa|Kubernetes}
+{GraphQL federation|GraphQL federation} łączyła schematy z kilku zespołów w jeden
+{Temporal|Temporal} do długich procesów, które mogą trwać nawet kilka dni
+{RabbitMQ|RabbitMQ} do zadań w tle, {Kafka|Kafka} do zdarzeń między usługami
+{sharding|sharding} bazy po kliencie, bo jeden duży klient zjadał całą resztę
+{Elasticsearch|Elasticsearch} plus {Logstash|Logstash} plus {Kibana|Kibana}, czyli klasyczny {ELK|ELK}
+{Envoy|Envoy} jako {sidecar|sidecar} przy każdej usłudze
+{serverless|serverless} na {AWS Lambda|AWS Lambda} do rzadkich zadań, żeby nie płacić za bezczynne serwery
+{DynamoDB|DynamoDB} do koszyków, bo potrzebowaliśmy przewidywalnego czasu odpowiedzi
+{SQS|SQS} rozdzielał zadania między workery, a {SNS|SNS} rozsyłał powiadomienia
+{Neo4j|Neo4j} do relacji między użytkownikami, w zwykłej bazie to by się nie dało
+{feature store|feature store} trzymał cechy dla modeli, żeby trening i produkcja widziały to samo
+{Vault|Vault} rozdawał sekrety usługom, nikt nie miał haseł w konfiguracji
+{OpenTelemetry|OpenTelemetry} zbierało ślady ze wszystkich usług w jednym formacie
+{CDN|CDN} przed całym {frontendem|frontend}, żeby strona ładowała się szybko w całej Europie
+{read replica|read replica} odciążała główną bazę przy raportach
+{Spring Cloud|Spring Cloud} spinał nam usługi w {Javie|Java}
+{SQLite|SQLite} w aplikacji mobilnej do pracy bez internetu
+{Debezium|Debezium} czytał zmiany z bazy i wypychał je do {Kafki|Kafka}
+{Flink|Flink} przetwarzał strumień kliknięć w czasie rzeczywistym
+{modularny monolit|modular monolith} okazał się lepszy niż {mikroserwisy|microservice} dla małego zespołu
+{WebSockety|WebSocket} do powiadomień na żywo, reszta zwykłym {RESTem|REST}
+{Hasura|Hasura} dawała nam {GraphQL|GraphQL} nad bazą prawie bez pisania kodu
+{Traefik|Traefik} sam konfigurował trasy na podstawie etykiet kontenerów
+{OAuth|OAuth} i {OpenID Connect|OpenID Connect} przez {Keycloaka|Keycloak}, jeden login do wszystkiego
+idempotencja każdego wywołania, bo wiadomości z {Kafki|Kafka} mogły przyjść dwa razy
+{Snowflake|Snowflake} jako hurtownia danych, a {dbt|dbt} do transformacji
+{edge functions|edge functions} na {Vercelu|Vercel} do personalizacji bez opóźnień
+nowy pomysł zaczynam od {MVP|MVP}, najmniejszej rzeczy, którą da się pokazać użytkownikom
+najpierw robię klikalny prototyp w {Figmie|Figma} i pokazuję go kilku osobom
+jak trzeba szybko, to {Next.js|Next.js} na {Vercelu|Vercel} i baza w {Supabase|Supabase}, w weekend da się postawić
+sprawdzamy pomysł {A/B testem|A/B test}, zanim zainwestujemy w pełną wersję
+na początku zawsze {landing page|landing page} z zapisami, żeby sprawdzić, czy ktoś w ogóle jest zainteresowany
+dane z pierwszych tygodni zbieramy w {Mixpanelu|Mixpanel} i patrzymy, co ludzie naprawdę klikają
+prototyp w {Streamlicie|Streamlit} pokazałem zarządowi w dwa dni, a decyzja zapadła od ręki
+{no-code|no-code} w {Bubble|Bubble} wystarczył, żeby sprawdzić, czy ktoś zapłaci
+hipotezy spisujemy w {Notionie|Notion} na początku, żeby potem wiedzieć, czy pomysł się sprawdził
+{user research|user research} robimy przed pierwszą linijką kodu, inaczej budujemy w ciemno
+{Firebase|Firebase} jest świetny na start, bo logowanie i baza są od razu
+{feature flag|feature flag} pozwala nam pokazać nową funkcję tylko części użytkowników
+{Python|Python} do szybkiego sprawdzenia, czy algorytm w ogóle ma sens
+{Hotjar|Hotjar} pokazał nam, że nikt nie dochodził do drugiego kroku formularza
+{Retool|Retool} do wewnętrznych narzędzi, bo panel administracyjny powstał w jeden dzień
+{Stripe|Stripe} od pierwszego dnia, żeby od razu sprawdzić, czy ludzie płacą
+{Google Analytics|Google Analytics} plus {Tag Manager|Tag Manager} na każdej nowej stronie
+{product discovery|product discovery} to u nas osobny etap, zanim cokolwiek trafi do {backlogu|backlog}
+{Typeform|Typeform} do ankiet z użytkownikami, bo ładnie wygląda i ludzie je kończą
+{OpenAI|OpenAI} do pierwszej wersji funkcji z tekstem, a dopiero potem myślimy o własnym modelu
+{LLM|LLM} w prototypie, żeby sprawdzić, czy ludzie w ogóle chcą takiej funkcji
+{Webflow|Webflow} do stron marketingowych, żeby programiści nie tracili na to czasu
+{PostHog|PostHog} do analityki i {feature flag|feature flag} w jednym narzędziu
+{north star metric|north star metric} ustalamy dla każdego nowego produktu
+{Kotlin Multiplatform|Kotlin Multiplatform} sprawdzaliśmy, żeby nie pisać logiki dwa razy
+{Expo|Expo} do szybkiej aplikacji mobilnej, testowaliśmy ją na telefonach od razu
+{Airtable|Airtable} był naszą pierwszą bazą danych, zanim w ogóle był jakiś {backend|backend}
+{customer journey|customer journey} rysujemy na {Miro|Miro} z całym zespołem
+{cohort analysis|cohort analysis} pokazała, że użytkownicy wracają tylko w pierwszym tygodniu
+{Lovable|Lovable} wygenerował nam pierwszą wersję interfejsu w godzinę
+{n8n|n8n} łączył wszystkie usługi w prototypie, zanim napisaliśmy prawdziwą integrację
+{Mailchimp|Mailchimp} do pierwszej kampanii, żeby sprawdzić, czy ktoś kliknie
+{wireframe|wireframe} najpierw na kartce, potem w {Figmie|Figma}
+{product-market fit|product-market fit} to było nasze jedyne pytanie przez pierwsze pół roku
+{Retool|Retool} plus {PostgreSQL|PostgreSQL} i mieliśmy panel dla działu obsługi
+{Google Sheets|Google Sheets} jako {backend|backend} w pierwszej wersji, serio, i działało
+{Make|Make} do automatyzacji, zanim zatrudniliśmy pierwszego programistę
+{Lean Canvas|Lean Canvas} wypełniamy na start, żeby nazwać ryzyka
+{smoke test|smoke test} marketingowy, czyli reklama produktu, którego jeszcze nie ma
+{Amplitude|Amplitude} śledzi każdy krok w aplikacji, wiemy, gdzie ludzie odpadają
+{Vercel|Vercel} daje podgląd każdej zmiany pod osobnym adresem, klient klika i komentuje
+{dogfooding|dogfooding}, czyli sami używamy produktu, zanim damy go klientom
+{Framer|Framer} do animowanych prototypów, które wyglądają prawie jak prawdziwa aplikacja
+{Calendly|Calendly} do umawiania rozmów z pierwszymi użytkownikami
+{Intercom|Intercom} na stronie, żeby od razu rozmawiać z ludźmi, którzy mają problem
+{MVP|MVP} wypuściliśmy po sześciu tygodniach i połowę funkcji od razu wyrzuciliśmy
+{SaaS|SaaS} od początku, bo klienci nie chcieli niczego instalować
+{Replit|Replit} do szybkich eksperymentów, bez stawiania czegokolwiek lokalnie
+{beta testy|beta testing} z dwudziestoma firmami, zanim otworzyliśmy rejestrację dla wszystkich
+najwięcej pracowałem z {AWS-em|AWS}, głównie {EC2|EC2}, {S3|S3} i {RDS|RDS}
+w poprzedniej firmie wszystko stało na {Google Cloud|Google Cloud}, aplikacje w {Cloud Run|Cloud Run}
+infrastrukturę opisuję w {Terraformie|Terraform}, ręcznie w konsoli nic nie klikamy
+{DevOps|DevOps} to u nas nie osobny dział, tylko każdy zespół dba o swoje usługi
+{Ansible|Ansible} konfigurował nam serwery, zanim przenieśliśmy się do chmury
+{Kubernetes|Kubernetes} na {EKS-ie|EKS}, a mniejsze usługi na {Fargate|Fargate}
+koszty chmury pilnujemy w {Cost Explorerze|Cost Explorer}, bo raz rachunek nas zaskoczył
+{IAM|IAM} ustawiamy według zasady najmniejszych uprawnień, nikt nie ma dostępu do wszystkiego
+{VPC|VPC} podzieliliśmy na podsieci publiczne i prywatne, baza nigdy nie jest widoczna z zewnątrz
+{CloudWatch|CloudWatch} zbiera logi, ale do szukania i tak przerzucamy je do {OpenSearcha|OpenSearch}
+{Pulumi|Pulumi} testowaliśmy, bo infrastrukturę da się wtedy pisać w {TypeScripcie|TypeScript}
+{DigitalOcean|DigitalOcean} do mniejszych projektów, bo jest prostszy i tańszy
+{Hetzner|Hetzner} do serwerów dedykowanych, płacimy ułamek tego, co w dużej chmurze
+{self-hosting|self-hosting} {GitLaba|GitLab} na własnym serwerze, bo klient tak wymagał
+{Cloud Functions|Cloud Functions} do przetwarzania plików zaraz po wrzuceniu
+{autoscaling|autoscaling} dorzuca serwery, jak ruch rośnie, i zabiera, jak spada
+{spot instances|spot instances} do zadań, które mogą się przerwać, oszczędność była ogromna
+{CloudFormation|CloudFormation} zastąpiliśmy {Terraformem|Terraform}, bo był czytelniejszy
+{Packer|Packer} buduje obrazy maszyn ze wszystkim zainstalowanym
+{Route 53|Route 53} do domen, a certyfikaty z {ACM|ACM} odnawiają się same
+{GCP|GCP} wybraliśmy przez {BigQuery|BigQuery}, bo analitycy go uwielbiali
+{Lambda|AWS Lambda} plus {SQS|SQS} przetwarzały zamówienia bez żadnego stałego serwera
+{multi-AZ|multi-AZ} dla bazy, żeby awaria jednej strefy nas nie położyła
+{Heroku|Heroku} było super, dopóki nie zobaczyliśmy rachunku przy większym ruchu
+{OpenShift|OpenShift} u klienta z bankowości, bo tam {Kubernetes|Kubernetes} musi mieć certyfikaty
+{Cloudflare Workers|Cloudflare Workers} do przekierowań i prostych rzeczy na brzegu sieci
+{Elastic Beanstalk|Elastic Beanstalk} na początku, potem przenieśliśmy się na kontenery
+{GKE|GKE} w trybie {Autopilot|Autopilot}, nie musimy w ogóle myśleć o węzłach
+{Secrets Manager|Secrets Manager} trzyma hasła do baz i sam je zmienia co miesiąc
+{Grafana Cloud|Grafana Cloud} do monitoringu, żeby nie utrzymywać tego samemu
+{Fly.io|Fly.io} do małych aplikacji, które muszą być blisko użytkowników
+{infrastructure as code|infrastructure as code} to dla mnie absolutna podstawa
+{VPN|VPN} do sieci firmowej, a dostęp do serwerów tylko przez {bastion|bastion}
+{Kustomize|Kustomize} do różnic między środowiskami w {Kubernetesie|Kubernetes}
+{Cloud SQL|Cloud SQL} zamiast własnej bazy, bo kopie zapasowe robią się same
+{Railway|Railway} do szybkich projektów, wrzucasz repozytorium i działa
+{Firebase Hosting|Firebase Hosting} dla prostych stron, za darmo przy małym ruchu
+{AWS|AWS} certyfikat {Solutions Architect|Solutions Architect} zrobiłem w zeszłym roku
+{Prometheus|Prometheus} i {Alertmanager|Alertmanager} na każdym klastrze
+{Karpenter|Karpenter} dobiera wielkość maszyn do tego, co faktycznie chodzi na klastrze
+{Vercel|Vercel} dla {frontendu|frontend}, {Railway|Railway} dla {backendu|backend}, prosto i tanio
+{Linode|Linode} miałem prywatnie, do swoich małych projektów
+{S3 Glacier|S3 Glacier} na archiwa, których prawie nigdy nie czytamy
+{Nomad|Nomad} od {HashiCorpa|HashiCorp} zamiast {Kubernetesa|Kubernetes}, bo był prostszy
+{AWS Organizations|AWS Organizations} dzieli konta na środowiska, produkcja jest zupełnie osobno
+{CloudFront|CloudFront} z {WAF-em|WAF} chroni nas przed większością ataków
+{Docker Swarm|Docker Swarm} mieliśmy przez chwilę, ale szybko z niego zrezygnowaliśmy
+{EBS|EBS} snapshoty robią się automatycznie co noc
+{serverless|serverless} ma sens przy nieregularnym ruchu, przy stałym wychodzi drożej
+{KMS|KMS} szyfruje dane w spoczynku, wymóg od działu bezpieczeństwa
+programuję głównie w {Pythonie|Python}, bo do danych i automatyzacji nie ma nic lepszego
+w {Javie|Java} piszę od pięciu lat, głównie {backend|backend} w {Springu|Spring}
+{TypeScript|TypeScript} wybieram zawsze zamiast czystego {JavaScriptu|JavaScript}, typy ratują życie
+{C#|C#} i {.NET|.NET} w poprzedniej pracy, teraz trochę tęsknię za {LINQ-iem|LINQ}
+{Go|Go} lubię za prostotę, jeden plik wykonywalny i po sprawie
+{Rust|Rust} uczę się po godzinach, {borrow checker|borrow checker} na początku doprowadzał mnie do szału
+{Kotlin|Kotlin} na {Androida|Android}, bo {Java|Java} jest tam już trochę przestarzała
+{Swift|Swift} i {SwiftUI|SwiftUI} do aplikacji na {iOS|iOS}, chociaż robiłem tego niewiele
+{PHP|PHP} ma złą opinię, ale nowoczesny {Laravel|Laravel} to naprawdę przyjemna praca
+{Scala|Scala} w projekcie ze {Sparkiem|Spark}, ale to był trudny język do wejścia
+{Elixir|Elixir} poznałem przy {Phoenixie|Phoenix}, fajne do aplikacji na żywo
+{Ruby|Ruby} pisałem na studiach, a potem już tylko {Pythona|Python}
+{C++|C++} przy oprogramowaniu do urządzeń, gdzie liczyła się każda milisekunda
+{Bash|Bash} do skryptów, ale jak przekracza sto linijek, to przepisuję na {Pythona|Python}
+{SQL|SQL} uważam za język, który każdy programista powinien znać naprawdę dobrze
+{Dart|Dart} tylko przez {Fluttera|Flutter}, sam w sobie raczej mnie nie przekonał
+{Node.js|Node.js} na {backendzie|backend}, bo cały zespół i tak znał {JavaScript|JavaScript}
+{Haskell|Haskell} na studiach nauczył mnie myślenia funkcyjnego, chociaż w pracy go nie używam
+{Clojure|Clojure} widziałem w jednym projekcie i do dziś nie wiem, jak ludzie to czytają
+{Python|Python} z {type hintami|type hints} to już prawie jak język statycznie typowany
+{Java|Java} od wersji siedemnastej ma {recordy|record} i od razu pisze się krócej
+{asyncio|asyncio} w {Pythonie|Python} do aplikacji, które dużo czekają na sieć
+{TypeScript|TypeScript} na {frontendzie|frontend} i {backendzie|backend}, jeden język w całym projekcie
+{C|C} pisałem w liceum na olimpiadę, potem już nigdy więcej
+{Lua|Lua} do skryptów w grze, bardzo lekka i szybka
+{R|R} używają u nas analitycy, ja wolę {pandasa|pandas}
+{Zig|Zig} śledzę z ciekawości, ale produkcyjnie jeszcze bym się nie odważył
+{Perl|Perl} został w kilku starych skryptach, których nikt nie chce dotykać
+{Groovy|Groovy} znam głównie z plików konfiguracyjnych {Gradle'a|Gradle}
+{Kotlin|Kotlin} na {backendzie|backend} z {Ktorem|Ktor}, bardzo zwięźle się w tym pisze
+{WebAssembly|WebAssembly} testowaliśmy, żeby przenieść obliczenia z serwera do przeglądarki
+{Objective-C|Objective-C} trafiłem w starej aplikacji i od razu zrozumiałem, czemu powstał {Swift|Swift}
+{F#|F#} próbowałem, bo jestem z {.NET|.NET}, ale nikt w zespole go nie znał
+{Julia|Julia} w projekcie naukowym, szybka jak {C|C}, a pisze się jak w {Pythonie|Python}
+{Java|Java} czy {Kotlin|Kotlin}, to dla mnie głównie kwestia, co zna zespół
+{Erlang|Erlang} siedzi pod {RabbitMQ|RabbitMQ}, ale sam w nim nie pisałem
+{COBOL|COBOL} widziałem w banku, naprawdę jeszcze działa i ma się dobrze
+{Python|Python} wybrałem, bo ma ogromny ekosystem do {AI|AI}
+{Deno|Deno} sprawdzałem jako zamiennik {Node'a|Node.js}, ale biblioteki jeszcze nie dorosły
+{Bun|Bun} jest szybki, ale na produkcji wolę coś sprawdzonego
+{Solidity|Solidity} pisałem przez pół roku przy projekcie z blockchainem
+{GDScript|GDScript} do małej gry w {Godot|Godot}, tak hobbystycznie
+{JavaScript|JavaScript} bez typów w dużym projekcie to dla mnie za duże ryzyko
+{Java|Java} ma najlepsze narzędzia, {IntelliJ|IntelliJ} robi połowę roboty za ciebie
+{MATLAB|MATLAB} na studiach, potem wszystko przepisałem na {NumPy|NumPy}
+{Python|Python} jest wolny, ale jak trzeba, to krytyczne kawałki piszemy w {Cythonie|Cython}
+{TypeScript|TypeScript} wymusza myślenie o danych, zanim napiszesz logikę
+{PowerShell|PowerShell} do automatyzacji na serwerach z {Windowsem|Windows}
+{Rust|Rust} w narzędziach wiersza poleceń, jak {ripgrep|ripgrep}, pokazuje, ile można zyskać
+{Go|Go} i {Kubernetes|Kubernetes} świetnie się dogadują, cały ekosystem jest w {Go|Go}
+wyszukiwarkę zrobiłbym na {Elasticsearchu|Elasticsearch}, z polskim analizatorem, żeby odmiana działała
+produkty trzymałbym w {PostgreSQL-u|PostgreSQL}, a do wyszukiwarki synchronizował zmiany
+{autocomplete|autocomplete} na {edge n-gramach|edge n-gram}, żeby podpowiadało po dwóch literach
+wyniki trzymałbym w {cache'u|cache} na kilka minut, bo te same zapytania powtarzają się bez przerwy
+{OpenSearch|OpenSearch} zamiast {Elasticsearcha|Elasticsearch}, jak licencja jest problemem
+{fuzzy search|fuzzy search} łapie literówki, bo ludzie wpisują byle jak
+{faceted search|faceted search}, czyli filtry po marce, cenie i rozmiarze z licznikami
+{Typesense|Typesense} albo {Meilisearch|Meilisearch} na mniejszy sklep, bo są prostsze w utrzymaniu
+{BM25|BM25} jako podstawa, a potem dokładałbym {embeddingi|embedding} do wyszukiwania po znaczeniu
+{hybrid search|hybrid search}, czyli słowa kluczowe plus wektory, daje najlepsze wyniki
+{Algolia|Algolia} jak firma woli zapłacić i nie utrzymywać niczego samemu
+synonimy w słowniku {Elasticsearcha|Elasticsearch}, bo jedni piszą laptop, a drudzy notebook
+{pagination|pagination} kursorem, a nie numerem strony, bo przy dużych wynikach tak jest szybciej
+indeksowanie w tle przez {RabbitMQ|RabbitMQ}, żeby zapis produktu nie czekał na wyszukiwarkę
+{learning to rank|learning to rank} dopiero jak mamy dane o kliknięciach
+{pgvector|pgvector} jak nie chcemy osobnej bazy wektorowej
+{Qdrant|Qdrant} albo {Weaviate|Weaviate} jak wektorów są miliony
+tokenizacja po polsku to osobny temat, {stemmer|stemmer} musi znać odmianę
+{relevance|relevance} mierzyłbym na zestawie zapytań z ocenami, a nie na oko
+{Kibana|Kibana} do podglądania, czego ludzie szukają i czego nie znajdują
+{full-text search|full-text search} w samym {PostgreSQL-u|PostgreSQL} wystarczy na start
+{Solr|Solr} był u nas wcześniej, ale konfiguracja w {XML-u|XML} wszystkich męczyła
+reindeksacja w {OpenSearchu|OpenSearch} bez przerwy przez alias, który przełączamy na nowy indeks
+{SQL|SQL} do raportów, ale do samego wyszukiwania to za mało
+ranking w {Solrze|Solr} uwzględniałby też popularność i dostępność produktu
+{query understanding|query understanding}, czyli rozpoznanie, że ktoś szuka marki, a nie kategorii
+{Kafka|Kafka} przesyłałaby zmiany cen do indeksu prawie natychmiast
+{A/B testy|A/B test} różnych ustawień rankingu na części ruchu
+{sharding|sharding} indeksu po kategorii, gdyby produktów było naprawdę dużo
+{FAISS|FAISS} do szybkiego szukania podobnych produktów po wektorach
+{spell checker|spell checker} podpowiadałby, czy chodziło ci o coś innego
+{Redux|Redux} na {frontendzie|frontend} trzymałby stan filtrów, żeby dało się wrócić do wyników
+{debounce|debounce} na polu wyszukiwania, żeby nie wysyłać zapytania po każdej literze
+{Elasticsearch|Elasticsearch} ma {aggregations|aggregations}, które liczą filtry w jednym zapytaniu
+{zero results|zero results} monitorowałbym osobno, bo to najlepsza lista rzeczy do poprawy
+{cross-encoder|cross-encoder} do ponownego ułożenia pierwszych wyników
+{SEO|SEO} też ma znaczenie, strony kategorii muszą być widoczne w {Google|Google}
+{CDN|CDN} przed wynikami dla najpopularniejszych zapytań
+{GraphQL|GraphQL} do pobierania wyników razem z filtrami w jednym zapytaniu
+{OpenTelemetry|OpenTelemetry} mierzyłoby, ile trwa każdy krok wyszukiwania
+{click-through rate|click-through rate} pokaże, czy pierwsze wyniki są dobre
+{Vespa|Vespa} jako alternatywa, jak potrzebujemy rankingu na modelach
+{bulk indexing|bulk indexing} na noc, a w ciągu dnia tylko zmiany
+{replica|replica} indeksu do odczytów, żeby wyszukiwanie nie spowalniało zapisu
+{BERT|BERT} do rozumienia zapytań w języku naturalnym, ale to już druga faza
+{analyzer|analyzer} dla polskiego to {Stempel|Stempel}, bez tego odmiana zabija wyniki
+{Node.js|Node.js} jako warstwa pośrednia między {frontendem|frontend} a wyszukiwarką
+{rate limiting|rate limiting}, żeby boty nie zarżnęły wyszukiwarki
+{Typesense|Typesense} ma wbudowaną tolerancję literówek, prawie zero konfiguracji
+{Grafana|Grafana} pokazywałaby czas odpowiedzi wyszukiwarki w każdej chwili
+nową funkcję najpierw włączamy {feature flagą|feature flag} dla pracowników firmy
+potem idzie do kilku procent użytkowników i patrzymy na błędy w {Sentry|Sentry}
+{canary|canary} na dwa procent ruchu, a {Grafana|Grafana} pokazuje, czy coś się zmieniło
+mamy {kill switch|kill switch}, który wyłącza funkcję bez wypuszczania nowej wersji
+{dark launch|dark launch}, czyli kod działa w tle, ale użytkownik jeszcze nic nie widzi
+{QA|QA} testuje każdą funkcję na {stagingu|staging}, który jest kopią produkcji
+{rollback|rollback} musi być możliwy w każdej chwili, to dla nas podstawowy warunek
+{Unleash|Unleash} trzyma nasze {flagi|feature flag}, postawiony na własnym serwerze
+{A/B test|A/B test} mówi nam, czy nowa wersja jest naprawdę lepsza
+{shadow traffic|shadow traffic} kopiuje prawdziwe zapytania do nowej wersji, bez wpływu na ludzi
+migracje bazy robimy w {Liquibase|Liquibase} w dwóch krokach, żeby stara i nowa wersja działały naraz
+beta przez {TestFlight|TestFlight} dla chętnych użytkowników, którzy sami się zapisali
+{SLO|SLO} na poziomie dziewięćdziesięciu dziewięciu procent, jak spadamy, wstrzymujemy nowe funkcje
+{error budget|error budget} pokazuje, ile możemy jeszcze zaryzykować w tym miesiącu
+{PostHog|PostHog} śledzi, czy ludzie w ogóle korzystają z nowej funkcji
+monitoring syntetyczny w {Checkly|Checkly} co minutę klika najważniejsze ścieżki
+{progressive delivery|progressive delivery} w {Argo Rollouts|Argo Rollouts}, ruch rośnie sam, jak metryki są dobre
+{Flagsmith|Flagsmith} testowaliśmy, ale zostaliśmy przy {LaunchDarkly|LaunchDarkly}
+{chaos engineering|chaos engineering}, czyli celowo psujemy coś na {stagingu|staging}, żeby zobaczyć, co się stanie
+{feature flagi|feature flag} sprzątamy po miesiącu, bo inaczej kod robi się nieczytelny
+{backward compatibility|backward compatibility} w każdej zmianie, aplikacja mobilna nie aktualizuje się od razu
+{versioning|versioning} {endpointów|endpoint}, stara wersja żyje jeszcze pół roku
+{changelog|changelog} dla klientów piszemy ludzkim językiem, a nie listą {commitów|commit}
+{maintenance window|maintenance window} tylko przy dużych zmianach w bazie, w nocy z soboty na niedzielę
+{status page|status page} informuje klientów, zanim sami zaczną pisać
+{Statuspage|Statuspage} aktualizujemy ręcznie, ale z gotowych szablonów
+{smoke testy|smoke test} po każdym wydaniu sprawdzają logowanie i płatność
+{load test|load test} przed każdą dużą zmianą, w {Locuście|Locust}
+{Datadog|Datadog} ma automatyczne porównanie przed i po wydaniu
+{hotfix|hotfix} też przechodzi przez testy, tylko krótszą ścieżką
+{release notes|release notes} trafiają do zespołu sprzedaży dzień wcześniej
+{gradual rollout|gradual rollout} w {Google Play|Google Play}, najpierw dziesięć procent użytkowników
+{TestFlight|TestFlight} do testów na {iOS|iOS}, zanim cokolwiek trafi do sklepu
+{Firebase Remote Config|Firebase Remote Config} pozwala zmienić zachowanie aplikacji bez aktualizacji
+{immutable infrastructure|immutable infrastructure}, nic nie poprawiamy na żywym serwerze, tylko podmieniamy obraz
+{Spinnaker|Spinnaker} mieliśmy wcześniej, był potężny, ale bardzo skomplikowany
+{runbook|runbook} na każde wydanie, krok po kroku, co sprawdzić
+{alerting|alerting} na wzrost błędów po wydaniu przychodzi od razu na {Slacka|Slack}
+{trunk-based development|trunk-based development} plus {flagi|feature flag}, nikt nie trzyma gałęzi tygodniami
+{GitHub Environments|GitHub Environments} wymaga akceptacji przed wejściem na produkcję
+{OpenFeature|OpenFeature} jako wspólny standard, żeby móc zmienić dostawcę {flag|feature flag}
+{database migration|database migration} zawsze wstecznie zgodna, inaczej {rollback|rollback} nie zadziała
+{expand and contract|expand and contract}, czyli najpierw dodajemy kolumnę, a stare pole usuwamy dużo później
+{SRE|SRE} decyduje, czy wydanie może iść dalej, jak metryki są na granicy
+{Honeycomb|Honeycomb} pokazuje, które zapytania zwolniły po zmianie
+{Optimizely|Optimizely} do testów na stronie, marketing sam ustawia warianty
+{blue-green|blue-green} w {Kubernetesie|Kubernetes}, dwie wersje i przełączamy {serwis|service}
+{incident commander|incident commander} prowadzi akcję, jak coś pójdzie nie tak
+{feature freeze|feature freeze} tydzień przed świętami, tylko poprawki
+na {frontendzie|frontend} siedzę głównie w {Reakcie|React} z {TypeScriptem|TypeScript}
+stan aplikacji trzymamy w {Zustandzie|Zustand}, bo {Redux|Redux} był dla nas za ciężki
+dane z serwera pobieramy przez {React Query|React Query}, który sam pilnuje {cache'u|cache}
+style piszemy w {Tailwindzie|Tailwind}, chociaż na początku byłem sceptyczny
+{Next.js|Next.js} daje nam {server-side rendering|server-side rendering}, ważne dla {SEO|SEO}
+komponenty mamy w {design systemie|design system}, wspólnym dla wszystkich aplikacji
+{Vite|Vite} odpala projekt w sekundę, po {Webpacku|Webpack} to jak inny świat
+w {Angularze|Angular} używamy {RxJS|RxJS} i na początku strumienie były dla mnie czarną magią
+{Svelte|Svelte} do małego projektu, kodu jest naprawdę mało
+{Vue|Vue} z {Pinią|Pinia} w aplikacji dla klienta, przyjemnie się w tym pisze
+{Storybook|Storybook} do budowania komponentów w izolacji
+{Web Vitals|Web Vitals} pilnujemy, bo {Google|Google} bierze je pod uwagę
+{lazy loading|lazy loading} obrazków i komponentów skrócił pierwsze ładowanie o połowę
+{PWA|PWA}, żeby aplikacja działała też bez internetu
+{service worker|service worker} trzyma pliki w pamięci przeglądarki
+{React Native|React Native} na mobilkę, bo zespół znał już {Reacta|React}
+{Flutter|Flutter} wybraliśmy przez wydajność animacji
+{Jetpack Compose|Jetpack Compose} zastąpił stare widoki w {XML-u|XML} na {Androidzie|Android}
+{SwiftUI|SwiftUI} na {iOS|iOS}, chociaż starsze ekrany dalej są w {UIKicie|UIKit}
+{push notyfikacje|push notification} przez {Firebase Cloud Messaging|Firebase Cloud Messaging}
+{deep linki|deep link} otwierają konkretny ekran aplikacji prosto z maila
+{accessibility|accessibility} sprawdzamy czytnikiem ekranu, nie tylko automatem
+{i18n|i18n} w {react-intl|react-intl}, aplikacja jest w siedmiu językach
+{CSS Grid|CSS Grid} i {Flexbox|Flexbox} wystarczają na prawie każdy układ
+{SSR|SSR} kontra {SSG|SSG} to u nas zależy od tego, jak często zmieniają się dane
+{hydration|hydration} potrafi zabić wydajność, jak strona jest bardzo duża
+{Remix|Remix} testowaliśmy jako alternatywę dla {Next.js|Next.js}
+{Astro|Astro} do strony z dokumentacją, prawie bez {JavaScriptu|JavaScript} po stronie klienta
+{micro frontends|micro frontends}, bo kilka zespołów pracowało nad jedną stroną
+{Module Federation|Module Federation} łączył osobno budowane części aplikacji
+{Formik|Formik} zastąpiliśmy {React Hook Formem|React Hook Form}, był szybszy
+{Zod|Zod} sprawdza dane z formularzy i z serwera tym samym schematem
+{Sass|Sass} w starszych projektach, w nowych już tylko {Tailwind|Tailwind}
+{Material UI|Material UI} na szybki panel administracyjny
+{shadcn|shadcn} do komponentów, które kopiujemy do projektu i zmieniamy po swojemu
+{Three.js|Three.js} do wizualizacji produktu w trzech wymiarach
+{D3|D3} do niestandardowych wykresów, gotowe biblioteki nie dawały rady
+{Chart.js|Chart.js} do prostych wykresów, nic więcej nie było potrzebne
+{Capacitor|Capacitor} opakował naszą aplikację webową w aplikację mobilną
+{Expo|Expo} upraszcza budowanie i wysyłanie aplikacji do sklepów
+{Hermes|Hermes} przyspieszył start aplikacji w {React Native|React Native}
+{dark mode|dark mode} wymagał przepisania połowy kolorów na zmienne
+{bundle size|bundle size} pilnujemy w {CI|CI}, każdy dodatkowy kilobajt jest widoczny
+{tree shaking|tree shaking} wycina nieużywany kod z paczki
+{Electron|Electron} do aplikacji na komputer, chociaż zjada sporo pamięci
+{Tauri|Tauri} jako lżejsza alternatywa dla {Electrona|Electron}
+{Playwright|Playwright} do testów w trzech przeglądarkach naraz
+{Sentry|Sentry} łapie błędy {JavaScriptu|JavaScript} prosto z przeglądarek użytkowników
+{Cordova|Cordova} była w starej aplikacji i nikt nie chciał jej ruszać
+{Kotlin Multiplatform|Kotlin Multiplatform} współdzieli logikę między {Androidem|Android} a {iOS|iOS}
+model trenowaliśmy w {PyTorchu|PyTorch}, a dane przygotowywaliśmy w {pandasie|pandas}
+{scikit-learn|scikit-learn} wystarczył na start, {las losowy|random forest} dawał przyzwoite wyniki
+{XGBoost|XGBoost} wygrywał na danych tabelarycznych z każdą siecią
+{Hugging Face|Hugging Face} do gotowych modeli, a potem {fine-tuning|fine-tuning} na naszych danych
+{BERT|BERT} po polsku, czyli {HerBERT|HerBERT}, do klasyfikacji zgłoszeń
+{LLM|LLM} w {RAG-u|RAG}, czyli najpierw szukamy dokumentów, a potem model odpowiada
+{embeddingi|embedding} liczyliśmy raz i trzymaliśmy w bazie wektorowej
+{LangChain|LangChain} na początku, ale potem przepisaliśmy na zwykły kod, bo był prostszy
+{prompt engineering|prompt engineering} dał więcej niż zmiana modelu na większy
+{Ollama|Ollama} do uruchamiania modeli lokalnie, bez wysyłania danych na zewnątrz
+{MLflow|MLflow} śledził każdy eksperyment, parametry i wyniki
+{Airflow|Airflow} odpalał trening co tydzień na nowych danych
+{Jupyter|Jupyter} do eksploracji, ale trening zawsze w skrypcie, żeby dało się go powtórzyć
+{overfitting|overfitting} był widać od razu, wynik na treningu idealny, na walidacji słaby
+{cross-validation|cross-validation}, bo danych było mało i jeden podział by kłamał
+{F1|F1} zamiast trafności, bo klasy były bardzo niezrównoważone
+{GPU|GPU} wynajmowaliśmy na godziny, własne byłyby za drogie
+{CUDA|CUDA} i sterowniki to zawsze połowa problemów przy stawianiu środowiska
+{TensorBoard|TensorBoard} do podglądania, jak spada {loss|loss} w czasie treningu
+{ONNX|ONNX} do przeniesienia modelu na produkcję, działał szybciej niż oryginał
+{quantization|quantization} zmniejszyła model czterokrotnie prawie bez straty jakości
+{LoRA|LoRA} pozwoliła douczyć duży model na jednej karcie
+{vLLM|vLLM} serwował model, bo obsługiwał wiele zapytań naraz
+{Weights & Biases|Weights & Biases} do porównywania eksperymentów w zespole
+{feature engineering|feature engineering} dał więcej niż jakakolwiek zmiana modelu
+{Spark|Spark} do przetwarzania danych, które nie mieściły się w pamięci
+{Polars|Polars} zamiast {pandasa|pandas}, jak dane robiły się naprawdę duże
+{Keras|Keras} na studiach, w pracy już tylko {PyTorch|PyTorch}
+{transformers|transformers} od {Hugging Face|Hugging Face} to dziś podstawa w {NLP|NLP}
+{tokenizer|tokenizer} tnie słowa na kawałki i dla polskiego to potrafi być problem
+{data drift|data drift} monitorowaliśmy, bo model z czasem się psuł
+{SageMaker|SageMaker} do treningu w chmurze, ale był drogi
+{Vertex AI|Vertex AI} jak cała firma była na {Google Cloud|Google Cloud}
+labeling danych robiliśmy w {Label Studio|Label Studio}, ręcznie
+{Whisper|Whisper} do zamiany mowy na tekst, działa zaskakująco dobrze po polsku
+{OpenCV|OpenCV} do obróbki obrazów, zanim trafiły do modelu
+{YOLO|YOLO} wykrywał produkty na półkach sklepowych
+{Optuna|Optuna} dobierała hiperparametry automatycznie, przez noc
+{DVC|DVC} wersjonował dane i modele, w gicie tylko małe pliki
+{Streamlit|Streamlit} do pokazania modelu biznesowi, bez pisania {frontendu|frontend}
+{Gradio|Gradio} na szybkie demo, w kilka linijek
+{precision|precision} i {recall|recall} ważniejsze niż sama trafność przy wykrywaniu oszustw
+{GPT-4|GPT-4} do pierwszej wersji, potem mniejszy model, żeby było taniej
+{fine-tuning|fine-tuning} na tysiącu przykładów wystarczył, żeby model nauczył się formatu
+{Claude|Claude} do generowania danych testowych, a potem i tak wszystko przeglądaliśmy
+{guardrails|guardrails} pilnowały, żeby {chatbot|chatbot} nie odpowiadał na tematy spoza firmy
+{Pinecone|Pinecone} jako baza wektorowa, zanim przeszliśmy na {pgvector|pgvector}
+{batch inference|batch inference} w nocy, bo wyniki nie musiały być na żywo
+{FastAPI|FastAPI} wystawiało model jako usługę, z dokumentacją od razu
