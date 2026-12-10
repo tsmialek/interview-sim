@@ -88,3 +88,9 @@ def get_project_environment(
 def get_sha256(text: str, length: int | None = None) -> str:
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     return digest[:length] if length else digest
+
+
+def ratio(
+    numerator: int | float | None, denominator: int | float | None
+) -> float | None:
+    return numerator / denominator if denominator and numerator is not None else None

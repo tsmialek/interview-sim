@@ -1,11 +1,17 @@
+import pytest
+
 from calculate_metrics import (
+    DetectionMatch,
     TermMatch,
     calculate_metrics,
+    count_matched,
+    match_detections,
     match_terms,
     parse_reference,
     normalize_for_cer_wer,
     normalize_for_terms,
 )
+from log_runs import Detection, Replacement
 
 
 def test_match_terms_returns_matched_fragment_for_each_term():
@@ -31,12 +37,44 @@ def test_match_terms_returns_matched_fragment_for_each_term():
     ]
 
 
+def test_match_detections_returns_matched_detections():
+    detections = [
+        Detection(position=10, base_term="jira", source="dictionary", text="Dżira"),
+        Detection(position=25, base_term="kafka", source="dictionary", text="Kawka"),
+    ]
+    replacements = [
+        Replacement(
+            base_term="Jira",
+            position=10,
+            source="dictionary",
+            r_from="Dżira",
+            r_to="Jira",
+        )
+    ]
+    reference_terms = ["Jira", "Redis", "Pull Request", "Redis"]
+
+    result = match_detections(detections, replacements, reference_terms)
+    assert result == [
+        DetectionMatch(
+            replaced_to="Jira", status="detected", term="jira", text="Dżira"
+        ),
+        DetectionMatch(replaced_to=None, status="false", term="kafka", text="Kawka"),
+        DetectionMatch(replaced_to=None, status="missed", term="redis", text=None),
+        DetectionMatch(replaced_to=None, status="missed", term="redis", text=None),
+        DetectionMatch(
+            replaced_to=None, status="missed", term="pull request", text=None
+        ),
+    ]
+
+
 def test_calculate_metrics_counts_word_and_char_errors():
     result = calculate_metrics(
         "ala ma, kot i yyy psa i",
         parsed_reference_text="ala ma! kota.  i   psa",
         reference_terms=[],
         hidden_terms=[],
+        detections=None,
+        replacements=[],
     )
 
     # words: hits 4, substitutions 1 (kota -> kot), insertions 1 (i)
@@ -51,7 +89,9 @@ def test_calculate_metrics_form_hit_counts():
     hypothesis = "pracuję w jirze"
     ref_text, references = parse_reference("pracuję w {Jirze|Jira}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 1
     assert result.hits_known == 1
     assert result.terms_known == 1
@@ -61,7 +101,9 @@ def test_calculate_metrics_misspelled_term_is_miss():
     hypothesis = "pracuję w dżirze"
     ref_text, references = parse_reference("pracuję w {Jirze|Jira}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 0
     assert result.hits_known == 0
     assert result.terms_known == 1
@@ -71,7 +113,9 @@ def test_calculate_metrics_short_word_does_not_count_as_hit():
     hypothesis = "ja pisałem w dżawie"
     ref_text, references = parse_reference("ja pisałem w {Javie|Java}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 0
     assert result.hits_known == 0
     assert result.terms_known == 1
@@ -81,7 +125,9 @@ def test_calculate_metrics_word_with_similar_begining_does_not_count_as_term():
     hypothesis = "wtedy jako przykład"
     ref_text, references = parse_reference("{Javie|Java}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 0
     assert result.hits_known == 0
     assert result.terms_known == 1
@@ -91,7 +137,9 @@ def test_calculate_metrics_term_with_special_characters_counts_as_hit_when_writt
     hypothesis = "mamy pipeline CICD"
     ref_text, references = parse_reference("{CI/CD|CI/CD}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 0
     assert result.hits_known == 1
     assert result.terms_known == 1
@@ -101,7 +149,9 @@ def test_calculate_metrics_term_with_another_special_characters_does_not_count_a
     hypothesis = "c c co tam"
     ref_text, references = parse_reference("{C#|C#} {C++|C++}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 0
     assert result.hits_known == 0
     assert result.terms_known == 2
@@ -111,7 +161,9 @@ def test_calculate_metrics_term_hit_without_proper_form():
     hypothesis = "stoi na kubernetes"
     ref_text, references = parse_reference("stoi na {Kubernetesach|Kubernetes}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 0
     assert result.hits_known == 1
     assert result.terms_known == 1
@@ -121,7 +173,9 @@ def test_calculate_metrics_multi_part_term_is_checked_as_a_whole():
     hypothesis = "robiłem pull rikłesty"
     ref_text, references = parse_reference("robiłem {pull requesty|pull request}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 0
     assert result.hits_known == 0
     assert result.terms_known == 1
@@ -133,7 +187,9 @@ def test_calculate_metrics_multiple_occurences_are_measured_properly():
         "{Jiry|Jira} ... {Jirze|Jira} ... {Jirą|Jira}"
     )
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 2
     assert result.hits_known == 2
     assert result.terms_known == 3
@@ -143,7 +199,9 @@ def test_calculate_metrics_occurences_order_matters():
     hypothesis = "w jirze i w jiry"
     ref_text, references = parse_reference("w {Jiry|Jira} i w {Jirze|Jira}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, [])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, [], detections=None, replacements=[]
+    )
     assert result.form_hits_known == 2
     assert result.hits_known == 2
     assert result.terms_known == 2
@@ -153,11 +211,128 @@ def test_calculate_metrics_register_hits_with_hidden_terms():
     hypothesis = "postawiłem redisa"
     ref_text, references = parse_reference("postawiłem {Redisa|Redis}")
 
-    result = calculate_metrics(hypothesis, ref_text, references, ["redis"])
+    result = calculate_metrics(
+        hypothesis, ref_text, references, ["redis"], detections=None, replacements=[]
+    )
     assert result.form_hits_hidden == 1
     assert result.hits_hidden == 1
     assert result.terms_hidden == 1
     assert result.terms_known == 0
+
+
+def test_calculate_metrics_writes_none_for_term_detection_metrics():
+    hypothesis = "postawiłem redisa"
+    ref_text, references = parse_reference("postawiłem {Redisa|Redis}")
+
+    result = calculate_metrics(
+        hypothesis, ref_text, references, ["redis"], detections=None, replacements=[]
+    )
+
+    assert result.detected_known is None
+    assert result.detected_hidden is None
+    assert result.false_detections is None
+    assert result.false_replacements == 0
+
+
+def test_calculate_metrics_writes_counts_detection_metrics():
+    hypothesis = "Jirze Redisa"
+    hidden = ["redis"]
+    ref_text, references = parse_reference("{Jirze|Jira} {Redisa|Redis}")
+    detections = [
+        Detection(base_term="Jira", position=0, source="dictionary", text="Jirze"),
+        Detection(base_term="Redis", position=0, source="dictionary", text="Redisa"),
+        Detection(base_term="Kafka", position=0, source="dictionary", text="Kafce"),
+    ]
+
+    result = calculate_metrics(
+        hypothesis, ref_text, references, hidden, detections=detections, replacements=[]
+    )
+
+    assert result.detected_known == 1
+    assert result.detected_hidden == 1
+    assert result.false_detections == 1
+    assert result.false_replacements == 0
+
+
+def test_calculate_metrics_writes_counts_metrics_for_repeated_reference():
+    hypothesis = "Jirze Jira"
+    hidden = ["redis"]
+    ref_text, references = parse_reference("{Jirze|Jira} {Jira|Jira}")
+    detections = [
+        Detection(base_term="Jira", position=0, source="dictionary", text="Jirze"),
+        Detection(base_term="Jira", position=0, source="dictionary", text="Jira"),
+    ]
+
+    result = calculate_metrics(
+        hypothesis, ref_text, references, hidden, detections=detections, replacements=[]
+    )
+
+    assert result.detected_known == 2
+    assert result.detected_hidden == 0
+    assert result.false_detections == 0
+
+
+def test_calculate_metrics_writes_counts_empty_detections_give_proper_numbers():
+    hypothesis = "Jirze Jira"
+    hidden = ["redis"]
+    ref_text, references = parse_reference("{Jirze|Jira} {Jira|Jira}")
+    detections = []
+
+    result = calculate_metrics(
+        hypothesis, ref_text, references, hidden, detections=detections, replacements=[]
+    )
+
+    assert result.detected_known == 0
+    assert result.detected_hidden == 0
+    assert result.false_detections == 0
+
+
+def test_calculate_metrics_writes_proper_false_replacements():
+    hypothesis = "Jirze Redisa pull rikłesta"
+    hidden = ["redis"]
+    ref_text, references = parse_reference(
+        "{Jirze|Jira} {Redisa|Redis} {pull requesta|pull request}"
+    )
+    detections = [
+        Detection(base_term="Python", position=0, source="dictionary", text="rzere"),
+        Detection(
+            base_term="pull request",
+            position=30,
+            source="dictionary",
+            text="pull rikłesta",
+        ),
+    ]
+    replacements = [
+        Replacement(
+            base_term="Python",
+            position=0,
+            r_from="rzere",
+            r_to="Python",
+            source="dictionary",
+        ),
+        Replacement(
+            base_term="pull request",
+            position=30,
+            r_from="pull reikłesta",
+            r_to="pull request",
+            source="dictionary",
+        ),
+    ]
+
+    result = calculate_metrics(
+        hypothesis,
+        ref_text,
+        references,
+        hidden,
+        detections=detections,
+        replacements=replacements,
+    )
+
+    assert result.detected_known == 1
+    assert result.detected_hidden == 0
+    assert result.false_detections == 1
+    assert result.false_replacements == 1
+    assert result.total_replacements == 2
 
 
 def test_parse_reference_returns_text_with_terms_list():
@@ -191,4 +366,53 @@ def test_normalize_for_terms():
     assert (
         result
         == "yyy jest to aplikacja której backend jest zrobiony w c# przy pomocy yyy frameworku .net yyy a frontend jest zrobiony w next.js yyy całość hostujemy na railwayu backend yyy i bazę danych która jest bazą yyy w postgresie yyy wektor- do wektoryzacji"
+    )
+
+
+@pytest.mark.parametrize(
+    "base_terms, reference, expected",
+    [
+        (["Jira", "Kafka"], ["Jira", "Jira", "Redis"], 1),
+        (["kubernetes"], ["Kubernetes"], 1),
+        (["Jira", "Jira"], ["Jira", "Jira"], 2),
+        ([], ["Jira", "Jira"], 0),
+        (["Jira"], [], 0),
+    ],
+)
+def test_count_matched_returns_valid_match_count(base_terms, reference, expected):
+    assert count_matched(base_terms, reference) == expected
+
+
+def test_match_detections_agrees_with_calculate_metrics():
+    # Jira said 3 times, Redis (hidden) once; Jira detected 4 times, Kafka once
+    hypothesis = "dżirze Jirze jira Redisa dżira kawka"
+    ref_text, references = parse_reference(
+        "{Dżirze|Jira} {Jirze|Jira} {Jira|Jira} {Redisa|Redis} dżira kawka"
+    )
+    detections = [
+        Detection(text="dżirze", position=0, base_term="Jira", source="dictionary"),
+        Detection(text="Jirze", position=7, base_term="Jira", source="dictionary"),
+        Detection(text="jira", position=13, base_term="Jira", source="dictionary"),
+        Detection(text="dżira", position=25, base_term="Jira", source="dictionary"),
+        Detection(text="kawka", position=31, base_term="Kafka", source="dictionary"),
+    ]
+
+    counts = calculate_metrics(
+        hypothesis,
+        ref_text,
+        references,
+        ["redis"],
+        detections=detections,
+        replacements=[],
+    )
+    matches = match_detections(detections, [], [term for _, term in references])
+    statuses = [m.status for m in matches]
+
+    assert statuses.count("detected") == counts.detected_known + counts.detected_hidden  # type: ignore
+    assert statuses.count("false") == counts.false_detections
+    assert statuses.count("missed") == (
+        counts.terms_known
+        + counts.terms_hidden  # type: ignore
+        - counts.detected_known
+        - counts.detected_hidden  # type: ignore
     )

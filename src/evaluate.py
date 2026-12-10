@@ -11,8 +11,16 @@ import pandas as pd
 from pydantic import BaseModel
 
 from calculate_metrics import calculate_metrics, parse_reference
-from log_runs import Artifact, ReplaceArtifact, RunRepository, RunResults
+from log_runs import (
+    Artifact,
+    Detection,
+    ReplaceArtifact,
+    Replacement,
+    RunRepository,
+    RunResults,
+)
 from project_data import ProjectRepository
+from utils import ratio
 
 
 class RunMetrics(BaseModel):
@@ -28,8 +36,13 @@ class RunMetrics(BaseModel):
     form_accuracy_hidden: float | None
     terms_known: int
     terms_hidden: int
+    valid_replacements: int
     false_replacements: int
     duration_s: float
+    detection_recall: float | None
+    detection_recall_hidden: float | None
+    detection_precision: float | None
+    detection_f1: float | None
 
 
 def evaluate_run(
@@ -58,11 +71,18 @@ def evaluate_run(
     results: list[RunResults] = []
     for rec_id in run.rec_ids:
         artifact = run_repo.get_artifact(run_id, rec_id)
+        replacements = get_replacements(artifact)
+        detections = get_detections(artifact)
         reference_text, reference_terms = parse_reference(
             project_repo.get_reference(rec_id)
         )
         counts = calculate_metrics(
-            artifact.final_text, reference_text, reference_terms, hidden_terms
+            hypothesis=artifact.final_text,
+            parsed_reference_text=reference_text,
+            reference_terms=reference_terms,
+            hidden_terms=hidden_terms,
+            detections=detections,
+            replacements=replacements,
         )
         results.append(
             RunResults(
@@ -85,27 +105,95 @@ def get_duration(artifact: Artifact) -> float:
     return artifact.transcribe_s
 
 
+def get_replacements(artifact: Artifact) -> list[Replacement]:
+    """Get term replacements from run artifact"""
+    if isinstance(artifact, ReplaceArtifact):
+        return artifact.replacements
+    return []
+
+
+def get_detections(artifact: Artifact) -> list[Detection] | None:
+    """Get term detections from run artifact"""
+    if isinstance(artifact, ReplaceArtifact):
+        return artifact.detections
+    return None
+
+
 def summarize(run_id: str, results: list[RunResults]) -> RunMetrics:
     """Metrics of a run from its results.csv rows: counts summed, then divided."""
     if not results:
         raise ValueError(f"No results for run {run_id}; run evaluate_run first")
 
-    def total(field: str) -> int:
+    def total(field: str) -> int | None:
+        values = [getattr(result, field) for result in results]
+        values_is_none = [v is None for v in values]
+        if all(values_is_none):
+            return None
+        elif any(values_is_none):
+            raise ValueError(
+                f"Run {run_id}: missing values for some of the recordings. Check and evaluate again"
+            )
         return sum(getattr(result, field) for result in results)
+
+    terms_known = total("terms_known")
+    terms_hidden = total("terms_hidden")
+    if terms_known is None or terms_hidden is None:
+        raise ValueError(
+            f"Run {run_id}: terms_hidden and terms_known can't be None to summarize a Run"
+        )
+
+    terms_total = terms_known + terms_hidden
+    detected_known = total("detected_known")
+    detected_hidden = total("detected_hidden")
+    false_detections = total("false_detections")
+    if (
+        detected_known is not None
+        and detected_hidden is not None
+        and false_detections is not None
+    ):
+        detections_total = detected_known + detected_hidden + false_detections
+        detection_precision = ratio(detected_known + detected_hidden, detections_total)
+        detection_recall = ratio(detected_known + detected_hidden, terms_total)
+        detection_recall_hidden = ratio(detected_hidden, terms_hidden)
+        if detection_precision is None or detection_recall is None:
+            detection_f1 = None
+        else:
+            detection_f1 = ratio(
+                2 * detection_precision * detection_recall,
+                detection_precision + detection_recall,
+            )
+
+    else:
+        detection_precision = None
+        detection_recall = None
+        detection_recall_hidden = None
+        detection_f1 = None
+
+    false_replacements = total("false_replacements")
+    total_replacements = total("total_replacements")
+    if false_replacements is None or total_replacements is None:
+        raise ValueError(f"Run {run_id}: false and total replacements can't be None")
+
+    valid_replacements = total_replacements - false_replacements
 
     return RunMetrics(
         run_id=run_id,
         recordings=len(results),
-        cer=_ratio(total("char_errors"), total("ref_chars")),
-        wer=_ratio(total("word_errors"), total("ref_words")),
-        recall_known=_ratio(total("hits_known"), total("terms_known")),
-        form_accuracy_known=_ratio(total("form_hits_known"), total("terms_known")),
-        recall_hidden=_ratio(total("hits_hidden"), total("terms_hidden")),
-        form_accuracy_hidden=_ratio(total("form_hits_hidden"), total("terms_hidden")),
-        terms_known=total("terms_known"),
-        terms_hidden=total("terms_hidden"),
-        false_replacements=total("false_replacements"),
+        cer=ratio(total("char_errors"), total("ref_chars")),
+        wer=ratio(total("word_errors"), total("ref_words")),
+        recall_known=ratio(total("hits_known"), total("terms_known")),
+        form_accuracy_known=ratio(total("form_hits_known"), total("terms_known")),
+        recall_hidden=ratio(total("hits_hidden"), total("terms_hidden")),
+        form_accuracy_hidden=ratio(total("form_hits_hidden"), total("terms_hidden")),
+        terms_known=terms_known,
+        terms_hidden=terms_hidden,
+        false_replacements=false_replacements,
+        valid_replacements=valid_replacements,
         duration_s=sum(result.duration_s for result in results),
+        detection_recall=detection_recall,
+        detection_recall_hidden=detection_recall_hidden,
+        detection_precision=detection_precision,
+        detection_f1=detection_f1,
     )
 
 
@@ -121,6 +209,7 @@ def metrics_table(run_ids: list[str], run_repo: RunRepository) -> pd.DataFrame:
         run = run_repo.get_run(run_id)
         if run is None:
             raise ValueError(f"Run {run_id} not found")
+
         config = run_repo.get_config(run.config_id)
         if config is None:
             raise ValueError(f"Config {run.config_id} of run {run_id} not found")
@@ -133,11 +222,8 @@ def metrics_table(run_ids: list[str], run_repo: RunRepository) -> pd.DataFrame:
                 "config_id": run.config_id,
                 "source_run_id": run.source_run_id,
                 "started_at": run.started_at,
+                "pipeline_duration": 0.0,
                 **metrics.model_dump(exclude={"run_id"}),
             }
         )
     return pd.DataFrame(rows).set_index("run_id")
-
-
-def _ratio(numerator: int, denominator: int) -> float | None:
-    return numerator / denominator if denominator else None

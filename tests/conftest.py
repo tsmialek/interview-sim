@@ -9,7 +9,6 @@ from log_runs import (
     DictionaryConfig,
 )
 import datetime
-import pandas as pd
 
 
 @pytest.fixture
@@ -70,6 +69,7 @@ def make_run_results():
             run_id=run_id,
             char_errors=10,
             duration_s=100,
+            total_replacements=4,
             false_replacements=2,
             form_hits_hidden=11,
             form_hits_known=11,
@@ -81,6 +81,9 @@ def make_run_results():
             terms_hidden=3,
             terms_known=10,
             word_errors=2,
+            false_detections=None,
+            detected_hidden=None,
+            detected_known=None,
         )
 
     return _factory
