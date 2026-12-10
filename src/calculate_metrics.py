@@ -1,9 +1,10 @@
 from typing import Callable, Literal, Tuple
+from collections import Counter
 import re
 import jiwer
 from pydantic import BaseModel
 
-from log_runs import MetricsCounts
+from log_runs import Detection, MetricsCounts, Replacement
 from terms import starts_like_term, strip_separators
 
 # Finds "{Term Form|Base Term}"
@@ -26,6 +27,8 @@ def calculate_metrics(
     parsed_reference_text: str,
     reference_terms: list[Tuple[str, str]],
     hidden_terms: list[str],
+    detections: list[Detection] | None,
+    replacements: list[Replacement],
 ) -> MetricsCounts:
     cer_wer_normalized_reference = normalize_for_cer_wer(parsed_reference_text)
     cer_wer_normalized_hypothesis = normalize_for_cer_wer(hypothesis)
@@ -46,31 +49,68 @@ def calculate_metrics(
     ref_words = w_stat.deletions + w_stat.hits + w_stat.substitutions
 
     hidden_set = {term.lower() for term in hidden_terms}
+    reference_base_terms = []
+    known_reference_base_terms = []
+    hidden_reference_base_terms = []
     counts = {
         f"{key}_{pool}": 0
         for key in ("terms", "hits", "form_hits")
         for pool in ("known", "hidden")
     }
     for match in match_terms(hypothesis, reference_terms):
-        pool = "hidden" if match.term.lower() in hidden_set else "known"
+        base_term = match.term.lower()
+        pool = "hidden" if base_term in hidden_set else "known"
+        reference_base_terms.append(base_term)
+        if pool == "hidden":
+            hidden_reference_base_terms.append(base_term)
+        else:
+            known_reference_base_terms.append(base_term)
+
         counts[f"terms_{pool}"] += 1
         if match.status in ("form_hit", "hit"):
             counts[f"hits_{pool}"] += 1
         if match.status == "form_hit":
             counts[f"form_hits_{pool}"] += 1
 
+    det_counts: dict[str, int | None] = {
+        "detected_known": None,
+        "detected_hidden": None,
+        "false_detections": None,
+    }
+    if detections is not None:
+        detected_terms = [d.base_term for d in detections]
+        det_counts["detected_known"] = count_matched(
+            base_terms=detected_terms, references=known_reference_base_terms
+        )
+        det_counts["detected_hidden"] = count_matched(
+            base_terms=detected_terms, references=hidden_reference_base_terms
+        )
+        det_counts["false_detections"] = (
+            len(detections)
+            - det_counts["detected_known"]
+            - det_counts["detected_hidden"]
+        )
+
+    total_replacements = len(replacements)
+    replaced_terms = [r.base_term for r in replacements]
+    false_replacements = total_replacements - count_matched(
+        base_terms=replaced_terms, references=reference_base_terms
+    )
+
     return MetricsCounts(
         char_errors=char_errors,
         ref_chars=ref_chars,
         word_errors=word_errors,
         ref_words=ref_words,
-        # TODO: count after variant 3 (needs the replacements from ReplaceArtifact)
-        false_replacements=0,
+        total_replacements=total_replacements,
+        false_replacements=false_replacements,
+        **det_counts,
         **counts,
     )
 
 
 TermStatus = Literal["form_hit", "hit", "miss"]
+DetectionStatus = Literal["detected", "missed", "false"]
 
 
 class TermMatch(BaseModel):
@@ -86,6 +126,87 @@ class TermMatch(BaseModel):
     status: TermStatus
     matched: str | None = None
     word_index: int | None = None
+
+
+class DetectionMatch(BaseModel):
+    """One detection, or one reference term left undetected, with its status.
+
+    `text` is the detected fragment of the variant's input text (None for
+    "missed"), `term` the base term (lowercase for "missed", as counted from
+    the reference), `replaced_to` the text the variant put in place of the
+    detection (None when not replaced). See match_detections.
+    """
+
+    text: str | None
+    status: DetectionStatus
+    term: str | None
+    replaced_to: str | None
+
+
+def count_matched(base_terms: list[str], references: list[str]) -> int:
+    """How many detected / replaced terms match references
+    (including repeated reference terms)
+    """
+    det = Counter(t.lower() for t in base_terms)
+    ref = Counter(r.lower() for r in references)
+    return sum(min(ref[d], det[d]) for d in det)
+
+
+def match_detections(
+    detections: list[Detection],
+    replacements: list[Replacement],
+    reference_terms: list[str],
+) -> list[DetectionMatch]:
+    """Status of every detection and of every reference term left undetected.
+
+    Debugging aid only: does not feed MetricsCounts, but uses the same rule
+    as count_matched, so the number of "detected" entries equals
+    detected_known + detected_hidden and the number of "false" entries equals
+    false_detections.
+
+    Matching is by base term per recording (case ignored), without positions:
+    detection positions point at the variant's input text, not at the
+    reference. For each base term the first detections, in input order, use up
+    its occurrences in the reference:
+
+    - detected: the term still had an unused occurrence in the reference
+    - false: no occurrence left (term absent, or detected more times than said)
+    - missed: an occurrence nobody used; ``text`` is None
+
+    ``replaced_to`` is the ``r_to`` of the replacement at the same position as
+    the detection (every replacement has one), None when it was not replaced.
+
+    Order: detections in input order, then missed terms grouped by term, in
+    order of their first occurrence in the reference.
+    """
+    replacement_position_index = {r.position: r.r_to for r in replacements}
+    reference_counter = Counter(term.lower() for term in reference_terms)
+    result: list[DetectionMatch] = []
+
+    for d in detections:
+        d_match = DetectionMatch(
+            replaced_to=replacement_position_index.get(d.position, None),
+            status="false",
+            term=d.base_term,
+            text=d.text,
+        )
+        if reference_counter[d.base_term.lower()]:
+            d_match.status = "detected"
+            result.append(d_match)
+            reference_counter[d.base_term.lower()] -= 1
+        else:
+            result.append(d_match)
+
+    for base_term, n in reference_counter.items():
+        if n:
+            for _ in range(n):
+                result.append(
+                    DetectionMatch(
+                        replaced_to=None, status="missed", term=base_term, text=None
+                    )
+                )
+
+    return result
 
 
 def match_terms(

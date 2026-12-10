@@ -194,7 +194,11 @@ class MetricsCounts(BaseModel):
     terms_hidden: int
     hits_hidden: int
     form_hits_hidden: int
+    total_replacements: int
     false_replacements: int
+    detected_known: int | None
+    detected_hidden: int | None
+    false_detections: int | None
 
 
 class RunResults(MetricsCounts):
@@ -514,33 +518,58 @@ class FileRunRepository(RunRepository):
             file.write(diff + "\n")
 
     def save_results(self, run_results: RunResults) -> None:
-        with open(self._results_file_path, "a+", encoding="utf-8") as file:
-            result_dict = RunResults.model_dump(run_results)
-            writer = csv.DictWriter(file, result_dict.keys())
-            file.seek(0)
-            line_count = sum(1 for _ in file)
-            if line_count < 1:
+        """Append one row to results.csv, writing the header for a new file.
+
+        Raises ValueError when the file has a header with other columns than
+        ``RunResults`` (the metrics changed since it was written): appending
+        would put values under the wrong columns. Move the old file aside and
+        evaluate the runs again.
+        """
+        row = run_results.model_dump()
+        fields = list(row.keys())
+        is_new = (
+            not self._results_file_path.exists()
+            or self._results_file_path.stat().st_size == 0
+        )
+
+        if not is_new:
+            with open(
+                self._results_file_path, "r", newline="", encoding="utf-8"
+            ) as file:
+                header = next(csv.reader(file), None)
+            if header != fields:
+                raise ValueError(
+                    f"{self._results_file_path} has columns {header}, expected {fields}. "
+                    "The metrics changed: move the file aside and evaluate the runs again."
+                )
+
+        with open(self._results_file_path, "a", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fields)
+            if is_new:
                 writer.writeheader()
-            writer.writerow(result_dict)
+            writer.writerow(row)
 
     def get_results(self, run_id: str, rec_id: str | None = None) -> list[RunResults]:
         """Return the results of a run, or only the row for ``rec_id`` when given.
 
-        Returns an empty list when nothing matches.
+        Returns an empty list when nothing matches. An empty cell is read as
+        None: csv.DictWriter writes None as "", which pydantic cannot parse
+        as an int.
         """
         if not self._results_file_path.exists():
             return []
 
         results: list[RunResults] = []
-        with open(self._results_file_path, "r", encoding="utf-8") as file:
-            reader = csv.DictReader(file)
-            for line in reader:
-                result = RunResults.model_validate(line)
-                if result.run_id == run_id:
-                    if rec_id and result.rec_id == rec_id:
-                        return [result]
-                    elif not rec_id:
-                        results.append(result)
+        with open(self._results_file_path, "r", newline="", encoding="utf-8") as file:
+            for line in csv.DictReader(file):
+                if line.get("run_id") != run_id:
+                    continue
+                if rec_id and line.get("rec_id") != rec_id:
+                    continue
+                values = {
+                    key: (None if value == "" else value) for key, value in line.items()
+                }
+                results.append(RunResults.model_validate(values))
 
         return results
 

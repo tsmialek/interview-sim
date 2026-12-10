@@ -1,3 +1,4 @@
+import pytest
 from datetime import datetime, timezone
 
 from log_runs import (
@@ -362,3 +363,26 @@ def test_get_runs_returns_empty_list_when_there_are_no_runs_file(tmp_path):
     repo = FileRunRepository(tmp_path)
     result = repo.get_runs()
     assert result == []
+
+
+def test_get_results_reads_empty_cell_as_none(tmp_path, make_run_results):
+    repo = FileRunRepository(tmp_path / "runs")
+    result = make_run_results(run_id="run", rec_id="rec_1").model_copy(
+        update={"detected_known": 3, "detected_hidden": None, "false_detections": 0}
+    )
+
+    repo.save_results(result)
+
+    assert repo.get_results("run") == [result]
+
+
+def test_save_results_with_old_header_raises_and_keeps_file(tmp_path, make_run_results):
+    runs_dir = tmp_path / "runs"
+    repo = FileRunRepository(runs_dir)
+    old_file = "run_id,rec_id,ref_chars\nold,rec_1,10\n"
+    (runs_dir / "results.csv").write_text(old_file, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="move the file aside"):
+        repo.save_results(make_run_results(run_id="run", rec_id="rec_1"))
+
+    assert (runs_dir / "results.csv").read_text(encoding="utf-8") == old_file
