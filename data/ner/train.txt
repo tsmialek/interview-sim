@@ -1,0 +1,896 @@
+pierwszy film był świetny, sequel trochę rozczarował
+{go|Go} lubię za prostotę, jeden plik wykonywalny i po sprawie
+mieszkałem przez rok w Hiszpanii na wymianie i to zmieniło moje podejście do życia
+pliki trzymaliśmy w {minio|MinIO}, bo klient nie chciał chmury publicznej
+robiliśmy aplikację dla szpitala, {frontend|frontend} w {angularze|Angular} i bardzo dużo pracy z {rodo|RODO}
+POK w centrum handlowym był zamknięty, więc pojechałem do drugiego
+no i na koniec {pipeline'u|pipeline} są testy dymne, takie {smoke testy|smoke test}, na produkcji
+migracja ptaków jesienią nad jeziorem to coś, co trzeba zobaczyć na żywo
+{Playwright|Playwright} do testów w przeglądarce, odkąd przestaliśmy walczyć z niestabilnym {selenium|Selenium}
+przed rozmową zawsze robię sobie mocną kawę i chwilę ciszy
+{gradio|Gradio} na szybkie demo, w kilka linijek
+{gitea|Gitea} postawiliśmy na własnym serwerze dla projektów wewnętrznych
+{serverless|serverless} ma sens przy nieregularnym ruchu, przy stałym wychodzi drożej
+{a/b testi|A/B test} różnych ustawień rankingu na części ruchu
+{Nomad|Nomad} od {HashiCorpa|HashiCorp} zamiast {Kubernetesa|Kubernetes}, bo był prostszy
+{changelog|changelog} dla klientów piszemy ludzkim językiem, a nie listą {commitów|commit}
+synonimy w słowniku {Elasticsearcha|Elasticsearch}, bo jedni piszą laptop, a drudzy notebook
+dumny jestem z tego, że wprowadziłem {feature flagi|feature flag}, wcześniej każda zmiana szła do wszystkich naraz
+{Perl|Perl} został w kilku starych skryptach, których nikt nie chce dotykać
+{ADR-y|ADR} spisujemy przy każdej ważnej decyzji architektonicznej
+{fulltekst search|full-text search} w samym {PostgreSQL-u|PostgreSQL} wystarczy na start
+{data drift|data drift} monitorowaliśmy, bo model z czasem się psuł
+fugowanie kafli zajęło mi więcej czasu niż samo kładzenie
+{autoscaling|autoscaling} dorzuca serwery, jak ruch rośnie, i zabiera, jak spada
+{hotfix|hotfix} też przechodzi przez testy, tylko krótszą ścieżką
+{rust|Rust} uczę się po godzinach, {borrow checker|borrow checker} na początku doprowadzał mnie do szału
+{CODEOWNERS|CODEOWNERS} automatycznie dodaje właściwe osoby do przeglądu
+{Dependabot|Dependabot} i {snyk|Snyk} pilnują dziurawych zależności
+w POK-u pani bardzo mi pomogła z reklamacją
+na grzybach znaleźliśmy całe kosze rydzów, mama zrobiła z nich sos
+lokalnie testuję maile przez {Mailpita|Mailpit}, żeby przypadkiem nic nie poszło do klientów
+reakcja chemiczna na lekcji była tak gwałtowna, że wszyscy odskoczyli
+{gke|GKE} w trybie {Autopilot|Autopilot}, nie musimy w ogóle myśleć o węzłach
+{CQRS|CQRS} rozdzielał nam zapis i odczyt, odczyty szły z osobnej repliki
+do profilowania {Javy|Java} używam {VisualVM|VisualVM}, jak coś zjada za dużo pamięci
+{cobol|COBOL} widziałem w banku, naprawdę jeszcze działa i ma się dobrze
+{Go|Go} i {Kubernetes|Kubernetes} świetnie się dogadują, cały ekosystem jest w {go|Go}
+{kwantization|quantization} zmniejszyła model czterokrotnie prawie bez straty jakości
+każdy {PR|pull request} musi mieć zielone testy, inaczej po prostu nie da się go zatwierdzić
+{Zig|Zig} śledzę z ciekawości, ale produkcyjnie jeszcze bym się nie odważył
+na produkcję wchodzimy raz dziennie, a {hotfixy|hotfix} od razu, jak tylko przejdą testy
+wolontariat w schronisku dla zwierząt daje mi więcej niż jakakolwiek praca
+pyton w terrarium u kolegi ma prawie trzy metry i je raz na dwa tygodnie
+{sass|Sass} w starszych projektach, w nowych już tylko {tailwind|Tailwind}
+przez trzy lata działałem w komitecie rodzicielskim i nauczyłem się dogadywać z ludźmi
+{backlog|backlog} porządkujemy raz w tygodniu z {product ownerem|product owner}
+pracujemy w {Kanbanie|Kanban}, bez stałych iteracji, bierzemy zadania z góry tablicy
+{Kubernetes|Kubernetes} w kółko restartował poda, bo {liveness probe|liveness probe} był za agresywny
+{pulumi|Pulumi} testowaliśmy, bo infrastrukturę da się wtedy pisać w {tajpskrypcie|TypeScript}
+okazało się, że {cache|cache} trzymał stare ceny i klienci płacili mniej, niż powinni
+{Ruff|Ruff} zastąpił nam trzy różne narzędzia i działa sto razy szybciej
+testy na prawo jazdy zdałem dopiero za trzecim razem
+pisałem integrację z {twilio|Twilio}, żeby klienci dostawali powiadomienia SMS-em o statusie zamówienia
+dokumentację {endpointów|endpoint} generujemy ze {swaggera|Swagger}, więc zawsze jest aktualna
+na rynku w moim mieście co roku jest jarmark świąteczny
+{Expo|Expo} do szybkiej aplikacji mobilnej, testowaliśmy ją na telefonach od razu
+{monolit|monolith} w {django|Django} rozbijaliśmy stopniowo, kawałek po kawałku
+na pikniku zrobiliśmy brancz na kocu, z kanapkami i owocami
+{no-code|no-code} w {bubble|Bubble} wystarczył, żeby sprawdzić, czy ktoś zapłaci
+{PHP|PHP} ma złą opinię, ale nowoczesny {laravel|Laravel} to naprawdę przyjemna praca
+{PostHog|PostHog} śledzi, czy ludzie w ogóle korzystają z nowej funkcji
+{secrets manager|Secrets Manager} trzyma hasła do baz i sam je zmienia co miesiąc
+{rate limiting|rate limiting}, żeby boty nie zarżnęły wyszukiwarki
+pokrycie testami w {Codecov|Codecov} mamy na poziomie osiemdziesięciu procent, ale bardziej patrzę, co jest przetestowane
+w sobotę poszliśmy na rydze do lasu za wsią
+na {planningu|planning} biorę tylko tyle, ile naprawdę mogę zrobić, nie więcej
+w muzeum techniki widziałem starą lokomotywę parową, ogromne wrażenie
+no i tam cała logika była w {Pythonie|Python}, a harmonogram zadań ogarniał {airflow|Airflow}
+{tmuks|tmux} na serwerze, żeby długie zadania nie padały po zerwaniu połączenia
+no i ten projekt to był taki sklep, {front end|frontend} w {Vue|Vue}, a płatności szły przez {Stripe'a|Stripe}
+dumny jestem z tego, że zespół dalej używa mojego {frameworka|framework} do testów, a minęły już dwa lata
+piszę {juni testy|unit test} do całej logiki biznesowej, a do reszty testy integracyjne
+{shadow traffic|shadow traffic} kopiuje prawdziwe zapytania do nowej wersji, bez wpływu na ludzi
+w szkole musieliśmy czytać Kafkę i mało kto rozumiał, o co chodzi
+{C#|C#} i {dot net|.NET} w poprzedniej pracy, teraz trochę tęsknię za {linqiem|LINQ}
+{zod|Zod} sprawdza dane z formularzy i z serwera tym samym schematem
+{Hasura|Hasura} dawała nam {grafkuel|GraphQL} nad bazą prawie bez pisania kodu
+{immutable infrastructure|immutable infrastructure}, nic nie poprawiamy na żywym serwerze, tylko podmieniamy obraz
+wersje numerujemy według {semver|semver}, więc od razu widać, czy zmiana coś psuje
+w czasie studiów pracowałem jako kelner i nauczyłem się rozmawiać z każdym
+{DDD|DDD} pomógł nam podzielić system na sensowne {bounded contexty|bounded context}
+{docker swarm|Docker Swarm} mieliśmy przez chwilę, ale szybko z niego zrezygnowaliśmy
+na festiwalu filmowym w Gdyni byłem trzy razy
+w weekendy jeżdżę na rowerze po okolicznych wsiach
+{bluegreen|blue-green} w {Kubernetesie|Kubernetes}, dwie wersje i przełączamy {serwis|service}
+{sharding|sharding} bazy po kliencie, bo jeden duży klient zjadał całą resztę
+{status page|status page} informuje klientów, zanim sami zaczną pisać
+{blame|blame} w {Gicie|Git} to nie szukanie winnych, tylko szukanie kontekstu
+{error budget|error budget} pokazuje, ile możemy jeszcze zaryzykować w tym miesiącu
+przepisywaliśmy aplikację z {dżkweri|jQuery} na {Reacta|React}, kawałek po kawałku, żeby nic nie wybuchło
+{pusz notyfikacje|push notification} przez {Firebase Cloud Messaging|Firebase Cloud Messaging}
+{progressive delivery|progressive delivery} w {Argo Rollouts|Argo Rollouts}, ruch rośnie sam, jak metryki są dobre
+{canary|canary} na dwa procent ruchu, a {Grafana|Grafana} pokazuje, czy coś się zmieniło
+w {Go|Go} testy są wbudowane w język, więc nie ma wymówek
+pisałem {sdk|SDK} dla partnerów, w {TypeScripcie|TypeScript}, z dokumentacją w {Swaggerze|Swagger}
+{TestFlight|TestFlight} do testów na {ios|iOS}, zanim cokolwiek trafi do sklepu
+{Lean|Lean} w praktyce oznaczał u nas wyrzucenie połowy spotkań
+komitet organizacyjny festiwalu spotykał się u mnie w mieszkaniu
+{hooki|hook} w {Husky|Husky} odpalają testy przed wypchnięciem zmian
+na wakacjach byliśmy na Jawie, wulkany o wschodzie słońca to było coś niesamowitego
+{Claude|Claude} do generowania danych testowych, a potem i tak wszystko przeglądaliśmy
+{versioning|versioning} {endpointów|endpoint}, stara wersja żyje jeszcze pół roku
+moja mama prowadzi kwiaciarnię, w Walentynki pomagam jej od rana
+na moście w Krakowie ludzie wieszają kłódki i to robi wrażenie
+{pagination|pagination} kursorem, a nie numerem strony, bo przy dużych wynikach tak jest szybciej
+{lean canvas|Lean Canvas} wypełniamy na start, żeby nazwać ryzyka
+{typeform|Typeform} do ankiet z użytkownikami, bo ładnie wygląda i ludzie je kończą
+potem idzie do kilku procent użytkowników i patrzymy na błędy w {Sentry|Sentry}
+najbardziej stresuje mnie publiczne przemawianie, ale ćwiczę to w klubie dyskusyjnym
+na ostatnich wakacjach zgubiliśmy się w Rzymie i to był najlepszy dzień wyjazdu
+{code coverage|code coverage} to tylko liczba, ważniejsze są dobre asercje
+{sqs|SQS} rozdzielał zadania między workery, a {SNS|SNS} rozsyłał powiadomienia
+{tdd|TDD} stosuję przy logice biznesowej, przy interfejsie raczej nie
+pisaliśmy aplikację desktopową w {Electronie|Electron}, bo klient chciał to samo na Windowsie i na Macu
+reakcja publiczności przerosła nasze oczekiwania, ludzie wstali z miejsc
+odrestaurowana Jawa stoi w garażu i czeka na wiosnę
+{gitub issues|GitHub Issues} do zgłoszeń od społeczności, a wewnętrzne w {jirze|Jira}
+{tableau|Tableau} tylko do raportów dla zarządu, bo oni to lubią
+jabłka z sadu dziadka robią najlepszą szarlotkę na świecie
+{VPC|VPC} podzieliliśmy na podsieci publiczne i prywatne, baza nigdy nie jest widoczna z zewnątrz
+{grafana cloud|Grafana Cloud} do monitoringu, żeby nie utrzymywać tego samemu
+{MVP|MVP} wypuściliśmy po sześciu tygodniach i połowę funkcji od razu wyrzuciliśmy
+{storybook|Storybook} do budowania komponentów w izolacji
+mieszkanie po remoncie, nowe kafle, nowe drzwi, nowa kuchnia
+{wireszark|Wireshark} raz uratował nam tydzień, jak szukaliśmy problemu z siecią
+{prereseive hook|pre-receive hook} na serwerze blokuje zbyt duże pliki
+wyspa Jawa jest jedną z najgęściej zaludnionych na świecie
+{feature branch|feature branch} żyje maksymalnie kilka dni, potem robi się bałagan
+lubię długie spacery po lesie, najlepiej bez celu
+w sobotę byliśmy w teatrze na komedii i śmialiśmy się cały wieczór
+{whisper|Whisper} do zamiany mowy na tekst, działa zaskakująco dobrze po polsku
+w klubie gramy w go w każdy czwartek, przychodzi coraz więcej osób
+{clicktrough rate|click-through rate} pokaże, czy pierwsze wyniki są dobre
+{.gitignore|.gitignore} pilnuje, żeby nikt nie wrzucił przypadkiem pliku z hasłami
+na co dzień siedzę w {VS Code|VS Code}, a do zapytań do bazy używam {DBeavera|DBeaver}
+do zarządzania wersjami {Node'a|Node.js} używam {nvm|nvm}, bo każdy projekt ma inną
+obrazy podpisujemy i skanujemy {trivi|Trivy}, zanim w ogóle trafią do rejestru
+wyszukiwanie produktów było na {Elasticsearchu|Elasticsearch}, synchronizowane z bazą przez {Debezium|Debezium}
+{Kafka Streams|Kafka Streams} liczyło nam statystyki w czasie rzeczywistym
+analityka szła do {ClickHouse'a|ClickHouse}, bo zwykła baza nie dawała rady z ilością danych
+moja babcia ma dziewięćdziesiąt lat i dalej sama robi przetwory
+{Flagsmith|Flagsmith} testowaliśmy, ale zostaliśmy przy {LaunchDarkly|LaunchDarkly}
+{Linode|Linode} miałem prywatnie, do swoich małych projektów
+{C++|C++} przy oprogramowaniu do urządzeń, gdzie liczyła się każda milisekunda
+{websocketi|WebSocket} do powiadomień na żywo, reszta zwykłym {RESTem|REST}
+{Material UI|Material UI} na szybki panel administracyjny
+na studiach mieszkałem w akademiku i do dziś mam stamtąd przyjaciół
+w porcie dokerzy rozładowywali kontenery do późnej nocy
+{testcontainers|Testcontainers} stawiają prawdziwą bazę do testów, a nie jakąś podróbkę
+{zero results|zero results} monitorowałbym osobno, bo to najlepsza lista rzeczy do poprawy
+ażurowa bluzka siostry była hitem na weselu
+{CloudWatch|CloudWatch} zbiera logi, ale do szukania i tak przerzucamy je do {opensearcha|OpenSearch}
+{okri|OKR} ustalamy na kwartał i do nich dopasowujemy priorytety
+{release notes|release notes} trafiają do zespołu sprzedaży dzień wcześniej
+{Snowflake|Snowflake} jako hurtownia danych, a {dbt|dbt} do transformacji
+{Java|Java} czy {kotlin|Kotlin}, to dla mnie głównie kwestia, co zna zespół
+jak trzeba szybko, to {Next.js|Next.js} na {wercelu|Vercel} i baza w {supabase|Supabase}, w weekend da się postawić
+{load test|load test} przed każdą dużą zmianą, w {Locuście|Locust}
+na weekend zaplanowaliśmy brancz z przyjaciółmi i spacer nad rzeką
+w wolnym czasie biegam, w zeszłym roku przebiegłem pierwszy maraton
+taski trzymamy w {klikapie|ClickUp}, a wcześniej było {trello|Trello}, ale się nie skalowało
+{semantic release|semantic release} sam podbija wersję na podstawie {commitów|commit}
+{clean code|clean code} czytałem na studiach i dopiero w pracy zrozumiałem, o co tam chodziło
+w komitecie osiedlowym walczyliśmy o nowy plac zabaw
+{gpu|GPU} wynajmowaliśmy na godziny, własne byłyby za drogie
+ażurowy wzór na obrusie to robota mojej prababci
+w go wygrywa się, otaczając teren kamieniami, prostsze niż szachy, a trudniejsze
+mój dziadek był kolejarzem i opowiadał niesamowite historie z trasy
+wypuszczanie aplikacji mobilnej to osobna historia, bo {App Store|App Store} potrafi sprawdzać kilka dni
+{Clojure|Clojure} widziałem w jednym projekcie i do dziś nie wiem, jak ludzie to czytają
+lubię gotować, w niedziele robię obiad dla całej rodziny
+{rabbitmq|RabbitMQ} do zadań w tle, {Kafka|Kafka} do zdarzeń między usługami
+{GraphQL|GraphQL} do pobierania wyników razem z filtrami w jednym zapytaniu
+{stripe|Stripe} od pierwszego dnia, żeby od razu sprawdzić, czy ludzie płacą
+dziadek miał starą Jawę, taki motocykl, i jeździł nią jeszcze do osiemdziesiątki
+{SRE|SRE} decyduje, czy wydanie może iść dalej, jak metryki są na granicy
+replikacja w {myskuelu|MySQL} się rozjechała i odczyty pokazywały dane sprzed godziny
+szlak był oznaczony na czerwono, ale i tak się zgubiliśmy
+dane z pierwszych tygodni zbieramy w {Mixpanelu|Mixpanel} i patrzymy, co ludzie naprawdę klikają
+{commity|commit} piszemy według {Conventional Commits|Conventional Commits}, żeby generować {changelog|changelog}
+{Typesense|Typesense} ma wbudowaną tolerancję literówek, prawie zero konfiguracji
+usługa w {Go|Go} wpadła w nieskończoną pętlę przy pustej odpowiedzi z {Stripe'a|Stripe}
+wszystkie obrazy bazują na {alpine|Alpine}, żeby były małe i szybko się pobierały
+{Elixir|Elixir} poznałem przy {foeniksie|Phoenix}, fajne do aplikacji na żywo
+{velositi|velocity} liczymy, ale nie porównujemy zespołów między sobą, bo to bez sensu
+przez sieć w oknie nie wpadają komary, cudowny wynalazek
+{hybrid search|hybrid search}, czyli słowa kluczowe plus wektory, daje najlepsze wyniki
+wspinaczka skałkowa nauczyła mnie cierpliwości i zaufania do partnera
+na początku zawsze {landing page|landing page} z zapisami, żeby sprawdzić, czy ktoś w ogóle jest zainteresowany
+{loom|Loom} do nagrywania krótkich filmików, jak coś jest trudno opisać słowami
+zrobiliśmy system do ankiet, {frontend|frontend} w {Svelte|Svelte}, bo chcieliśmy coś lekkiego
+babcia zrobiła mi na drutach ażurowy szal i noszę go co zimę
+w POK-u operatora zmieniłem w końcu taryfę na tańszą
+{rubi|Ruby} pisałem na studiach, a potem już tylko {Pythona|Python}
+{Airtable|Airtable} był naszą pierwszą bazą danych, zanim w ogóle był jakiś {backend|backend}
+{elastic beanstalk|Elastic Beanstalk} na początku, potem przenieśliśmy się na kontenery
+u nas każda zmiana idzie przez {pull request|pull request} i dopiero po {code review|code review} trafia na {staging|staging}
+{refinement|refinement} robimy w środy, żeby zadania były gotowe przed planowaniem
+{MATLAB|MATLAB} na studiach, potem wszystko przepisałem na {numpi|NumPy}
+pająk zbudował sieć w rogu balkonu i zostawiłem ją w spokoju
+paczki w {pajtonie|Python} instaluję przez {Poetry|Poetry}, bo pilnuje wersji
+{retry|retry} bez przerwy między próbami tylko dobił usługę, która i tak ledwo żyła
+{cohort analysis|cohort analysis} pokazała, że użytkownicy wracają tylko w pierwszym tygodniu
+grafika na murze przy szkole zrobiła się słynna w całym mieście
+od tamtej pory na każdy incydent mamy {runbook|runbook} w {Confluence|Confluence}
+w bibliotece uniwersyteckiej pracowałem jako student
+testy jednostkowe idą w {pytest|pytest}, a pokrycie mierzymy {coverage'em|coverage}
+{grafkuel federation|GraphQL federation} łączyła schematy z kilku zespołów w jeden
+{neo4j|Neo4j} do relacji między użytkownikami, w zwykłej bazie to by się nie dało
+{heroku|Heroku} było super, dopóki nie zobaczyliśmy rachunku przy większym ruchu
+{Lua|Lua} do skryptów w grze, bardzo lekka i szybka
+najbardziej dumny jestem z tego, że skończyłem studia, pracując na pełen etat
+system był podzielony na {mikroserwisy|microservice}, każdy z własną bazą w {PostgreSQL-u|PostgreSQL}
+{Firebase|Firebase} jest świetny na start, bo logowanie i baza są od razu
+najbardziej motywuje mnie to, że mogę pomóc rodzicom, odkąd tata jest na emeryturze
+psiak merdał ogonem na widok każdego przechodnia
+{tagi|tag} w {Gicie|Git} oznaczają każdą wydaną wersję
+{feature toggle|feature toggle} pozwala nam testować na produkcji bez ryzyka
+{s3 glasier|S3 Glacier} na archiwa, których prawie nigdy nie czytamy
+wyłączyliśmy nową funkcję {feature flagą|feature flag} i od razu wszystko wróciło do normy
+na moście kolejowym fotografowaliśmy pociągi
+zawiódł {failover|failover}, bo zapasowa baza miała inną wersję niż główna
+taki projekt badawczy, trenowaliśmy modele w {tensorflow|TensorFlow}, a eksperymenty śledziliśmy w {mlflow|MLflow}
+{google analytics|Google Analytics} plus {Tag Manager|Tag Manager} na każdej nowej stronie
+{rase condition|race condition} w koszyku sprawiał, że dwie osoby kupowały ten sam ostatni produkt
+{openszift|OpenShift} u klienta z bankowości, bo tam {Kubernetes|Kubernetes} musi mieć certyfikaty
+jak coś nie gra, to robimy {rollback|rollback} jednym kliknięciem w {argocd|ArgoCD}
+{Vercel|Vercel} daje podgląd każdej zmiany pod osobnym adresem, klient klika i komentuje
+stan aplikacji trzymamy w {Zustandzie|Zustand}, bo {Redux|Redux} był dla nas za ciężki
+jestem dumny z tego, że sam postawiłem całe {CI/CD|CI/CD} na {gitub actions|GitHub Actions}, wcześniej nikt tego nie miał
+{detekt|Detekt} dla {kotlina|Kotlin}, bo inaczej każdy pisze trochę po swojemu
+{trunk-based development|trunk-based development} plus {flagi|feature flag}, nikt nie trzyma gałęzi tygodniami
+{make|Make} do automatyzacji, zanim zatrudniliśmy pierwszego programistę
+{transformers|transformers} od {hugging fase|Hugging Face} to dziś podstawa w {nlp|NLP}
+{grammarli|Grammarly} poprawia mi angielski w dokumentacji, bo piszemy wszystko po angielsku
+najlepsze wspomnienie z wakacji to wschód słońca na Mazurach
+w sobotę pomagałem znajomym w przeprowadzce, nosiliśmy meble na czwarte piętro
+{branche|branch} nazywamy od numeru zadania w {jirze|Jira}, więc od razu wiadomo, czego dotyczą
+projekt z rozpoznawaniem dokumentów, używaliśmy {ocra|OCR} i potem jeszcze {LLM-a|LLM} do wyciągania pól
+{onnks|ONNX} do przeniesienia modelu na produkcję, działał szybciej niż oryginał
+brama do ogrodu skrzypiała tak, że cała ulica wiedziała, kiedy wracam
+Monty Python i Święty Graal to film, który oglądam co roku
+mój tata pracował jako doker i zawsze miał niesamowicie silne ręce
+problem był w {connection poolu|connection pool}, aplikacja otwierała połączenia i ich nie oddawała
+do {SQL-a|SQL} piszę w {DataGripie|DataGrip}, bo ma najlepsze podpowiedzi
+to był taki wewnętrzny panel, wiesz, {Angular|Angular} plus {NestJS|NestJS} i wszystko na {TypeScripcie|TypeScript}
+{CDN|CDN} przed całym {frontendem|frontend}, żeby strona ładowała się szybko w całej Europie
+dumny jestem z tego, że zbiłem czas ładowania strony o połowę, głównie przez {lazi loading|lazy loading} i {cdn|CDN}
+pracujemy w parach, takie {pair programming|pair programming}, zwłaszcza przy trudnych rzeczach
+testy {end-to-end|end-to-end} w {Cypressie|Cypress} odpalają się na {stagingu|staging} przed każdym wydaniem
+{Kotlin|Kotlin} na {androida|Android}, bo {Java|Java} jest tam już trochę przestarzała
+{Pact|Pact} i {Wiremock|WireMock} do testowania integracji bez prawdziwych usług
+kafle w kuchni wybierała żona, ja tylko nosiłem paczki z samochodu
+w {ekscalidraw|Excalidraw} rysuję szybkie szkice na spotkaniach
+gram w szachy przez internet, ale wolę z prawdziwą planszą
+{pwa|PWA}, żeby aplikacja działała też bez internetu
+{haskell|Haskell} na studiach nauczył mnie myślenia funkcyjnego, chociaż w pracy go nie używam
+{runbook|runbook} na każde wydanie, krok po kroku, co sprawdzić
+{dług techniczny|technical debt} oznaczamy osobną etykietą i spłacamy go co tydzień
+brama wjazdowa do parku jest z dziewiętnastego wieku
+{lovable|Lovable} wygenerował nam pierwszą wersję interfejsu w godzinę
+{TDD|TDD} na początku spowalnia, ale potem oszczędza godziny debugowania
+{sentri|Sentry} łapie błędy {JavaScriptu|JavaScript} prosto z przeglądarek użytkowników
+komunikacja między usługami szła przez {kafkę|Kafka}, a synchroniczne wywołania przez {grpc|gRPC}
+merdał ogonem i patrzył tak, że nie dało się odmówić mu smakołyku
+na tablicy {Kanban|Kanban} widać od razu, gdzie się korkuje praca
+{smoke testi|smoke test} po każdym wydaniu sprawdzają logowanie i płatność
+{crossvalidation|cross-validation}, bo danych było mało i jeden podział by kłamał
+{Solidity|Solidity} pisałem przez pół roku przy projekcie z blockchainem
+{PR template|PR template} wymusza opis, testy i zrzuty ekranu przy zmianach w wyglądzie
+codziennie rano jest {daily|daily}, piętnaście minut, każdy mówi, co robi i czy ma {blockera|blocker}
+mieliśmy system do faktur, {bakend|backend} w {dot net|.NET}, a do zadań w tle {Hangfire|Hangfire}
+{kotlin multiplatform|Kotlin Multiplatform} sprawdzaliśmy, żeby nie pisać logiki dwa razy
+{MVP|MVP} ustalamy na początku, żeby wiedzieć, co jest naprawdę potrzebne na start
+każda zmiana konfiguracji {nginksa|Nginx} też idzie przez {code review|code review}, bo raz położyliśmy całą stronę
+{szadcn|shadcn} do komponentów, które kopiujemy do projektu i zmieniamy po swojemu
+{homebrew|Homebrew} do instalowania wszystkiego na Macu, bez tego ani rusz
+{faiss|FAISS} do szybkiego szukania podobnych produktów po wektorach
+{Dart|Dart} tylko przez {fluttera|Flutter}, sam w sobie raczej mnie nie przekonał
+{read replica|read replica} odciążała główną bazę przy raportach
+{iam|IAM} ustawiamy według zasady najmniejszych uprawnień, nikt nie ma dostępu do wszystkiego
+{submodułi|submodule} mieliśmy kiedyś i szczerze, nigdy więcej
+w liceum grałem w szkolnej drużynie siatkówki
+{release train|release train} co miesiąc, wszystkie zespoły wypuszczają razem
+{event sourcing|event sourcing} w module zamówień, każda zmiana zapisana jako zdarzenie
+mierzymy {syclomatic compleksiti|cyclomatic complexity} i za skomplikowane funkcje wracają do poprawki
+{DevOps|DevOps} to u nas nie osobny dział, tylko każdy zespół dba o swoje usługi
+ostatnio dużo czytam reportaży, szczególnie o Azji
+{self-hosting|self-hosting} {gitlaba|GitLab} na własnym serwerze, bo klient tak wymagał
+{tajpskrypt|TypeScript} wymusza myślenie o danych, zanim napiszesz logikę
+{eslint|ESLint} i {Prettier|Prettier} pilnują, żeby kod wyglądał tak samo u wszystkich
+{faceted search|faceted search}, czyli filtry po marce, cenie i rozmiarze z licznikami
+{a/b test|A/B test} mówi nam, czy nowa wersja jest naprawdę lepsza
+{LLM|LLM} w prototypie, żeby sprawdzić, czy ludzie w ogóle chcą takiej funkcji
+taki mały projekt, ale fajny, {Next.js|Next.js} na {wercelu|Vercel} i baza w {supabase|Supabase}
+do szyfrowanych haseł zespołu mamy {bitwardena|Bitwarden}, nikt nie trzyma ich w notatkach
+{gradual rollout|gradual rollout} w {Google Play|Google Play}, najpierw dziesięć procent użytkowników
+{dżulia|Julia} w projekcie naukowym, szybka jak {c|C}, a pisze się jak w {Pythonie|Python}
+w sumie najbardziej dumny jestem z {refactoringu|refactoring}, po którym nowe funkcje dodawało się w dzień, a nie w tydzień
+Jawa mojego dziadka ma więcej lat niż ja
+najpierw robię klikalny prototyp w {figmie|Figma} i pokazuję go kilku osobom
+{static analysis|static analysis} w {CI|CI} blokuje zmiany z oczywistymi błędami
+w wakacje przeszliśmy cały szlak przez Bieszczady, z plecakami na tydzień
+{qdrant|Qdrant} albo {weaviate|Weaviate} jak wektorów są miliony
+{backend for frontend|backend for frontend} dla aplikacji mobilnej, bo potrzebowała innych danych niż strona
+{vLLM|vLLM} serwował model, bo obsługiwał wiele zapytań naraz
+idempotencja każdego wywołania, bo wiadomości z {Kafki|Kafka} mogły przyjść dwa razy
+mamy {precommit|pre-commit} z {linterem|linter}, więc brzydki kod w ogóle nie wychodzi z laptopa
+{saga|saga} koordynowała zamówienie przez kilka usług, z kompensacją przy błędzie
+ranking w {Solrze|Solr} uwzględniałby też popularność i dostępność produktu
+moja siostra jest wielką fanką Taylor Swift i była na trzech koncertach
+{opentelemetri|OpenTelemetry} mierzyłoby, ile trwa każdy krok wyszukiwania
+pisałem moduł płatności w {Go|Go}, bo potrzebowaliśmy dużej wydajności przy szczytach
+moje miasto słynie z pierników i co roku zjeżdżają się tu turyści
+po pracy siedzę w grafice, robię plakaty dla znajomych zespołów
+{OpenTelemetry|OpenTelemetry} zbierało ślady ze wszystkich usług w jednym formacie
+napisałem skrypt w {baszu|Bash}, który ręcznie restartował usługę co godzinę, zanim znaleźliśmy prawdziwą przyczynę
+{finetuning|fine-tuning} na tysiącu przykładów wystarczył, żeby model nauczył się formatu
+{Pinecone|Pinecone} jako baza wektorowa, zanim przeszliśmy na {pgvector|pgvector}
+w dzieciństwie zbierałem znaczki, mam ich jeszcze cały klaser
+{tokenizer|tokenizer} tnie słowa na kawałki i dla polskiego to potrafi być problem
+wywaliło się {SMTP|SMTP} i przez dwa dni nie wychodziły żadne maile do klientów
+musiałem iść do POK-u, bo operator naliczył mi jakieś dziwne opłaty
+{forka|fork} robię, jak chcę coś poprawić w bibliotece open source
+{prompt engineering|prompt engineering} dał więcej niż zmiana modelu na większy
+{hydration|hydration} potrafi zabić wydajność, jak strona jest bardzo duża
+w Walentynki zamiast kolacji był brancz, i to był świetny pomysł
+{revert|revert} robimy zamiast przepisywania historii na wspólnej gałęzi
+{timeout|timeout} był ustawiony na trzydzieści sekund, a usługa obok odpowiadała po czterdziestu
+{prometeus|Prometheus} nie alarmował, bo próg był ustawiony tak wysoko, że nigdy nie strzelał
+{optuna|Optuna} dobierała hiperparametry automatycznie, przez noc
+na balkonie kafle od mrozu zaczęły odpadać
+lubię planszówki, w piątki gramy u znajomych do późna
+kolejka linowa na Kasprowy jeździ od rana i zawsze jest tłum
+{Python|Python} do szybkiego sprawdzenia, czy algorytm w ogóle ma sens
+zacząłem chodzić na jogę, bo bolały mnie plecy od siedzenia
+w {tajpskrypcie|TypeScript} mamy {strict mode|strict mode}, więc kompilator łapie masę błędów
+{stash|stash} ratuje mi życie, jak muszę nagle przełączyć się na inne zadanie
+{edge functions|edge functions} na {Vercelu|Vercel} do personalizacji bez opóźnień
+do kontenerów lokalnie mam {docker desktop|Docker Desktop}, chociaż ostatnio testuję {podmana|Podman}
+{squash|squash} przy zatwierdzaniu {PR-a|pull request}, więc na głównej gałęzi jest jeden {commit|commit} na zadanie
+po każdym błędzie na produkcji dopisujemy {test regresyjni|regression test}, żeby nie wrócił
+{mlflow|MLflow} śledził każdy eksperyment, parametry i wyniki
+{Mailchimp|Mailchimp} do pierwszej kampanii, żeby sprawdzić, czy ktoś kliknie
+infrastrukturę opisuję w {terraformie|Terraform}, ręcznie w konsoli nic nie klikamy
+wdrażanie to u nas {bluegreen|blue-green}, czyli stawiamy drugą kopię i tylko przełączamy ruch
+ten pyton był tak spokojny, że pozwolił się pogłaskać
+{database migration|database migration} zawsze wstecznie zgodna, inaczej {rollback|rollback} nie zadziała
+wakacje spędziliśmy pod namiotem nad jeziorem, bez telefonów
+{Module Federation|Module Federation} łączył osobno budowane części aplikacji
+{r|R} używają u nas analitycy, ja wolę {pandasa|pandas}
+{grooming|grooming} to u nas to samo co {refinement|refinement}, po prostu stara nazwa
+mamy {precommit hooki|pre-commit hook}, które formatują kod {blackiem|Black} przed każdym zapisem
+mamy {dependabota|Dependabot}, który sam otwiera {PR-y|pull request} z aktualizacjami zależności
+moja córka śpiewa wszystkie piosenki Taylor Swift na pamięć
+kontener na śmieci pod blokiem był zawsze przepełniony
+mamy {pipeline|pipeline} w {gitub actions|GitHub Actions}, który na koniec wrzuca obraz do {ECR|ECR}
+sequel książki wyszedł po dziesięciu latach, czekałem na niego jak dziecko
+w dzieciństwie spędzałem godziny w warsztacie taty
+migracja do większego miasta była dla mnie trudna na początku
+{beta testi|beta testing} z dwudziestoma firmami, zanim otworzyliśmy rejestrację dla wszystkich
+{Jaeger|Jaeger} pokazał, że cały czas ucieka na jednym wywołaniu do zewnętrznej usługi
+{karpenter|Karpenter} dobiera wielkość maszyn do tego, co faktycznie chodzi na klastrze
+złożyłem aplikację na studia doktoranckie, ale ostatecznie wybrałem pracę
+{d3|D3} do niestandardowych wykresów, gotowe biblioteki nie dawały rady
+{customer journey|customer journey} rysujemy na {Miro|Miro} z całym zespołem
+{Hugging Face|Hugging Face} do gotowych modeli, a potem {fine-tuning|fine-tuning} na naszych danych
+{sypress|Cypress} nagrywa wideo z nieudanych testów i od razu widać, co poszło nie tak
+w porcie w Świnoujściu oglądaliśmy promy do Szwecji
+każde zgłoszenie ma {acseptanse criteria|acceptance criteria}, inaczej nie bierzemy go do pracy
+fotografuję ptaki, czasem czekam kilka godzin na jedno zdjęcie
+zrobiłem chatbota do dokumentacji, klasyczny {RAG|RAG}, a {LLM|LLM} szedł przez {openai|OpenAI}
+{git lfs|Git LFS} do dużych plików, bo inaczej repozytorium puchło do gigabajtów
+{tensorboard|TensorBoard} do podglądania, jak spada {loss|loss} w czasie treningu
+padł nam {git lab|GitLab} i przez pół dnia nikt nie mógł nic wypuścić
+mój ulubiony projekt to bot na {Discorda|Discord} w {pajtonie|Python}, niby hobby, a nauczył mnie najwięcej
+indeksowanie w tle przez {RabbitMQ|RabbitMQ}, żeby zapis produktu nie czekał na wyszukiwarkę
+{Node.js|Node.js} jako warstwa pośrednia między {frontendem|frontend} a wyszukiwarką
+no i po wydaniu nagle w {sentri|Sentry} pojawiło się kilka tysięcy błędów na minutę
+no i {CloudFlare|Cloudflare} miał awarię, więc nasza strona leżała razem z połową internetu
+{AWS|AWS} certyfikat {Solutions Architect|Solutions Architect} zrobiłem w zeszłym roku
+dziadek był dokerem, więc całe dzieciństwo spędziłem w porcie
+dostaliśmy atak {DDoS|DDoS} w czasie największej promocji w roku, masakra
+to była aplikacja do nauki języków, {frontend|frontend} w {Nuxt|Nuxt}, a {bakend|backend} na {Firebase|Firebase}
+{vim|Vim} tylko na serwerach, jak coś trzeba szybko poprawić w konfiguracji
+{draft PR|draft pull request} otwieram wcześnie, żeby ktoś mógł zerknąć, zanim skończę
+{Lerna|Lerna} zarządza wersjami paczek w naszym {monorepo|monorepo}
+wyszukiwarkę zrobiłbym na {Elasticsearchu|Elasticsearch}, z polskim analizatorem, żeby odmiana działała
+{testi snapszotowe|snapshot testing} w {Jeście|Jest} pilnują, żeby komponenty nie zmieniały się przypadkiem
+{GraphQL|GraphQL} pozwalał na tak głębokie zapytania, że jeden klient położył serwer
+no i tam był taki {stack|stack}, {rubi on rails|Ruby on Rails} i {Sidekiq|Sidekiq}, trochę już stary
+w {Javie|Java} piszę od pięciu lat, głównie {backend|backend} w {Springu|Spring}
+paczki publikujemy do prywatnego rejestru w {artifactori|Artifactory}
+{Elasticsearch|Elasticsearch} plus {logstasz|Logstash} plus {kibana|Kibana}, czyli klasyczny {elk|ELK}
+{Kotlin|Kotlin} na {backendzie|backend} z {ktorem|Ktor}, bardzo zwięźle się w tym pisze
+w komitecie rodzicielskim ja pilnowałem pieniędzy na wycieczki
+{SQL|SQL} do raportów, ale do samego wyszukiwania to za mało
+{Gitflow|Git Flow} zostawiliśmy tylko w aplikacji mobilnej, bo tam wydania są rzadkie
+{Vite|Vite} odpala projekt w sekundę, po {Webpacku|Webpack} to jak inny świat
+{roadmapę|roadmap} trzymamy w {productboardzie|Productboard}, żeby było widać, co jest dalej
+w niedzielę piekłem chleb na zakwasie, pierwszy raz mi wyszedł
+{Insomnia|Insomnia} czasem zamiast {Postmana|Postman}, bo jest lżejsza
+{GitHub Codespaces|GitHub Codespaces} pozwala nowej osobie pracować od pierwszej godziny
+{Next.js|Next.js} daje nam {server-side rendering|server-side rendering}, ważne dla {SEO|SEO}
+moje miasto ma piękny park nad rzeką, chodzę tam codziennie
+mamy {kill switch|kill switch}, który wyłącza funkcję bez wypuszczania nowej wersji
+{intercom|Intercom} na stronie, żeby od razu rozmawiać z ludźmi, którzy mają problem
+{apache kafka|Kafka} przestała przyjmować wiadomości, bo zapchała się partycja i konsumenci nie nadążali
+na sesji na studiach spałem po cztery godziny, nie polecam nikomu
+no i ostatnio dużo korzystam z {GitHub Copilota|GitHub Copilot}, chociaż czasem podpowiada głupoty
+koszty chmury pilnujemy w {Cost Explorerze|Cost Explorer}, bo raz rachunek nas zaskoczył
+{property-based testing|property-based testing} w {hypotesis|Hypothesis} znalazł błędy, o których nikt nie pomyślał
+zadanie trafia do {QA|QA}, zanim ktokolwiek uzna je za skończone
+w {intellij|IntelliJ} piszę {Javę|Java}, a do {Pythona|Python} wolę {pycharma|PyCharm}
+{Airflow|Airflow} odpalał trening co tydzień na nowych danych
+{bun|Bun} jest szybki, ale na produkcji wolę coś sprawdzonego
+w środowisku harcerskim spędziłem całe dzieciństwo
+{Vault|Vault} rozdawał sekrety usługom, nikt nie miał haseł w konfiguracji
+{OpenCV|OpenCV} do obróbki obrazów, zanim trafiły do modelu
+{insident commander|incident commander} prowadzi akcję, jak coś pójdzie nie tak
+ażurowe ogrodzenie przed domem zrobił kowal z naszej wsi
+{Erlang|Erlang} siedzi pod {rabbitmq|RabbitMQ}, ale sam w nim nie pisałem
+na {frontendzie|frontend} siedzę głównie w {riakcie|React} z {typescriptem|TypeScript}
+na studiach przez całą sesję żyłem na kawie i kanapkach
+{Elasticsearch|Elasticsearch} ma {aggregations|aggregations}, które liczą filtry w jednym zapytaniu
+{Redux|Redux} na {frontendzie|frontend} trzymałby stan filtrów, żeby dało się wrócić do wyników
+całość stała na {Kubernetesie|Kubernetes}, każda usługa miała swój {helm chart|Helm chart}
+wcześniej pracowaliśmy kaskadowo, wszystko było rozpisane w {ms project|MS Project} na pół roku do przodu
+ostatnio zacząłem uczyć się włoskiego, bo planujemy podróż do Toskanii
+{feature flagi|feature flag} sprzątamy po miesiącu, bo inaczej kod robi się nieczytelny
+{accessibility|accessibility} sprawdzamy czytnikiem ekranu, nie tylko automatem
+{webassembli|WebAssembly} testowaliśmy, żeby przenieść obliczenia z serwera do przeglądarki
+typy w {Pythonie|Python} sprawdzamy {mypy|mypy}, inaczej w dużym projekcie się nie da
+do testowania zapytań używam {postmana|Postman}, mam tam całe kolekcje dla każdego środowiska
+pyton tygrysi potrafi połknąć zwierzę większe od siebie
+wydania opisujemy w {changelogu|changelog}, generowanym automatycznie z {commitów|commit}
+{Google Sheets|Google Sheets} jako {backend|backend} w pierwszej wersji, serio, i działało
+{signed commits|signed commits} wymagamy w projektach dla klienta z sektora finansowego
+{Route 53|Route 53} do domen, a certyfikaty z {acm|ACM} odnawiają się same
+{batch inference|batch inference} w nocy, bo wyniki nie musiały być na żywo
+{Railway|Railway} do szybkich projektów, wrzucasz repozytorium i działa
+w dokach stały wielkie żurawie, robiły wrażenie z bliska
+{cloudfront|CloudFront} z {WAF-em|WAF} chroni nas przed większością ataków
+na brancz zaprosiliśmy sąsiadów, żeby się w końcu poznać
+{Chrome DevTools|Chrome DevTools} to chyba narzędzie, którego używam najczęściej, zaraz po edytorze
+{CSS Grid|CSS Grid} i {fleksboks|Flexbox} wystarczają na prawie każdy układ
+{bitbucketowe|Bitbucket} {pipelines|pipelines} mieliśmy wcześniej, teraz wszystko w {gitub actions|GitHub Actions}
+{Envoy|Envoy} jako {sidecar|sidecar} przy każdej usłudze
+mój brat jest kucharzem, więc w domu zawsze jest coś pysznego
+{outboks pattern|outbox pattern} gwarantował, że zdarzenie wyjdzie dokładnie wtedy, kiedy zapisze się zmiana
+ostatnio nauczyłem się robić sushi, rodzina była zachwycona
+{contract testi|contract testing} sprawdzają, czy {mikroserwisy|microservice} dalej się rozumieją
+{guardrails|guardrails} pilnowały, żeby {chatbot|chatbot} nie odpowiadał na tematy spoza firmy
+{design patterns|design patterns} stosuję, jak naprawdę pasują, a nie na siłę
+firanki w salonie są ażurowe, babcia sama je szyła
+{Packer|Packer} buduje obrazy maszyn ze wszystkim zainstalowanym
+{F#|F#} próbowałem, bo jestem z {.NET|.NET}, ale nikt w zespole go nie znał
+to było {e-commerce|e-commerce} dla dużej sieci, my robiliśmy tylko moduł koszyka w {riakcie|React}
+{gdscript|GDScript} do małej gry w {Godot|Godot}, tak hobbystycznie
+no i pierwszy raz wypuszczałem coś na {Kubernetesa|Kubernetes} po trzech miesiącach, ręce mi się trzęsły
+{Lighthouse|Lighthouse} sprawdza wydajność i dostępność przy każdym wydaniu {frontendu|frontend}
+{hetzner|Hetzner} do serwerów dedykowanych, płacimy ułamek tego, co w dużej chmurze
+{Raindrop|Raindrop} trzyma mi wszystkie linki do dokumentacji, posortowane po projektach
+{cloud skuel|Cloud SQL} zamiast własnej bazy, bo kopie zapasowe robią się same
+{SOLID|SOLID} to dla mnie bardziej zdrowy rozsądek niż reguły do wkuwania
+{git lab|GitLab} ma u nas wszystko w jednym, repozytoria, {si|CI} i rejestr obrazów
+aplikacja adwokacka zajęła mojej siostrze trzy lata
+{Notion|Notion} służy nam za bazę wiedzy, wszystko od procesów po notatki ze spotkań
+sprawdzamy pomysł {A/B testem|A/B test}, zanim zainwestujemy w pełną wersję
+{Deno|Deno} sprawdzałem jako zamiennik {Node'a|Node.js}, ale biblioteki jeszcze nie dorosły
+w {kscode|Xcode} robię tylko to, co muszę, resztę wolę pisać w zwykłym edytorze
+odpoczywam przy muzyce klasycznej, szczególnie przy Chopinie
+w ogrodzie zoologicznym karmienie pytona to atrakcja dla dzieci
+{Playwright|Playwright} do testów w trzech przeglądarkach naraz
+szlakiem na Rysy szliśmy o świcie, żeby uniknąć tłumów
+{vespa|Vespa} jako alternatywa, jak potrzebujemy rankingu na modelach
+{README|README} w każdym repozytorium musi mówić, jak uruchomić projekt w pięć minut
+ruch przełączamy na poziomie {load balansera|load balancer}, więc użytkownik nic nie zauważa
+{overfitting|overfitting} był widać od razu, wynik na treningu idealny, na walidacji słaby
+w poprzedniej firmie wszystko stało na {Google Cloud|Google Cloud}, aplikacje w {Cloud Run|Cloud Run}
+Kafka nad morzem to tytuł, który polecił mi przyjaciel
+w sumie to był mój pierwszy projekt z {GraphQL-em|GraphQL} i na początku to, to nic nie rozumiałem
+{VPN|VPN} do sieci firmowej, a dostęp do serwerów tylko przez {bastion|bastion}
+w łazience kładliśmy z tatą kafle i połowa popękała przy cięciu
+myszy w piwnicy u dziadków to był coroczny problem
+{wireframe|wireframe} najpierw na kartce, potem w {Figmie|Figma}
+na weekend pojechaliśmy w Tatry i weszliśmy na Giewont, mimo deszczu
+{tree szaking|tree shaking} wycina nieużywany kod z paczki
+{QA|QA} pisze scenariusze w {gherkinie|Gherkin}, a my je potem automatyzujemy
+{pull requesty|pull request} staramy się trzymać małe, maksymalnie kilkaset linijek
+{Scala|Scala} w projekcie ze {Sparkiem|Spark}, ale to był trudny język do wejścia
+{EBS|EBS} snapshoty robią się automatycznie co noc
+{oaut|OAuth} i {openid connect|OpenID Connect} przez {Keycloaka|Keycloak}, jeden login do wszystkiego
+no to był system kolejkowy, wiadomości przez {RabbitMQ|RabbitMQ}, a przetwarzanie w {seleri|Celery}
+{calendli|Calendly} do umawiania rozmów z pierwszymi użytkownikami
+ostatnie wakacje spędziłem w Gruzji, jedzenie było genialne, a ludzie bardzo gościnni
+grafikę na okładkę płyty zrobił mój kuzyn
+w bibliotece miejskiej spędzałem całe popołudnia, kiedy byłem dzieckiem
+zanim zmiana trafi dalej, {SonarQube|SonarQube} musi dać zielone światło
+{worktree|worktree} w {Gicie|Git} pozwala mi mieć dwie gałęzie naraz w osobnych katalogach
+najwięcej się nauczyłem przy aplikacji w {kotlinie|Kotlin}, bo pierwszy raz robiłem coś natywnie na {androida|Android}
+z dziewczyną zwiedziliśmy Lizbonę na piechotę, kilkanaście kilometrów dziennie
+{memori leak|memory leak} w {nodejs|Node.js}, aplikacja co kilka godzin zjadała całą pamięć
+{replit|Replit} do szybkich eksperymentów, bez stawiania czegokolwiek lokalnie
+hipotezy spisujemy w {notionie|Notion} na początku, żeby potem wiedzieć, czy pomysł się sprawdził
+{Cordova|Cordova} była w starej aplikacji i nikt nie chciał jej ruszać
+kot ma pazury jak brzytwa i rozdrapał całą kanapę
+{soursetree|Sourcetree} używałem na początku, teraz już wszystko w terminalu
+{sagemaker|SageMaker} do treningu w chmurze, ale był drogi
+na wymianie w Niemczech nauczyłem się, że punktualność to świętość
+{openai|OpenAI} do pierwszej wersji funkcji z tekstem, a dopiero potem myślimy o własnym modelu
+mamy {limit wip|WIP limit}, więc nie można zacząć nowego zadania, dopóki stare nie skończy się
+zadania w {jirze|Jira} dzielimy tak, żeby każde dało się zrobić w maksymalnie dwa dni
+{kustomize|Kustomize} do różnic między środowiskami w {Kubernetesie|Kubernetes}
+taki projekt na zaliczenie, ale porządny, {Spring|Spring} plus {tymeleaf|Thymeleaf} i baza w {h2|H2}
+{modularni monolit|modular monolith} okazał się lepszy niż {mikroserwisy|microservice} dla małego zespołu
+po awarii napisaliśmy {postmortem|postmortem} i od tego czasu mamy monitoring na wszystko
+rest wakacji przesiedziałem w domu, bo złamałem nogę
+rest tygodnia mam wolne, więc jadę w góry
+{Chart.js|Chart.js} do prostych wykresów, nic więcej nie było potrzebne
+{postog|PostHog} do analityki i {ficzer flag|feature flag} w jednym narzędziu
+{soursegraf|Sourcegraph} do przeszukiwania kodu we wszystkich repozytoriach naraz
+{Raycast|Raycast} zamiast zwykłej wyszukiwarki na Macu, oszczędza mi masę klikania
+pyton z wystawy egzotycznych zwierząt był tematem rozmów przez tydzień
+{north star metric|north star metric} ustalamy dla każdego nowego produktu
+do baz {NoSQL|NoSQL} używam {mongodb compass|MongoDB Compass}, bo da się szybko przejrzeć dokumenty
+w dzieciństwie marzyłem, żeby zostać pilotem, potem wybrałem zupełnie co innego
+{Jetpack Compose|Jetpack Compose} zastąpił stare widoki w {XML-u|XML} na {androidzie|Android}
+{polars|Polars} zamiast {pandasa|pandas}, jak dane robiły się naprawdę duże
+{React Native|React Native} na mobilkę, bo zespół znał już {reacta|React}
+model trenowaliśmy w {pytorchu|PyTorch}, a dane przygotowywaliśmy w {pandasie|pandas}
+w {Kibanie|Kibana} było widać, że wszystkie błędy idą z jednego {endpointu|endpoint}
+moja żona jest nauczycielką, więc wakacje planujemy zawsze w lipcu
+tata nauczył mnie łowić ryby, mieliśmy swoją stałą miejscówkę nad stawem
+dane historyczne lądowały w {s3|S3} w formacie {parkwet|Parquet}
+kontenery w porcie układane są na sześć pięter
+w schronisku pod Śnieżką spaliśmy na podłodze, bo nie było miejsc
+{branch protection|branch protection} na głównej gałęzi, nikt nie może wrzucić bez przeglądu
+zrobiliśmy system rezerwacji sal, {backend|backend} w {Laravelu|Laravel}, prosty, ale działał latami
+wszystko przez jedną literówkę w pliku {YAML|YAML}, wcięcie o jedną spację za dużo
+{dogfooding|dogfooding}, czyli sami używamy produktu, zanim damy go klientom
+zadania mamy w {Jirze|Jira}, a dokumentację w {Confluence|Confluence}, standard w sumie
+{CDN|CDN} przed wynikami dla najpopularniejszych zapytań
+projekt z wyszukiwaniem semantycznym, {embeddingi|embedding} trzymaliśmy w {pi dżi wektorze|pgvector}
+komunikacja to głównie {Slack|Slack}, maile prawie zniknęły
+{remiks|Remix} testowaliśmy jako alternatywę dla {Next.js|Next.js}
+skecz Monty Pythona o martwej papudze znam na pamięć
+{alerting|alerting} na wzrost błędów po wydaniu przychodzi od razu na {Slacka|Slack}
+{smoke test|smoke test} marketingowy, czyli reklama produktu, którego jeszcze nie ma
+{ansible|Ansible} konfigurował nam serwery, zanim przenieśliśmy się do chmury
+po maturze zrobiłem sobie rok przerwy i pojechałem na Jawę uczyć angielskiego
+dokumentację piszę w kodzie, w {docstringach|docstring}, żeby była blisko tego, co opisuje
+okazało się, że {backup|backup} robił się codziennie, ale nikt nigdy nie sprawdził, czy da się go odtworzyć
+{GitHub Actions|GitHub Actions} odpala się przy każdym {pushu|push}, nawet na {draft prach|draft pull request}
+pyton wyślizgnął się z terrarium i szukaliśmy go po całym domu
+najfajniejszy był projekt z {iot|IoT}, czujniki wysyłały dane przez {MQTT|MQTT}, a my je zbieraliśmy w {influksdb|InfluxDB}
+{testi obsiążeniowe|load testing} robimy w {k6|k6} przed każdą dużą kampanią
+dane z serwera pobieramy przez {react kweri|React Query}, który sam pilnuje {cache'u|cache}
+moja siostra mieszka w Norwegii, odwiedzam ją co lato
+no i na produkcję wypuszczamy przez {ArgoCD|ArgoCD}, bo wszystko stoi na {Kubernetesie|Kubernetes}
+brancz z rodziną to nasza niedzielna tradycja
+czasem mam wrażenie, że żyję jak na jawie, wszystko dzieje się tak szybko
+stos książek przy łóżku rośnie szybciej, niż czytam
+{query understanding|query understanding}, czyli rozpoznanie, że ktoś szuka marki, a nie kategorii
+mamy {definition of done|definition of done}, czyli listę rzeczy, które zadanie musi spełnić
+przed wszystkim stał {gatewai|gateway} w {Kongu|Kong}, który pilnował autoryzacji
+{lead time|lead time} spadł nam o połowę, odkąd przeszliśmy na mniejsze zadania
+{coverage|coverage} poniżej progu blokuje {pipeline|pipeline}, ale próg ustawiliśmy rozsądnie
+{checkstyle|Checkstyle} w projekcie {Javowym|Java} pilnuje nazw i formatowania
+w kinie był sequel naszej ulubionej bajki, więc poszliśmy z dzieciakami
+dokerzy z Gdyni strajkowali w tamtym roku przez dwa tygodnie
+zrobiliśmy {hotfix|hotfix} w dwadzieścia minut, ale potem tydzień szukaliśmy, czemu to się w ogóle stało
+zawiódł {load balancer|load balancer}, bo jeden z serwerów odpowiadał, ale zwracał same błędy
+na ślubie siostry byłem świadkiem i trochę się denerwowałem przy przemowie
+no i {seleri|Celery} miał zapchaną kolejkę na kilkaset tysięcy zadań
+no i przyczyną był {deadlock|deadlock} w bazie, dwa procesy blokowały sobie nawzajem te same wiersze
+konflikty rozwiązuję w {VS Code|VS Code}, ma bardzo wygodny widok trzech stron
+{verteks ai|Vertex AI} jak cała firma była na {google cloud|Google Cloud}
+zrobiłem od zera wyszukiwarkę ofert na {Elasticsearchu|Elasticsearch}, a {front-end|frontend} dostał autouzupełnianie
+sequel gry był tak dobry, że grałem w niego całe wakacje
+{monorepo|monorepo} w {nks|Nx}, wszystkie aplikacje i biblioteki w jednym miejscu
+{BM25|BM25} jako podstawa, a potem dokładałbym {embeddingi|embedding} do wyszukiwania po znaczeniu
+reżyser zapowiedział sequel, ale fani już się boją, że będzie gorszy
+{firebase remote config|Firebase Remote Config} pozwala zmienić zachowanie aplikacji bez aktualizacji
+{code owners|code owners} wymuszają, żeby zmiany w krytycznych miejscach oglądał ktoś, kto je zna
+{serverless|serverless} na {AWS Lambda|AWS Lambda} do rzadkich zadań, żeby nie płacić za bezczynne serwery
+ze stresem przed egzaminem pomagała mi medytacja, dziesięć minut rano
+{Datadog|Datadog} ma automatyczne porównanie przed i po wydaniu
+{servise mesz|service mesh} w {istio|Istio} dawał nam szyfrowanie i metryki bez zmian w kodzie
+{Jupyter|Jupyter} do eksploracji, ale trening zawsze w skrypcie, żeby dało się go powtórzyć
+{unleasz|Unleash} trzyma nasze {ficzer flagi|feature flag}, postawiony na własnym serwerze
+{Java|Java} od wersji siedemnastej ma {recordy|record} i od razu pisze się krócej
+{lazy loading|lazy loading} obrazków i komponentów skrócił pierwsze ładowanie o połowę
+{autocomplete|autocomplete} na {edge ngramach|edge n-gram}, żeby podpowiadało po dwóch literach
+u nas jest zasada, że w piątek po południu nic nie wypuszczamy, no chyba że {hotfix|hotfix}
+okazało się, że nowa wersja {ORM-a|ORM} inaczej budowała zapytania i wszystko zwolniło dziesięć razy
+{sharding|sharding} indeksu po kategorii, gdyby produktów było naprawdę dużo
+w kolejce na poczcie stałem pół godziny, żeby odebrać jedną paczkę
+pisaliśmy czat dla klientów, wiadomości szły przez {websocketi|WebSocket}, a historia lądowała w {MongoDB|MongoDB}
+obrazy budujemy w {Kaniko|Kaniko}, bo na klastrze nie mamy dostępu do demona
+z komitetu protestacyjnego zrobiła się prawdziwa organizacja
+{GCP|GCP} wybraliśmy przez {bigkweri|BigQuery}, bo analitycy go uwielbiali
+{cherrypick|cherry-pick} robię, jak poprawka musi trafić też do starszej wersji
+{ssl|SSL} na jednej z domen wygasł w sobotę rano i tak sobie leżało do poniedziałku
+na stole stał stos talerzy po obiedzie i nikt nie chciał zmywać
+komponenty mamy w {design systemie|design system}, wspólnym dla wszystkich aplikacji
+priorytety ustalamy metodą {MoSCoW|MoSCoW}, wszystko, co nie jest musem, czeka
+{OpenFeature|OpenFeature} jako wspólny standard, żeby móc zmienić dostawcę {flag|feature flag}
+{tech lead|tech lead} pilnuje, żeby w każdym tygodniu było trochę czasu na dług techniczny
+{dependency injection|dependency injection} bardzo ułatwia testowanie, wszystko da się podmienić
+złapałem jakiegoś wirusa i przeleżałem tydzień w łóżku
+{pajton|Python} wybrałem, bo ma ogromny ekosystem do {AI|AI}
+{spell checker|spell checker} podpowiadałby, czy chodziło ci o coś innego
+nasze środowisko lokalne walczyło o to, żeby park nie zamienił się w parking
+na wieczorze kabaretowym grali skecze w stylu Monty Pythona
+wcześniej mieliśmy {travis si|Travis CI}, ale po zmianie cennika przenieśliśmy się na {sirclesi|CircleCI}
+robiliśmy aplikację mobilną w {react native|React Native}, jeden kod na dwie platformy, no prawie jeden
+migracje bazy robimy w {likwibase|Liquibase} w dwóch krokach, żeby stara i nowa wersja działały naraz
+{BERT|BERT} do rozumienia zapytań w języku naturalnym, ale to już druga faza
+po pracy chodzę na basen, pół godziny pływania i jestem jak nowy
+{cross-encoder|cross-encoder} do ponownego ułożenia pierwszych wyników
+no i {cron|cron} odpalał zadanie dwa razy, bo stał na dwóch serwerach zamiast na jednym
+{Retool|Retool} do wewnętrznych narzędzi, bo panel administracyjny powstał w jeden dzień
+pracujemy w {LeSS|LeSS}, kilka zespołów na jednym produkcie
+{Weights & Biases|Weights & Biases} do porównywania eksperymentów w zespole
+beta przez {testflight|TestFlight} dla chętnych użytkowników, którzy sami się zapisali
+ze stresem radzę sobie spacerami z psem, godzina w lesie i od razu lepiej
+{Lens|Lens} do {Kubernetesa|Kubernetes}, jak muszę coś pokazać komuś mniej technicznemu
+całe wdrażanie opisaliśmy w {Confluence|Confluence}, żeby nowa osoba mogła to zrobić sama
+{TypeScript|TypeScript} na {frontendzie|frontend} i {backendzie|backend}, jeden język w całym projekcie
+{gitub environments|GitHub Environments} wymaga akceptacji przed wejściem na produkcję
+pierwsza reakcja szefa na mój pomysł była sceptyczna, ale potem się przekonał
+rest dnia spędziliśmy na plaży, nic nie robiąc
+{Node.js|Node.js} na {backendzie|backend}, bo cały zespół i tak znał {dżawa skript|JavaScript}
+{Vercel|Vercel} dla {frontendu|frontend}, {Railway|Railway} dla {backendu|backend}, prosto i tanio
+szlak Orlich Gniazd przejechałem w cztery dni
+{electron|Electron} do aplikacji na komputer, chociaż zjada sporo pamięci
+infrastrukturę stawiamy {Terraformem|Terraform}, więc nowe środowisko to w sumie jedna komenda
+{gerrit|Gerrit} mieliśmy w poprzedniej firmie, każdy {komit|commit} przeglądany osobno
+{dark mode|dark mode} wymagał przepisania połowy kolorów na zmienne
+{Typesense|Typesense} albo {meilisearch|Meilisearch} na mniejszy sklep, bo są prostsze w utrzymaniu
+{analyzer|analyzer} dla polskiego to {stempel|Stempel}, bez tego odmiana zabija wyniki
+ten film był sequelem, ale moim zdaniem lepszym niż pierwsza część
+demo dla klienta jest co miesiąc na {stagingu|staging}, pokazujemy działające rzeczy, a nie slajdy
+przed wysłaniem do przeglądu robię {rebase|rebase} na główną gałąź, żeby historia była czysta
+{tree.dżs|Three.js} do wizualizacji produktu w trzech wymiarach
+terminal to u mnie {iterm|iTerm} z {zsz|zsh}, i do tego masa aliasów
+programuję głównie w {pajtonie|Python}, bo do danych i automatyzacji nie ma nic lepszego
+{solr|Solr} był u nas wcześniej, ale konfiguracja w {ksmlu|XML} wszystkich męczyła
+pies merdał ogonem, jak tylko usłyszał klucze w drzwiach
+{sonarcloud|SonarCloud} komentuje bezpośrednio w {PR-ach|pull request}, więc nic nie umknie
+{cloudformation|CloudFormation} zastąpiliśmy {terraformem|Terraform}, bo był czytelniejszy
+pakiet ubezpieczenia na wyjazd kupiliśmy w ostatniej chwili
+nowy pomysł zaczynam od {MVP|MVP}, najmniejszej rzeczy, którą da się pokazać użytkownikom
+w sumie najwięcej dał mi projekt, gdzie przepisywaliśmy stary moduł z {fp|PHP} na {nodejs|Node.js}
+mój pies to kundelek ze schroniska i jest najlepszym przyjacielem
+{dżupyter|Jupyter} do szybkich analiz, a potem przepisuję to na normalny skrypt
+{spark|Spark} do przetwarzania danych, które nie mieściły się w pamięci
+w sieci rybackiej zaplątała się foka i ratownicy ją uwalniali
+na tablicy w {jirze|Jira} mamy kolumny od pomysłu aż do produkcji
+{AWS Organizations|AWS Organizations} dzieli konta na środowiska, produkcja jest zupełnie osobno
+{F1|F1} zamiast trafności, bo klasy były bardzo niezrównoważone
+{embedingi|embedding} liczyliśmy raz i trzymaliśmy w bazie wektorowej
+w {Linearze|Linear} zgłoszenia ładują się błyskawicznie, po {Jirze|Jira} to była ulga
+{RACI|RACI} rozpisaliśmy, żeby było jasne, kto za co odpowiada
+okno w kuchni wychodzi na ogród, więc gotuje się przyjemnie
+zrobiliśmy dashboard dla działu sprzedaży, dane z {BigQuery|BigQuery}, wykresy w {Lookerze|Looker}
+{fuzzi search|fuzzy search} łapie literówki, bo ludzie wpisują byle jak
+{deep linki|deep link} otwierają konkretny ekran aplikacji prosto z maila
+wdrażanie mamy w {GitLab CI|GitLab CI}, testy, budowanie obrazu w {dockerze|Docker} i potem automatycznie na {stejdżing|staging}
+mysz polna zamieszkała w naszym domku letniskowym
+{pgvector|pgvector} jak nie chcemy osobnej bazy wektorowej
+{Kubernetes|Kubernetes} na {eksie|EKS}, a mniejsze usługi na {fargate|Fargate}
+po każdym wydaniu {Slack|Slack} dostaje automatyczną wiadomość z listą zmian
+{SonarQube|SonarQube} pokazuje {code smelle|code smell} i duplikaty, więc od razu wiadomo, co poprawić
+gram na gitarze w zespole z przyjaciółmi z liceum
+w POK-u na dworcu kupiłem bilet miesięczny
+{k9s|k9s} do podglądania klastra, bo samo {kubectl|kubectl} to za dużo pisania
+widok z Morskiego Oka był jak sen na jawie
+{indeks|index} w bazie zniknął po migracji i proste zapytanie liczyło się minutę
+płyta Swift leciała w radiu chyba co godzinę
+podróż po Jawie zajęła nam trzy tygodnie i było mało
+{LLM|LLM} w {RAG-u|RAG}, czyli najpierw szukamy dokumentów, a potem model odpowiada
+motywuje mnie to, że chcę kiedyś kupić dom z ogrodem
+w {Javie|Java} testujemy w {JUnicie|JUnit}, a zależności podmieniamy {mockito|Mockito}
+{oom killer|OOM killer} zabijał nam kontenery, bo ktoś ustawił za mały limit pamięci
+{CODEOWNERS|CODEOWNERS} i {branch protection|branch protection} razem dają naprawdę spokój
+{Hotjar|Hotjar} pokazał nam, że nikt nie dochodził do drugiego kroku formularza
+mamy osobny {branch|branch} na każdą wersję i z niego budujemy paczkę
+raz w nocy padła baza, bo {postgres|PostgreSQL} skończył miejsce na dysku przez logi, których nikt nie czyścił
+{servise worker|service worker} trzyma pliki w pamięci przeglądarki
+{i18n|i18n} w {react-intl|react-intl}, aplikacja jest w siedmiu językach
+{bundle size|bundle size} pilnujemy w {CI|CI}, każdy dodatkowy kilobajt jest widoczny
+wcześniej wypuszczaliśmy ręcznie przez {SSH|SSH} i to, to był koszmar, teraz wszystko leci z {cicd|CI/CD}
+{Fly.io|Fly.io} do małych aplikacji, które muszą być blisko użytkowników
+{webflow|Webflow} do stron marketingowych, żeby programiści nie tracili na to czasu
+moja pierwsza reakcja to był śmiech, dopiero potem zrozumiałem, że to poważna sprawa
+{Nginx|Nginx} robił za {reverse proksi|reverse proxy} i serwował pliki statyczne
+{framer|Framer} do animowanych prototypów, które wyglądają prawie jak prawdziwa aplikacja
+{astro|Astro} do strony z dokumentacją, prawie bez {JavaScriptu|JavaScript} po stronie klienta
+w wolnym czasie piszę opowiadania, kiedyś chciałbym wydać książkę
+całą infrastrukturę na {AWS-ie|AWS} opisaliśmy w {cdk|CDK}, w {tajpskrypcie|TypeScript}
+{zapier|Zapier} łączy nam formularze z {Slackiem|Slack}, bez pisania kodu
+{product discoveri|product discovery} to u nas osobny etap, zanim cokolwiek trafi do {beklogu|backlog}
+czekam na sequel tego serialu, bo pierwszy sezon skończył się w najgorszym momencie
+{standup|standup} na stojąco, żeby nikt nie miał ochoty go przeciągać
+{firebase hosting|Firebase Hosting} dla prostych stron, za darmo przy małym ruchu
+{bulk indeksing|bulk indexing} na noc, a w ciągu dnia tylko zmiany
+{SEO|SEO} też ma znaczenie, strony kategorii muszą być widoczne w {google|Google}
+{healt check|health check} zwracał zawsze ok, nawet jak baza była niedostępna
+miałem wrażenie, że to dzieje się na jawie, a nie w telewizji
+{user stori|user story} piszemy z perspektywy użytkownika, a nie systemu
+oglądałem z kolegami stare skecze Monty Pythona i płakaliśmy ze śmiechu
+{Capacitor|Capacitor} opakował naszą aplikację webową w aplikację mobilną
+{boi scout rule|boy scout rule} to chyba najważniejsza zasada w naszym zespole
+{design review|design review} jest przed każdym większym zadaniem, żeby nie kodować w ciemno
+{groovi|Groovy} znam głównie z plików konfiguracyjnych {Gradle'a|Gradle}
+{Keras|Keras} na studiach, w pracy już tylko {pytorch|PyTorch}
+{pre-push hook|pre-push hook} blokuje wypchnięcie, jak testy nie przechodzą
+pakiet turystyczny do Grecji kupiliśmy na ostatnią chwilę i było bardzo tanio
+sekrety trzymamy w {vaulsie|Vault}, a nie w zmiennych w repozytorium, bo raz już się przejechaliśmy
+pamięć mam słabą do imion, ale twarze pamiętam latami
+po wypuszczeniu patrzymy w {Grafanę|Grafana}, czy nie skoczyły błędy, i dopiero wtedy idziemy dalej
+{feature freeze|feature freeze} tydzień przed świętami, tylko poprawki
+{QA|QA} dostaje osobne środowisko na każdy {PR|pull request}, takie środowisko podglądowe
+no i ten system raportowy, to, to był {Spring Boot|Spring Boot} i {Hibernate|Hibernate}, klasyka w sumie
+dziadek nauczył mnie grać w go, kiedy miałem dziesięć lat
+{FastAPI|FastAPI} wystawiało model jako usługę, z dokumentacją od razu
+{oncall|on-call} mamy rotacyjnie, każdy jeden tydzień w miesiącu
+{kibana|Kibana} do podglądania, czego ludzie szukają i czego nie znajdują
+{dark launch|dark launch}, czyli kod działa w tle, ale użytkownik jeszcze nic nie widzi
+robiliśmy platformę do kursów, wideo trzymaliśmy na {S3|S3}, a przed tym stał {CloudFront|CloudFront}
+{szallow clone|shallow clone} przyspieszył nam {pipeline|pipeline} o kilka minut
+szlakiem bursztynowym jechaliśmy rowerami przez całe wybrzeże
+{BDD|BDD} wprowadziliśmy, żeby biznes i programiści mówili tym samym językiem
+{refactoring|refactoring} robię na bieżąco, zasada skauta, zostaw kod lepszym, niż go zastałeś
+logi z {Lokiego|Loki} pokazały, że błąd zaczął się dokładnie po zmianie konfiguracji
+{Cloud Functions|Cloud Functions} do przetwarzania plików zaraz po wrzuceniu
+{objectivec|Objective-C} trafiłem w starej aplikacji i od razu zrozumiałem, czemu powstał {Swift|Swift}
+najwięcej pracowałem z {AWS-em|AWS}, głównie {EC2|EC2}, {S3|S3} i {RDS|RDS}
+na pchlim targu kupiłem starą płytę Rubiego, takiego piosenkarza z lat siedemdziesiątych
+port w Gdyni nocą wygląda jak miasto ze światłami
+{hermes|Hermes} przyspieszył start aplikacji w {React Native|React Native}
+komitet blokowy zebrał podpisy pod petycją w tydzień
+historię {komitów|commit} trzymamy krótką, jeden {commit|commit} to jedna logiczna zmiana
+labeling danych robiliśmy w {Label Studio|Label Studio}, ręcznie
+co dwa tygodnie jest {retro|retrospective}, gdzie mówimy, co poszło dobrze, a co nie
+{ollama|Ollama} do uruchamiania modeli lokalnie, bez wysyłania danych na zewnątrz
+w stresujących sytuacjach liczę do dziesięciu, banalne, ale działa
+z bratem gramy w go co piątek, on zawsze wygrywa
+rama roweru pękła mi w połowie trasy i wracałem pociągiem
+{retool|Retool} plus {PostgreSQL|PostgreSQL} i mieliśmy panel dla działu obsługi
+{maintenanse window|maintenance window} tylko przy dużych zmianach w bazie, w nocy z soboty na niedzielę
+{JavaScript|JavaScript} bez typów w dużym projekcie to dla mnie za duże ryzyko
+w weekend byłem na weselu kuzyna i tańczyliśmy do czwartej rano
+{Bitbucket|Bitbucket} był u nas wcześniej, teraz wszystko przeszło na {GitHuba|GitHub}
+{learning to rank|learning to rank} dopiero jak mamy dane o kliknięciach
+{prometeus|Prometheus} i {Alertmanager|Alertmanager} na każdym klastrze
+{micro frontends|micro frontends}, bo kilka zespołów pracowało nad jedną stroną
+po aktualizacji {Javy|Java} jedna z bibliotek przestała działać i nikt tego nie złapał w testach
+od tej awarii mamy {sircuit breaker|circuit breaker} na każdym połączeniu z zewnętrznym serwisem
+{PowerShell|PowerShell} do automatyzacji na serwerach z {Windowsem|Windows}
+każda zmiana w bazie idzie przez migracje w {flywayu|Flyway}, nikt nie klika w produkcyjną bazę ręcznie
+{KMS|KMS} szyfruje dane w spoczynku, wymóg od działu bezpieczeństwa
+w zoo widziałem pytona, który właśnie trawił królika, trochę mnie to obrzydziło
+lambdy wrzucamy przez {serverless framework|Serverless Framework}, jedna komenda i jest na {awsie|AWS}
+w zeszłym roku pierwszy raz byłem na koncercie symfonicznym
+chmury nad górami zbierały się tak szybko, że musieliśmy zawrócić
+{hackaton|hackathon} raz na kwartał, dwa dni na dowolny pomysł
+no i używamy {canari release|canary release}, czyli nowa wersja najpierw idzie do pięciu procent ruchu
+sync z innym zespołem mamy raz w tygodniu, bo dzielimy jedną bazę w {MongoDB|MongoDB}
+{bisect|bisect} w {gisie|Git} znalazł {komit|commit}, który zepsuł wydajność, w dziesięć minut
+{consul|Consul} do odkrywania usług, zanim przeszliśmy na {Kubernetesa|Kubernetes}
+spotkanie z idolem to było jak sen na jawie, ręce mi się trzęsły
+taki sklep internetowy na {szopifi|Shopify}, ale dopisywaliśmy własne {pluginy|plugin} w {dżawaskripcie|JavaScript}
+{TypeScript|TypeScript} wybieram zawsze zamiast czystego {JavaScriptu|JavaScript}, typy ratują życie
+{gitk|gitk} używałem do oglądania historii, teraz robię to w {GitLensie|GitLens}
+monitoring syntetyczny w {Checkly|Checkly} co minutę klika najważniejsze ścieżki
+najbardziej jestem dumny z systemu rezerwacji, który pisaliśmy w {Reakcie|React} z {bakendem|backend} w {django|Django}
+{pajton|Python} jest wolny, ale jak trzeba, to krytyczne kawałki piszemy w {Cythonie|Cython}
+{opensearch|OpenSearch} zamiast {Elasticsearcha|Elasticsearch}, jak licencja jest problemem
+notatki techniczne piszę w {Obsidianie|Obsidian}, w zwykłym {Markdownie|Markdown}
+w szkole najbardziej lubiłem testy z historii, bo zawsze dużo czytałem
+{feature store|feature store} trzymał cechy dla modeli, żeby trening i produkcja widziały to samo
+wulkan na Jawie wybuchł tydzień po naszym wyjeździe
+gałąź jabłoni uginała się od owoców i trzeba ją było podeprzeć
+ażurowe rękawiczki dostałam od cioci na święta
+przy szlaku stały schroniska, w każdym jedliśmy szarlotkę
+reakcja widzów na finał serialu była podzielona
+{Git Flow|Git Flow} był u nas za ciężki, przeszliśmy na {trunk-based development|trunk-based development}
+{expand and contract|expand and contract}, czyli najpierw dodajemy kolumnę, a stare pole usuwamy dużo później
+wyszło na to, że wygasł certyfikat {TLS|TLS} i nikt nie dostał przypomnienia
+{asynsio|asyncio} w {pajtonie|Python} do aplikacji, które dużo czekają na sieć
+do tłumaczeń w aplikacji mamy {Crowdin|Crowdin}, tłumacze pracują tam bez nas
+Kafka na brzegu morza to moja ulubiona książka Murakamiego
+{SQL|SQL} uważam za język, który każdy programista powinien znać naprawdę dobrze
+kafle z dziadkowego domu odzyskaliśmy i położyliśmy w nowej kuchni
+{streamlit|Streamlit} do pokazania modelu biznesowi, bez pisania {frontendu|frontend}
+{gpt4|GPT-4} do pierwszej wersji, potem mniejszy model, żeby było taniej
+robiliśmy aplikację do zamawiania jedzenia, mobilka w {flutterze|Flutter}, a dane w {Firebase|Firebase}
+zimą jeździmy na narty do Austrii, to już rodzinna tradycja
+logi przeglądam w {kibanie|Kibana}, metryki w {Grafanie|Grafana}, a błędy w {Sentry|Sentry}
+{saas|SaaS} od początku, bo klienci nie chcieli niczego instalować
+w moim mieście jest stary zamek, na którym kręcili kiedyś film
+komitet olimpijski przyznał naszemu klubowi dofinansowanie
+w komitecie szkolnym organizowałem bal dla całego rocznika
+{vue|Vue} z {pinią|Pinia} w aplikacji dla klienta, przyjemnie się w tym pisze
+ten brancz w hotelu kosztował majątek, ale było warto
+z przyjaciółmi organizujemy co roku spływ kajakowy na Mazurach
+na urodzinach zrobiliśmy brancz z naleśnikami i owocami
+lubię majsterkować, sam zrobiłem regał do salonu
+{ssikitlearn|scikit-learn} wystarczył na start, {las losowy|random forest} dawał przyzwoite wyniki
+w {datadogu|Datadog} zobaczyliśmy, że czas odpowiedzi skoczył z dwustu milisekund do kilku sekund
+{presision|precision} i {recall|recall} ważniejsze niż sama trafność przy wykrywaniu oszustw
+w górach najbardziej lubię jesień, kiedy wszystko jest kolorowe
+dumny jestem z migracji z {myskuela|MySQL} na {PostgreSQL-a|PostgreSQL}, bez ani minuty przestoju
+{relevance|relevance} mierzyłbym na zestawie zapytań z ocenami, a nie na oko
+{testi mutasyjne|mutation testing} w {stryker|Stryker} pokazały, że połowa naszych testów nic nie sprawdzała
+{Java|Java} ma najlepsze narzędzia, {IntelliJ|IntelliJ} robi połowę roboty za ciebie
+{infrastructure as code|infrastructure as code} to dla mnie absolutna podstawa
+lubię jeździć pociągiem, patrzeć przez okno i czytać
+{Flink|Flink} przetwarzał strumień kliknięć w czasie rzeczywistym
+{traefik|Traefik} sam konfigurował trasy na podstawie etykiet kontenerów
+no i u nas wypuszcza się przez {TeamCity|TeamCity}, trochę stare, ale działa i nikt nie chce ruszać
+{SLO|SLO} na poziomie dziewięćdziesięciu dziewięciu procent, jak spadamy, wstrzymujemy nowe funkcje
+reakcja mojej mamy na wiadomość o wyjeździe była płaczem
+{kotlin multiplatform|Kotlin Multiplatform} współdzieli logikę między {Androidem|Android} a {ios|iOS}
+na koncercie Swift był taki tłum, że ledwo coś widziałem
+szlakiem papieskim szliśmy z całą parafią
+{Honeycomb|Honeycomb} pokazuje, które zapytania zwolniły po zmianie
+makiety dostajemy z {figmi|Figma} i stamtąd od razu biorę kolory i odstępy
+{Elasticsearch|Elasticsearch} przeszedł w tryb tylko do odczytu, bo dysk zapełnił się w dziewięćdziesięciu procentach
+robiłem integrację z {Salesforce'em|Salesforce} i to był chyba najbardziej męczący projekt w życiu
+w POK-u w banku czekałem godzinę, a sprawę załatwili w pięć minut
+{testy kontraktowe|contract testing} w {pact|Pact} pilnują, żeby {backend|backend} nie zepsuł {frontendu|frontend}
+{swift|Swift} i {SwiftUI|SwiftUI} do aplikacji na {iOS|iOS}, chociaż robiłem tego niewiele
+{C|C} pisałem w liceum na olimpiadę, potem już nigdy więcej
+{CDN|CDN} serwował starą wersję plików i pół użytkowników miało rozjechany wygląd strony
+szlak rowerowy wzdłuż Wisły jest świetnie oznaczony
+lubię stare filmy, szczególnie polskie komedie z lat siedemdziesiątych
+{user research|user research} robimy przed pierwszą linijką kodu, inaczej budujemy w ciemno
+{Grafana|Grafana} pokazywałaby czas odpowiedzi wyszukiwarki w każdej chwili
+{Amplitude|Amplitude} śledzi każdy krok w aplikacji, wiemy, gdzie ludzie odpadają
+nową funkcję najpierw włączamy {feature flagą|feature flag} dla pracowników firmy
+pies sąsiadów merdał ogonem tak mocno, że przewrócił doniczkę
+każda funkcja w {Ruście|Rust} jest sprawdzona przez {clippi|Clippy}, zanim w ogóle trafi do przeglądu
+wyniki trzymałbym w {cache'u|cache} na kilka minut, bo te same zapytania powtarzają się bez przerwy
+w kolejce do lekarza siedziałem dwie godziny
+w weekendy gram w go z ojcem, to taka gra na planszy z czarnymi i białymi kamieniami
+{linter|linter} odpala się przy każdym {commicie|commit}, więc literówek w stylu nie ma
+wirusowe zapalenie gardła wyłączyło mnie na tydzień przed egzaminem
+w {fp|PHP} używamy {PHPStana|PHPStan} na najwyższym poziomie i to, to bardzo pomaga
+w nocy skończyły się {inode'y|inode} na dysku, czego w ogóle nie monitorowaliśmy
+{lambda|AWS Lambda} plus {SQS|SQS} przetwarzały zamówienia bez żadnego stałego serwera
+{Web Vitals|Web Vitals} pilnujemy, bo {google|Google} bierze je pod uwagę
+prototyp w {streamlisie|Streamlit} pokazałem zarządowi w dwa dni, a decyzja zapadła od ręki
+{Bash|Bash} do skryptów, ale jak przekracza sto linijek, to przepisuję na {Pythona|Python}
+{SSR|SSR} kontra {ssg|SSG} to u nas zależy od tego, jak często zmieniają się dane
+{PM|PM} pilnuje terminów, a my pilnujemy, żeby jakość nie poszła w dół
+{reflog|reflog} uratował mi kiedyś cały dzień pracy po złym {resesie|reset}
+{DVC|DVC} wersjonował dane i modele, w gicie tylko małe pliki
+{debounse|debounce} na polu wyszukiwania, żeby nie wysyłać zapytania po każdej literze
+{Shape Up|Shape Up} testowaliśmy przez kwartał, sześć tygodni pracy i dwa tygodnie przerwy
+{frontend|frontend} wrzucamy na {netlifi|Netlify}, a {backend|backend} na {Railway|Railway}, bo tak było najszybciej
+{test pyramid|test pyramid}, czyli dużo szybkich testów na dole i mało wolnych na górze
+{ficzer flag|feature flag} pozwala nam pokazać nową funkcję tylko części użytkowników
+{kopajlot|GitHub Copilot} podpowiada mi nawet opisy {komitów|commit}, chociaż nie zawsze trafnie
+żyć jak na jawie, a nie w snach, to moje motto
+kod pocztowy mojego miasta pamiętam od dziecka
+moja reakcja na krytykę kiedyś była nerwowa, dziś słucham spokojnie
+{SLA|SLA} na zgłoszenia od klientów to cztery godziny w dni robocze
+konfigurację trzymamy w {Helm chartach|Helm chart} i każde środowisko ma swój plik z wartościami
+grafiki z wystawy w muzeum narodowym zrobiły na mnie ogromne wrażenie
+dziadek był dokerem, a babcia pracowała w stoczniowej stołówce
+z okna mojego pokoju widać całe stare miasto
+{release branch|release branch} tworzymy tydzień przed wydaniem i tam idą tylko poprawki
+{BERT|BERT} po polsku, czyli {HerBERT|HerBERT}, do klasyfikacji zgłoszeń
+{mob programming|mob programming} raz w tygodniu, cały zespół nad jednym problemem
+reindeksacja w {OpenSearchu|OpenSearch} bez przerwy przez alias, który przełączamy na nowy indeks
+{LangChain|LangChain} na początku, ale potem przepisaliśmy na zwykły kod, bo był prostszy
+{Svelte|Svelte} do małego projektu, kodu jest naprawdę mało
+w {React Testing Library|React Testing Library} testuję to, co widzi użytkownik, a nie szczegóły
+{skuelite|SQLite} w aplikacji mobilnej do pracy bez internetu
+{cloudflare workers|Cloudflare Workers} do przekierowań i prostych rzeczy na brzegu sieci
+do code review używam rozszerzenia {gitlens|GitLens}, widać od razu, kto i kiedy zmienił linijkę
+grafik zmian w szpitalu, gdzie pracuje żona, układa się na miesiąc
+mój dziadek przez czterdzieści lat był dokerem w porcie w Gdańsku i dalej opowiada o statkach
+{Rust|Rust} w narzędziach wiersza poleceń, jak {ripgrep|ripgrep}, pokazuje, ile można zyskać
+{Outlook|Outlook} tylko do kalendarza, bo firma tak wymaga
+uspokaja mnie praca w ogrodzie, sadzenie pomidorów i podlewanie
+{Statuspage|Statuspage} aktualizujemy ręcznie, ale z gotowych szablonów
+wypuszczaliśmy przez {octopusa|Octopus}, bo cała firma siedziała na {dot net|.NET}
+{Flutter|Flutter} wybraliśmy przez wydajność animacji
+{XGBoost|XGBoost} wygrywał na danych tabelarycznych z każdą siecią
+Jawę dziadka sprzedaliśmy kolekcjonerowi z Czech
+{pair review|pair review} robimy przy trudnych zmianach, siadamy razem i przechodzimy przez kod
