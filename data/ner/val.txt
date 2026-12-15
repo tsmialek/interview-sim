@@ -1,0 +1,100 @@
+{Expo|Expo} upraszcza budowanie i wysyłanie aplikacji do sklepów
+{SAFe|SAFe} wprowadzili u nas na poziomie całej firmy i spotkań zrobiło się dwa razy więcej
+{heksagonal architecture|hexagonal architecture} w nowych usługach, logika oddzielona od infrastruktury
+{DynamoDB|DynamoDB} do koszyków, bo potrzebowaliśmy przewidywalnego czasu odpowiedzi
+spotkania z klientem mamy na {Zoomie|Zoom}, a wewnętrzne na {google meet|Google Meet}
+{Temporal|Temporal} do długich procesów, które mogą trwać nawet kilka dni
+na drzewie przed domem złamała się gałąź i spadła na samochód sąsiada
+style piszemy w {Tailwindzie|Tailwind}, chociaż na początku byłem sceptyczny
+{spot instanses|spot instances} do zadań, które mogą się przerwać, oszczędność była ogromna
+w terrarium w muzeum przyrodniczym był ogromny pyton birmański
+co roku jeżdżę na festiwal muzyczny z grupą przyjaciół
+zrobiliśmy {rollback|rollback}, ale problem został, bo migracja w bazie już się wykonała
+w dzieciństwie spędzałem wakacje na wsi u babci, przy krowach i koniach
+chmury nad morzem wyglądały, jakby miała przyjść burza
+kolejka górska w parku rozrywki była tak stroma, że chciałem wysiąść
+przeszliśmy z {Webpacka|Webpack} na {vite|Vite} i budowanie spadło do kilkunastu sekund
+{akse|axe} do testów dostępności, bo klient wymagał zgodności z {WCAG|WCAG}
+moja reakcja na stres to zawsze bieganie, od razu mi lepiej
+{kickoff|kick-off} projektu robimy zawsze z klientem na miejscu
+{Formik|Formik} zastąpiliśmy {react hook formem|React Hook Form}, był szybszy
+pisaliśmy grę w {uniti|Unity}, ja robiłem cały {bakend|backend} do rankingów w {Node.js|Node.js}
+no i mamy {feature flagi|feature flag} w {LaunchDarkly|LaunchDarkly}, więc kod może być na produkcji, a funkcja wyłączona
+{feature engineering|feature engineering} dał więcej niż jakakolwiek zmiana modelu
+{Storybook|Storybook} to nasz katalog komponentów, projektanci tam zaglądają codziennie
+{replica|replica} indeksu do odczytów, żeby wyszukiwanie nie spowalniało zapisu
+{cassandra|Cassandra} do danych z czujników, miliony zapisów na minutę
+na wakacjach nad morzem codziennie pływaliśmy kajakiem
+mama zawsze powtarzała, że najważniejsze to być uczciwym
+{Spinnaker|Spinnaker} mieliśmy wcześniej, był potężny, ale bardzo skomplikowany
+{Optimizely|Optimizely} do testów na stronie, marketing sam ustawia warianty
+pochodzę z małego miasta na Podlasiu, gdzie wszyscy się znają
+pracujemy na {GitHubie|GitHub}, każdy ma swój {branch|branch} na zadanie
+tokenizacja po polsku to osobny temat, {stemmer|stemmer} musi znać odmianę
+w sumie najdłużej trwa budowanie {frontendu|frontend}, bo {Webpack|Webpack} mieli to z pięć minut
+{spring cloud|Spring Cloud} spinał nam usługi w {javie|Java}
+{webhook|webhook} od dostawcy płatności przychodził podwójnie i naliczaliśmy dwa razy
+produkty trzymałbym w {PostgreSQL-u|PostgreSQL}, a do wyszukiwarki synchronizował zmiany
+{multi-AZ|multi-AZ} dla bazy, żeby awaria jednej strefy nas nie położyła
+w niedzielę zawsze chodzimy na brancz do takiej knajpki przy rynku
+przepisałem raportowanie z {Excela|Excel} na skrypty w {pandasie|pandas} i ludzie zyskali dzień w tygodniu
+grafik w pracy rozpisuje nam dyżury na cały miesiąc
+{mocki|mock} staram się ograniczać, bo potem testy sprawdzają {mocki|mock}, a nie kod
+{backward compatibiliti|backward compatibility} w każdej zmianie, aplikacja mobilna nie aktualizuje się od razu
+sesje trzymaliśmy w {memcached|Memcached}, bo potrzebowaliśmy szybkiego dostępu
+kod do domofonu zmieniali chyba co miesiąc i ciągle go zapominałem
+{Docker|Docker} lokalnie, a na produkcji to samo na {Kubernetesie|Kubernetes}
+wypuszczamy kontenery na {ecs|ECS}, bo {Kubernetes|Kubernetes} byłby dla nas za ciężki
+{Debezium|Debezium} czytał zmiany z bazy i wypychał je do {Kafki|Kafka}
+mamy {GitOpsa|GitOps}, czyli stan klastra jest dokładnie tym, co jest w repozytorium
+pająki w piwnicy to coś, czego się boję od dziecka
+{rebase interaktywni|interactive rebase} robię, żeby posprzątać {komity|commit} przed przeglądem
+na Jawie jedliśmy najlepszy smażony ryż w życiu
+{spike|spike} robimy, jak nie wiemy, ile coś zajmie, i najpierw badamy temat dzień czy dwa
+do diagramów architektury używamy {draw.io|draw.io}, a na warsztaty {Miro|Miro}
+Kafka był moim ulubionym pisarzem na studiach polonistycznych
+{GitKraken|GitKraken} polecam ludziom, którzy boją się terminala
+rama obrazu po babci jest cenniejsza niż sam obraz
+{CUDA|CUDA} i sterowniki to zawsze połowa problemów przy stawianiu środowiska
+w sumie najważniejsze narzędzie to {git|Git}, bez niego to nie wyobrażam sobie pracy
+na tarasie położyliśmy kafle mrozoodporne, żeby zimą nie pękały
+grafika komputerowa to moje hobby od gimnazjum
+najfajniejszy był projekt z rekomendacjami, model w {pytorchu|PyTorch}, a wyniki wystawialiśmy przez {fastapi|FastAPI}
+motywuje mnie rozwój, nie lubię stać w miejscu
+po zakupach rest pieniędzy oddałem mamie
+{fikstures|fixtures} w {pytest|pytest} bardzo upraszczają przygotowanie danych do testów
+{QA|QA} testuje każdą funkcję na {stagingu|staging}, który jest kopią produkcji
+{DigitalOcean|DigitalOcean} do mniejszych projektów, bo jest prostszy i tańszy
+{Kanban|Kanban} lepiej się sprawdził w utrzymaniu, bo zgłoszenia przychodzą nieregularnie
+{n8n|n8n} łączył wszystkie usługi w prototypie, zanim napisaliśmy prawdziwą integrację
+moja pamięć do liczb jest kiepska, ale do miejsc doskonała
+{LoRA|LoRA} pozwoliła douczyć duży model na jednej karcie
+{SwiftUI|SwiftUI} na {ios|iOS}, chociaż starsze ekrany dalej są w {UIKicie|UIKit}
+{yolo|YOLO} wykrywał produkty na półkach sklepowych
+zadania szacujemy w {story pointach|story points}, chociaż szczerze to nikt w nie do końca nie wierzy
+{Kafka|Kafka} przesyłałaby zmiany cen do indeksu prawie natychmiast
+najciekawszy był projekt z mapami, liczyliśmy trasy w {PostGIS-ie|PostGIS} i to było naprawdę trudne
+{chaos engineering|chaos engineering}, czyli celowo psujemy coś na {stagingu|staging}, żeby zobaczyć, co się stanie
+{Python|Python} z {type hintami|type hints} to już prawie jak język statycznie typowany
+{scope creep|scope creep} był największym problemem, klient co tydzień dorzucał coś nowego
+{burndown chart|burndown chart} wisiał u nas na ekranie, ale nikt na niego nie patrzył
+po każdym wydaniu {Sentry|Sentry} oznacza nową wersję i od razu widać, czy przybyło błędów
+zrobiłem narzędzie do porównywania cen, {scraper|scraper} w {scrapi|Scrapy}, a dane szły do {clickhouse'a|ClickHouse}
+to był {MVP|MVP} dla startupu, więc wszystko na {PocketBase|PocketBase}, żeby szybko pokazać inwestorom
+{productmarket fit|product-market fit} to było nasze jedyne pytanie przez pierwsze pół roku
+{rollback|rollback} musi być możliwy w każdej chwili, to dla nas podstawowy warunek
+{komit|commit} na głównym {branchu|branch} automatycznie buduje wersję na {stejdżing|staging}
+{Algolia|Algolia} jak firma woli zapłacić i nie utrzymywać niczego samemu
+ze stresem radzę sobie, robiąc listę rzeczy do zrobienia, wtedy wszystko wydaje się prostsze
+połowę pensji odkładam, a rest wydaję na podróże i koncerty
+{tauri|Tauri} jako lżejsza alternatywa dla {electrona|Electron}
+alert przyszedł z {PagerDuty|PagerDuty} o trzeciej w nocy, a ja miałem akurat dyżur
+to było jak sen na jawie, stałem na mecie i nie wierzyłem, że dobiegłem
+po incydencie dodaliśmy {rate limiting|rate limiting}, żeby jeden klient nie mógł położyć całego systemu
+{sycle time|cycle time} mierzymy automatycznie z historii zadań w {Linearze|Linear}
+o jakość dbam głównie przez {code review|code review}, każdy {PR|pull request} ogląda co najmniej jedna osoba
+{storybook|Storybook} z testami wizualnymi łapie zmiany w wyglądzie, zanim zobaczy je klient
+w liceum czytałem Kafkę i do dziś pamiętam, jak bardzo mnie przytłoczył Proces
+no i tam pierwszy raz użyłem {Dockera|Docker} na serio, wcześniej to tylko jakieś tutoriale
+problem był w {DNS-ie|DNS}, jak zawsze zresztą, każdy, kto robił {dewops|DevOps}, to zna
+w {Angularze|Angular} używamy {rksjs|RxJS} i na początku strumienie były dla mnie czarną magią

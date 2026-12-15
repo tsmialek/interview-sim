@@ -12,5 +12,6 @@ __pycache__/
 *.ogg
 *.m4a
 
-models/
+models/*
+!models/*.dvc
 runs/
