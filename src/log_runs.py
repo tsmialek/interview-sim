@@ -154,11 +154,27 @@ class RunArtifact(BaseModel):
     final_text: str
 
 
+DetectionSource = Literal["dictionary", "dictionary+herbert", "herbert", "llm"]
+
+
 class Detection(BaseModel):
+    """One fragment of the INPUT text that a variant decided is a term.
+
+    - text: fragment exactly as it appears in the input text
+    - position: 0-based character index in the input text, i.e.
+      text[position:position + len(text)] == text
+    - base_term: canonical term from data/terms_it.csv ("Jira"); None when the
+      term is not in the dictionary (HerBERT found a term, but not which one)
+    - source: who decided it is a term:
+      "dictionary" (dictionary alone, v3), "dictionary+herbert" (dictionary
+      match confirmed by HerBERT, 5a), "herbert" (HerBERT alone, 5a),
+      "llm" (large LLM, v6)
+    """
+
     text: str
     position: int
-    base_term: str
-    source: Literal["dictionary"]  # later: HerBERT
+    base_term: str | None
+    source: DetectionSource
 
 
 class TranscribeArtifact(RunArtifact):
