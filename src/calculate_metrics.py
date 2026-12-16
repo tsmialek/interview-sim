@@ -143,11 +143,14 @@ class DetectionMatch(BaseModel):
     replaced_to: str | None
 
 
-def count_matched(base_terms: list[str], references: list[str]) -> int:
+def count_matched(base_terms: list[str | None], references: list[str]) -> int:
     """How many detected / replaced terms match references
     (including repeated reference terms)
+
+    A None base term (term outside the dictionary) never matches, so it counts
+    as a false detection. Variant 5a will add matching such detections by text.
     """
-    det = Counter(t.lower() for t in base_terms)
+    det = Counter(t.lower() for t in base_terms if t is not None)
     ref = Counter(r.lower() for r in references)
     return sum(min(ref[d], det[d]) for d in det)
 
@@ -190,10 +193,11 @@ def match_detections(
             term=d.base_term,
             text=d.text,
         )
-        if reference_counter[d.base_term.lower()]:
+        key = d.base_term.lower() if d.base_term is not None else None
+        if key is not None and reference_counter[key]:
             d_match.status = "detected"
             result.append(d_match)
-            reference_counter[d.base_term.lower()] -= 1
+            reference_counter[key] -= 1
         else:
             result.append(d_match)
 

@@ -377,10 +377,29 @@ def test_normalize_for_terms():
         (["Jira", "Jira"], ["Jira", "Jira"], 2),
         ([], ["Jira", "Jira"], 0),
         (["Jira"], [], 0),
+        # term outside the dictionary: never matches by base term (until herbert incorporation)
+        (["Jira", None], ["Jira", "Redis"], 1),
     ],
 )
 def test_count_matched_returns_valid_match_count(base_terms, reference, expected):
     assert count_matched(base_terms, reference) == expected
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="to implement after herBERT incorporation: match detections without base_term to references by text",
+)
+def test_match_detections_matches_detection_without_base_term_by_text():
+    # HerBERT found the hidden term Redis, but cannot name it (not in dictionary)
+    detections = [
+        Detection(text="redisie", position=3, base_term=None, source="herbert"),
+    ]
+
+    result = match_detections(detections, [], ["Redis"])
+
+    assert result == [
+        DetectionMatch(text="redisie", status="detected", term=None, replaced_to=None),
+    ]
 
 
 def test_match_detections_agrees_with_calculate_metrics():
