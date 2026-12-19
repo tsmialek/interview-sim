@@ -47,3 +47,21 @@ def test_build_dict_replacements_no_replacement_for_term_in_correct_form():
     ]
 
     assert [] == build_dictionary_replacements(detections)
+
+
+def test_build_dict_replacements_no_replacement_for_term_with_source_different_than_dictionary():
+    detections = [
+        Detection(base_term="Jira", position=2, source="dictionary", text="Dżira"),
+        Detection(base_term="Docker", position=20, source="llm", text="dokera"),
+    ]
+
+    expected = [
+        Replacement(
+            base_term="Jira",
+            position=2,
+            r_from="Dżira",
+            r_to="Jira",
+            source="dictionary",
+        ),
+    ]
+    assert expected == build_dictionary_replacements(detections)

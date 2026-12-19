@@ -78,7 +78,9 @@ def calculate_metrics(
         "false_detections": None,
     }
     if detections is not None:
-        detected_terms = [d.base_term for d in detections]
+        detected_terms = resolve_base_terms(
+            detections, [(form, term.lower()) for form, term in reference_terms]
+        )
         det_counts["detected_known"] = count_matched(
             base_terms=detected_terms, references=known_reference_base_terms
         )
@@ -143,12 +145,63 @@ class DetectionMatch(BaseModel):
     replaced_to: str | None
 
 
+def resolve_base_terms(
+    detections: list[Detection], reference: list[Tuple[str, str]]
+) -> list[str | None]:
+    """Base term of every detection, guessing it by text when it is None.
+
+    ``reference`` holds (form, term) pairs of one recording, as parse_reference
+    returns them: ("mikroserwisów", "microservice").
+
+    A detection without base_term (HerBERT found a term outside the
+    dictionary) gets the first reference term that still has an unused
+    occurrence and whose term OR spoken form its text starts like
+    (starts_like_term, the same rule as term hits):
+    "redisie" -> "redis" (by term), "mikroserwisów" -> "microservice" (by
+    form, the term itself is English). Detections that already have a
+    base_term use up their occurrences first, so a guess never takes an
+    occurrence a named detection matches. No fitting term leaves None, which
+    then counts as a false detection. Returned terms are lower case.
+
+    Known risk: the prefix rule is loose ("kafle" fits "kafka" when Kafka is
+    in the reference of the same recording).
+    """
+    remaining = Counter(term.lower() for _, term in reference)
+    forms: dict[str, set[str]] = {}
+    for form, term in reference:
+        forms.setdefault(term.lower(), set()).add(form.lower())
+
+    for d in detections:
+        if d.base_term is not None and remaining[d.base_term.lower()]:
+            remaining[d.base_term.lower()] -= 1
+
+    def fits(text: str, term: str) -> bool:
+        return starts_like_term(text, term) or any(
+            starts_like_term(text, form) for form in forms[term]
+        )
+
+    resolved: list[str | None] = []
+    for d in detections:
+        if d.base_term is not None:
+            resolved.append(d.base_term.lower())
+            continue
+        text = d.text.lower()
+        guess = next(
+            (term for term in remaining if remaining[term] and fits(text, term)),
+            None,
+        )
+        if guess is not None:
+            remaining[guess] -= 1
+        resolved.append(guess)
+    return resolved
+
+
 def count_matched(base_terms: list[str | None], references: list[str]) -> int:
     """How many detected / replaced terms match references
     (including repeated reference terms)
 
-    A None base term (term outside the dictionary) never matches, so it counts
-    as a false detection. Variant 5a will add matching such detections by text.
+    A None base term never matches, so it counts as a false detection. For
+    detections, guess missing base terms first with resolve_base_terms.
     """
     det = Counter(t.lower() for t in base_terms if t is not None)
     ref = Counter(r.lower() for r in references)
@@ -158,7 +211,7 @@ def count_matched(base_terms: list[str | None], references: list[str]) -> int:
 def match_detections(
     detections: list[Detection],
     replacements: list[Replacement],
-    reference_terms: list[str],
+    reference: list[Tuple[str, str]],
 ) -> list[DetectionMatch]:
     """Status of every detection and of every reference term left undetected.
 
@@ -166,6 +219,11 @@ def match_detections(
     as count_matched, so the number of "detected" entries equals
     detected_known + detected_hidden and the number of "false" entries equals
     false_detections.
+
+    ``reference`` holds the (form, term) pairs of the recording, as
+    parse_reference returns them. Detections without base_term get one guessed
+    from their text first (resolve_base_terms, the same as in
+    calculate_metrics).
 
     Matching is by base term per recording (case ignored), without positions:
     detection positions point at the variant's input text, not at the
@@ -183,17 +241,18 @@ def match_detections(
     order of their first occurrence in the reference.
     """
     replacement_position_index = {r.position: r.r_to for r in replacements}
-    reference_counter = Counter(term.lower() for term in reference_terms)
+    reference_counter = Counter(term.lower() for _, term in reference)
+    base_terms = resolve_base_terms(detections, reference)
     result: list[DetectionMatch] = []
 
-    for d in detections:
+    for d, base_term in zip(detections, base_terms):
         d_match = DetectionMatch(
             replaced_to=replacement_position_index.get(d.position, None),
             status="false",
             term=d.base_term,
             text=d.text,
         )
-        key = d.base_term.lower() if d.base_term is not None else None
+        key = base_term.lower() if base_term is not None else None
         if key is not None and reference_counter[key]:
             d_match.status = "detected"
             result.append(d_match)

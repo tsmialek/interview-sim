@@ -1,6 +1,6 @@
 import pytest
 
-from evaluate import evaluate_run, metrics_table
+from evaluate import evaluate_run, metrics_table, pipeline_duration_s
 from log_runs import FileRunRepository, TranscribeArtifact
 from project_data import ProjectRepository
 
@@ -95,3 +95,51 @@ def test_metrics_table_run_without_saved_config_raises(evaluated_setup):
 
     with pytest.raises(ValueError, match="Config missing"):
         metrics_table(["orphan"], run_repo)
+
+
+def add_child_run(run, run_repo, run_id, transcribe_s):
+    """A run reading its text from `run` (like variant 3 from variant 2)."""
+    child = run.model_copy(update={"run_id": run_id, "source_run_id": run.run_id})
+    run_repo.save_run(child)
+    (run_repo.runs_folder / run_id).mkdir()
+    for rec_id in run.rec_ids:
+        source = run_repo.get_artifact(run.run_id, rec_id)
+        run_repo.save_artifact(
+            run_id, source.model_copy(update={"transcribe_s": transcribe_s})
+        )
+    return child
+
+
+def test_pipeline_duration_adds_source_runs(evaluated_setup):
+    run, run_repo, project_repo = evaluated_setup
+    child = add_child_run(run, run_repo, "child", transcribe_s=0.5)
+    evaluate_run(run.run_id, run_repo, project_repo)
+    evaluate_run(child.run_id, run_repo, project_repo)
+
+    # source: 2 recordings x 2.0 s, child: 2 x 0.5 s
+    assert pipeline_duration_s(run.run_id, run_repo) == 4.0
+    assert pipeline_duration_s(child.run_id, run_repo) == 5.0
+    table = metrics_table([child.run_id], run_repo)
+    assert table.loc[child.run_id, "pipeline_duration_s"] == 5.0
+    assert table.loc[child.run_id, "duration_s"] == 1.0
+
+
+def test_pipeline_duration_is_none_when_source_run_not_evaluated(evaluated_setup):
+    run, run_repo, project_repo = evaluated_setup
+    child = add_child_run(run, run_repo, "child", transcribe_s=0.5)
+    evaluate_run(child.run_id, run_repo, project_repo)
+
+    assert pipeline_duration_s(child.run_id, run_repo) is None
+
+
+def test_pipeline_duration_raises_when_source_run_missing(evaluated_setup):
+    run, run_repo, project_repo = evaluated_setup
+    orphan = run.model_copy(update={"run_id": "orphan", "source_run_id": "gone"})
+    run_repo.save_run(orphan)
+    (run_repo.runs_folder / "orphan").mkdir()
+    for rec_id in run.rec_ids:
+        run_repo.save_artifact("orphan", run_repo.get_artifact(run.run_id, rec_id))
+    evaluate_run("orphan", run_repo, project_repo)
+
+    with pytest.raises(ValueError, match="gone"):
+        pipeline_duration_s("orphan", run_repo)

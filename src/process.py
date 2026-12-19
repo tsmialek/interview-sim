@@ -301,7 +301,9 @@ def build_dictionary_replacements(detections: list[Detection]) -> list[Replaceme
             source="dictionary",
         )
         for detection in detections
-        if not starts_like_term(detection.text.lower(), detection.base_term.lower())
+        if detection.base_term
+        and detection.source == "dictionary"
+        and not starts_like_term(detection.text.lower(), detection.base_term.lower())
     ]
     return sorted(replacements, key=lambda replacement: replacement.position)
 

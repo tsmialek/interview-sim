@@ -7,6 +7,7 @@ from calculate_metrics import (
     count_matched,
     match_detections,
     match_terms,
+    resolve_base_terms,
     parse_reference,
     normalize_for_cer_wer,
     normalize_for_terms,
@@ -51,9 +52,9 @@ def test_match_detections_returns_matched_detections():
             r_to="Jira",
         )
     ]
-    reference_terms = ["Jira", "Redis", "Pull Request", "Redis"]
+    reference = [("Jirze", "Jira"), ("Redisa", "Redis"), ("PR", "Pull Request"), ("Redis", "Redis")]
 
-    result = match_detections(detections, replacements, reference_terms)
+    result = match_detections(detections, replacements, reference)
     assert result == [
         DetectionMatch(
             replaced_to="Jira", status="detected", term="jira", text="Dżira"
@@ -385,17 +386,13 @@ def test_count_matched_returns_valid_match_count(base_terms, reference, expected
     assert count_matched(base_terms, reference) == expected
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="to implement after herBERT incorporation: match detections without base_term to references by text",
-)
 def test_match_detections_matches_detection_without_base_term_by_text():
     # HerBERT found the hidden term Redis, but cannot name it (not in dictionary)
     detections = [
         Detection(text="redisie", position=3, base_term=None, source="herbert"),
     ]
 
-    result = match_detections(detections, [], ["Redis"])
+    result = match_detections(detections, [], [("Redisie", "Redis")])
 
     assert result == [
         DetectionMatch(text="redisie", status="detected", term=None, replaced_to=None),
@@ -424,7 +421,7 @@ def test_match_detections_agrees_with_calculate_metrics():
         detections=detections,
         replacements=[],
     )
-    matches = match_detections(detections, [], [term for _, term in references])
+    matches = match_detections(detections, [], references)
     statuses = [m.status for m in matches]
 
     assert statuses.count("detected") == counts.detected_known + counts.detected_hidden  # type: ignore
@@ -435,3 +432,77 @@ def test_match_detections_agrees_with_calculate_metrics():
         - counts.detected_known
         - counts.detected_hidden  # type: ignore
     )
+
+
+def herbert(text, position=0):
+    return Detection(text=text, position=position, base_term=None, source="herbert")
+
+
+def named(base_term, text="x", position=0):
+    return Detection(
+        text=text, position=position, base_term=base_term, source="dictionary+herbert"
+    )
+
+
+@pytest.mark.parametrize(
+    "detections, reference, expected",
+    [
+        pytest.param(
+            [herbert("redisie")], [("Redisie", "Redis")], ["redis"], id="by term"
+        ),
+        pytest.param(
+            [herbert("Redisa")], [("redisie", "Redis")], ["redis"], id="case ignored"
+        ),
+        pytest.param(
+            [herbert("mikroserwisów")],
+            [("mikroserwisów", "microservice")],
+            ["microservice"],
+            id="by spoken form when the term is English",
+        ),
+        pytest.param(
+            [herbert("dotnecie")],
+            [("dotnecie", ".NET")],
+            [".net"],
+            id="by spoken form when the term has a dot",
+        ),
+        pytest.param(
+            [herbert("kafle")], [("Jirze", "Jira")], [None], id="no fitting term"
+        ),
+        pytest.param(
+            [herbert("dżirze"), named("Jira")],
+            [("Jirze", "Jira")],
+            [None, "jira"],
+            id="named detection uses its occurrence first",
+        ),
+        pytest.param(
+            [herbert("redisa"), herbert("redisie")],
+            [("Redisa", "Redis")],
+            ["redis", None],
+            id="one occurrence, one guess",
+        ),
+        pytest.param([named("Jira")], [], ["jira"], id="named kept, lower case"),
+    ],
+)
+def test_resolve_base_terms(detections, reference, expected):
+    assert resolve_base_terms(detections, reference) == expected
+
+
+def test_calculate_metrics_counts_herbert_detection_of_hidden_term():
+    # Redis is hidden (not in the dictionary): HerBERT finds it without base_term
+    hypothesis = "pracowałem w dżirze i w redisie"
+    ref_text, references = parse_reference(
+        "pracowałem w {Jirze|Jira} i w {Redisie|Redis}"
+    )
+    detections = [
+        named("Jira", "dżirze", 13),
+        herbert("redisie", 24),
+        herbert("kafle", 40),
+    ]
+
+    result = calculate_metrics(
+        hypothesis, ref_text, references, ["Redis"], detections, []
+    )
+
+    assert result.detected_known == 1
+    assert result.detected_hidden == 1
+    assert result.false_detections == 1
