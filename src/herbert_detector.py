@@ -24,6 +24,10 @@ if TYPE_CHECKING:
 # fake returning the same list of entity dicts in tests.
 Ner = Callable[[str], list[dict[str, Any]]]
 
+# Punctuation the pipeline glues to the end of a word ("Jenkins," / "Next.js.").
+# Only the end is trimmed, so ".NET" and "Node.js" keep their dots.
+TRAILING_PUNCTUATION = ".,!?;:…)\"»"
+
 
 def load_herbert(
     config: HerbertConfig, project_dir: Path = PROJECT_DIR
@@ -65,6 +69,9 @@ def entities_to_detections(
     Keeps only ``entity_group == "TERM"`` with ``score >= min_score``.
     ``Detection.text`` is cut from ``text`` (not taken from the entity's
     ``word``, which is rebuilt from tokens), so the position invariant holds.
+    Trailing punctuation is cut off ("Jenkins," -> "Jenkins"), so annotations
+    for the LLM land right after the word; a fragment of punctuation only is
+    dropped.
     """
     result: list[Detection] = []
     for e in entities:
@@ -77,6 +84,10 @@ def entities_to_detections(
 
         start = int(e["start"])
         end = int(e["end"])
+        while end > start and text[end - 1] in TRAILING_PUNCTUATION:
+            end -= 1
+        if end == start:
+            continue
         result.append(
             Detection(
                 text=text[start:end], base_term=None, position=start, source="herbert"

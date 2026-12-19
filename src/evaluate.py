@@ -197,12 +197,44 @@ def summarize(run_id: str, results: list[RunResults]) -> RunMetrics:
     )
 
 
+def pipeline_duration_s(run_id: str, run_repo: RunRepository) -> float | None:
+    """Time of the whole pipeline that produced this run's text.
+
+    ``duration_s`` of a run is the time of its own step only (dictionary in
+    variant 3: ~0.06 s). This adds the steps it built on by following
+    ``source_run_id`` down to the run that has none (Whisper in variant 1/2):
+    variant 3 = dictionary + Whisper with hotwords. None when a run in the
+    chain has no results yet (evaluate it first), because a partial sum would
+    look like a fast pipeline. Raises ValueError when a run in the chain is
+    missing.
+    """
+    total = 0.0
+    current: str | None = run_id
+    seen: set[str] = set()
+    while current is not None:
+        if current in seen:
+            raise ValueError(f"source_run_id chain of {run_id} loops at {current}")
+        seen.add(current)
+
+        run = run_repo.get_run(current)
+        if run is None:
+            raise ValueError(f"Run {current} not found (source chain of {run_id})")
+        results = run_repo.get_results(current)
+        if not results:
+            return None
+        total += sum(result.duration_s for result in results)
+        current = run.source_run_id
+    return total
+
+
 def metrics_table(run_ids: list[str], run_repo: RunRepository) -> pd.DataFrame:
     """One row per run for comparing variants in the notebook.
 
     The first columns say what was run (variant, config_id, source_run_id,
-    started_at), the rest are the RunMetrics of that run. Raises ValueError
-    when a run or its config is missing.
+    started_at) and how long the whole pipeline took (pipeline_duration_s, see
+    pipeline_duration_s; duration_s further on is the run's own step), the rest
+    are the RunMetrics of that run. Raises ValueError when a run or its config
+    is missing.
     """
     rows = []
     for run_id in run_ids:
@@ -222,7 +254,7 @@ def metrics_table(run_ids: list[str], run_repo: RunRepository) -> pd.DataFrame:
                 "config_id": run.config_id,
                 "source_run_id": run.source_run_id,
                 "started_at": run.started_at,
-                "pipeline_duration": 0.0,
+                "pipeline_duration_s": pipeline_duration_s(run_id, run_repo),
                 **metrics.model_dump(exclude={"run_id"}),
             }
         )

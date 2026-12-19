@@ -52,9 +52,9 @@ def test_match_detections_returns_matched_detections():
             r_to="Jira",
         )
     ]
-    reference_terms = ["Jira", "Redis", "Pull Request", "Redis"]
+    reference = [("Jirze", "Jira"), ("Redisa", "Redis"), ("PR", "Pull Request"), ("Redis", "Redis")]
 
-    result = match_detections(detections, replacements, reference_terms)
+    result = match_detections(detections, replacements, reference)
     assert result == [
         DetectionMatch(
             replaced_to="Jira", status="detected", term="jira", text="Dżira"
@@ -392,7 +392,7 @@ def test_match_detections_matches_detection_without_base_term_by_text():
         Detection(text="redisie", position=3, base_term=None, source="herbert"),
     ]
 
-    result = match_detections(detections, [], ["Redis"])
+    result = match_detections(detections, [], [("Redisie", "Redis")])
 
     assert result == [
         DetectionMatch(text="redisie", status="detected", term=None, replaced_to=None),
@@ -421,7 +421,7 @@ def test_match_detections_agrees_with_calculate_metrics():
         detections=detections,
         replacements=[],
     )
-    matches = match_detections(detections, [], [term for _, term in references])
+    matches = match_detections(detections, [], references)
     statuses = [m.status for m in matches]
 
     assert statuses.count("detected") == counts.detected_known + counts.detected_hidden  # type: ignore
@@ -445,30 +445,46 @@ def named(base_term, text="x", position=0):
 
 
 @pytest.mark.parametrize(
-    "detections, reference_terms, expected",
+    "detections, reference, expected",
     [
-        pytest.param([herbert("redisie")], ["Redis"], ["redis"], id="guess by text"),
-        pytest.param([herbert("Redisie")], ["Redis"], ["redis"], id="case ignored"),
         pytest.param(
-            [herbert("kafle")], ["Jira"], [None], id="no fitting term stays None"
+            [herbert("redisie")], [("Redisie", "Redis")], ["redis"], id="by term"
+        ),
+        pytest.param(
+            [herbert("Redisa")], [("redisie", "Redis")], ["redis"], id="case ignored"
+        ),
+        pytest.param(
+            [herbert("mikroserwisów")],
+            [("mikroserwisów", "microservice")],
+            ["microservice"],
+            id="by spoken form when the term is English",
+        ),
+        pytest.param(
+            [herbert("dotnecie")],
+            [("dotnecie", ".NET")],
+            [".net"],
+            id="by spoken form when the term has a dot",
+        ),
+        pytest.param(
+            [herbert("kafle")], [("Jirze", "Jira")], [None], id="no fitting term"
         ),
         pytest.param(
             [herbert("dżirze"), named("Jira")],
-            ["Jira"],
-            [None, "Jira"],
+            [("Jirze", "Jira")],
+            [None, "jira"],
             id="named detection uses its occurrence first",
         ),
         pytest.param(
             [herbert("redisa"), herbert("redisie")],
-            ["Redis"],
+            [("Redisa", "Redis")],
             ["redis", None],
             id="one occurrence, one guess",
         ),
-        pytest.param([named("Jira")], [], ["Jira"], id="named kept as it is"),
+        pytest.param([named("Jira")], [], ["jira"], id="named kept, lower case"),
     ],
 )
-def test_resolve_base_terms(detections, reference_terms, expected):
-    assert resolve_base_terms(detections, reference_terms) == expected
+def test_resolve_base_terms(detections, reference, expected):
+    assert resolve_base_terms(detections, reference) == expected
 
 
 def test_calculate_metrics_counts_herbert_detection_of_hidden_term():

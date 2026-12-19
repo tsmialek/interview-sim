@@ -216,3 +216,24 @@ def test_gate_detections_result_is_sorted_and_never_overlaps():
     for i, a in enumerate(result):
         for b in result[i + 1 :]:
             assert not overlaps(a, b)
+
+
+def entity(start, end, score=0.99):
+    return {"entity_group": "TERM", "score": score, "word": "x", "start": start, "end": end}
+
+
+@pytest.mark.parametrize(
+    "text, start, end, expected",
+    [
+        pytest.param("wdrażał Jenkins, potem", 8, 16, "Jenkins", id="comma"),
+        pytest.param("robiłem w Next.js.", 10, 18, "Next.js", id="dot after dotted term"),
+        pytest.param("to .NET", 3, 7, ".NET", id="leading dot kept"),
+        pytest.param("koniec!?", 6, 8, None, id="punctuation only dropped"),
+    ],
+)
+def test_entities_to_detections_trims_trailing_punctuation(text, start, end, expected):
+    result = entities_to_detections([entity(start, end)], text, 0.5)
+
+    assert [d.text for d in result] == ([expected] if expected else [])
+    for d in result:
+        assert text[d.position : d.position + len(d.text)] == d.text
