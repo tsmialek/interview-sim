@@ -32,6 +32,38 @@ After `environment.yml` changes, update an existing environment with:
 conda env update -f environment.yml --prune
 ```
 
+## OpenAI API
+
+Question generation and answer feedback (`src/question.py`, `src/feedback.py`) call the OpenAI API through `OpenAiClient` (`src/openai_client.py`). The `openai` package comes with the environment.
+
+You need your own API key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys). The account needs API credits, which are billed separately from a ChatGPT subscription.
+
+The client reads the key from the `OPENAI_API_KEY` environment variable. Store it in the conda environment, so it is set on every `conda activate` and never ends up in the repository:
+
+```bash
+conda env config vars set OPENAI_API_KEY=<YOUR_KEY> -n interview-sim
+conda deactivate && conda activate interview-sim
+```
+
+Check that Python sees it (restart the Jupyter kernel first):
+
+```python
+import os
+print("OPENAI_API_KEY" in os.environ)  # True
+```
+
+Usage:
+
+```python
+from openai_client import OpenAiClient
+from question import generate_question
+
+client = OpenAiClient(model="<MODEL_NAME>")
+question = generate_question("Backend developer, .NET", client)
+```
+
+Never put the key in code, notebooks or committed files. Calls send the answer transcript to OpenAI.
+
 ## Data
 
 Recordings and annotations are versioned with [DVC](https://dvc.org/) and stored in a private Google Drive folder. Git keeps only the small `.dvc` pointer files. Recordings are personal data, so never commit them to Git.
