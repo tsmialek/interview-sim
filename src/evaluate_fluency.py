@@ -5,15 +5,18 @@ For each recording of a transcription run (variant 1 or 2), compares
 yyy / eee / mmm per minute in the reference transcript. Both rates use the
 same duration (first to last Whisper word), so only the counts differ.
 
+With ``--ranges`` prints the fluency statistics of every recording and their
+min / median / max instead; these are the reference points in the report.
+
 Tune thresholds on dev only; run test once, at the end.
 
 Usage (from src/):
     python evaluate_fluency.py --run-id <run_id> [--min-gap 0.4]
-        [--min-stretch 6] [--long-pause 2]
+        [--min-stretch 4.5] [--long-pause 2] [--ranges]
 """
 
 import argparse
-from statistics import mean
+from statistics import mean, median
 
 from pydantic import BaseModel
 from scipy.stats import spearmanr
@@ -22,6 +25,14 @@ from constants import RUNS_DIR
 from fluency import FluencyParams, compute_fluency, is_filler
 from log_runs import FileRunRepository, Run, RunRepository, TranscribeArtifact
 from project_data import ProjectRepository
+from report import FluencyStats
+
+RANGE_FIELDS = (
+    "words_per_min",
+    "hesitations_per_min",
+    "hesitation_time_ratio",
+    "long_pauses",
+)
 
 
 class FluencyRow(BaseModel):
@@ -100,23 +111,21 @@ def get_run_or_raise(run_id: str, run_repo: RunRepository) -> Run:
     return run
 
 
-def evaluate_fluency(
+def fluency_stats_per_recording(
     run_id: str,
     run_repo: RunRepository,
-    project_repo: ProjectRepository,
     params: FluencyParams | None = None,
-) -> list[FluencyRow]:
-    """Compare the fluency rule with reference fillers for every recording.
+) -> dict[str, FluencyStats]:
+    """Return fluency statistics of every recording of a transcription run.
 
     Raises ValueError when the run does not exist or is not a transcription
-    run (variant 3 saves replacements, not words). Recordings with zero
-    duration are skipped with a warning.
+    run (variant 3 saves replacements, not words).
     """
     if params is None:
         params = FluencyParams()
 
     run = get_run_or_raise(run_id, run_repo)
-    rows: list[FluencyRow] = []
+    stats_by_rec: dict[str, FluencyStats] = {}
 
     for rec_id in run.rec_ids:
         artifact = run_repo.get_artifact(run_id, rec_id)
@@ -125,9 +134,28 @@ def evaluate_fluency(
                 f"Run {run_id!r} has no words ({type(artifact).__name__}); "
                 "use a run of variant 1 or 2."
             )
+        stats_by_rec[rec_id] = compute_fluency(artifact.words, params)
 
-        stats = compute_fluency(artifact.words, params)
+    return stats_by_rec
 
+
+def evaluate_fluency(
+    run_id: str,
+    run_repo: RunRepository,
+    project_repo: ProjectRepository,
+    params: FluencyParams | None = None,
+) -> list[FluencyRow]:
+    """Compare the fluency rule with reference fillers for every recording.
+
+    Raises ValueError like ``fluency_stats_per_recording``. Recordings with
+    zero duration are skipped with a warning.
+    """
+    if params is None:
+        params = FluencyParams()
+
+    rows: list[FluencyRow] = []
+
+    for rec_id, stats in fluency_stats_per_recording(run_id, run_repo, params).items():
         if stats.duration_s <= 0:
             print(f"WARNING: Skipping {rec_id}: invalid or zero duration.")
             continue
@@ -189,6 +217,56 @@ def print_summary(summary: FluencySummary) -> None:
         print(f"Spearman:        {summary.spearman:.3f}")
 
 
+def print_per_recording(stats_by_rec: dict[str, FluencyStats]) -> None:
+    """Print the fluency statistics of every recording."""
+    header = (
+        f"{'rec_id':<20} "
+        f"{'duration':>10} "
+        f"{'WPM':>10} "
+        f"{'hes/min':>10} "
+        f"{'hes ratio':>10} "
+        f"{'long pauses':>12}"
+    )
+
+    print("\n--- Fluency per recording ---")
+    print(header)
+    print("-" * len(header))
+
+    for rec_id, stats in stats_by_rec.items():
+        print(
+            f"{rec_id:<20} "
+            f"{stats.duration_s:>10.2f} "
+            f"{stats.words_per_min:>10.2f} "
+            f"{stats.hesitations_per_min:>10.2f} "
+            f"{stats.hesitation_time_ratio:>10.3f} "
+            f"{stats.long_pauses:>12d}"
+        )
+
+
+def print_ranges(stats_by_rec: dict[str, FluencyStats]) -> None:
+    """Print min, median and max of every fluency statistic."""
+    if not stats_by_rec:
+        print("No recordings to summarize.")
+        return
+
+    header = f"{'Metric':<25} {'Min':>10} {'Median':>10} {'Max':>10}"
+
+    print(f"\n--- Fluency ranges (n={len(stats_by_rec)}) ---")
+    print(header)
+    print("-" * len(header))
+
+    for field in RANGE_FIELDS:
+        values = [getattr(stats, field) for stats in stats_by_rec.values()]
+        # long_pauses is a count: no decimals for min / max
+        fmt = ".0f" if field == "long_pauses" else ".3f"
+        print(
+            f"{field:<25} "
+            f"{min(values):>10{fmt}} "
+            f"{median(values):>10.3f} "
+            f"{max(values):>10{fmt}}"
+        )
+
+
 def main() -> None:
     defaults = FluencyParams()
 
@@ -214,6 +292,11 @@ def main() -> None:
         default=defaults.long_pause_s,
         help="Gap (s) above which a pause is long.",
     )
+    parser.add_argument(
+        "--ranges",
+        action="store_true",
+        help="Print fluency statistics and their ranges instead of evaluation.",
+    )
     args = parser.parse_args()
 
     params = FluencyParams(
@@ -223,7 +306,6 @@ def main() -> None:
     )
 
     run_repo = FileRunRepository(RUNS_DIR)
-    project_repo = ProjectRepository()
 
     try:
         run = get_run_or_raise(args.run_id, run_repo)
@@ -244,9 +326,19 @@ def main() -> None:
     print()
 
     try:
-        rows = evaluate_fluency(args.run_id, run_repo, project_repo, params)
+        if args.ranges:
+            stats_by_rec = fluency_stats_per_recording(args.run_id, run_repo, params)
+        else:
+            rows = evaluate_fluency(
+                args.run_id, run_repo, ProjectRepository(), params
+            )
     except ValueError as error:
         parser.exit(1, f"ERROR: {error}\n")
+
+    if args.ranges:
+        print_per_recording(stats_by_rec)
+        print_ranges(stats_by_rec)
+        return
 
     if not rows:
         print("No valid recordings to evaluate.")
