@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import pytest
 
 from project_data import ProjectRepository
@@ -147,3 +150,97 @@ def test_get_hidden_terms_sha(make_data_dir):
     assert first_sha == second_sha_no_change
     assert first_sha != sha_after_change
     assert sha_after_change == sha_after_another_file_change
+
+
+# --- models (models/*.dvc) ---
+
+DVC_FILE = """outs:
+- md5: 3f4f4515f9f711339985daf237a61ff2.dir
+  size: 500595876
+  nfiles: 8
+  hash: md5
+  path: herbert-terms
+"""
+
+
+def dvc(*args, cwd):
+    subprocess.run(
+        [sys.executable, "-m", "dvc", *args], cwd=cwd, check=True, capture_output=True
+    )
+
+
+@pytest.fixture
+def dvc_model_dir(tmp_path):
+    """models/ inside a fresh DVC project with two tracked models, m1 and m2."""
+    dvc("init", "--no-scm", cwd=tmp_path)
+    model_dir = tmp_path / "models"
+    for name in ["m1", "m2"]:
+        (model_dir / name).mkdir(parents=True)
+        (model_dir / name / "weights.txt").write_text("v0", encoding="utf-8")
+        dvc("add", name, cwd=model_dir)
+    return model_dir
+
+
+def test_get_model_path_returns_directory_of_pulled_model(tmp_path):
+    (tmp_path / "herbert-terms").mkdir()
+    repo = ProjectRepository(model_dir=tmp_path)
+
+    assert repo.get_model_path("herbert-terms") == tmp_path / "herbert-terms"
+
+
+def test_get_model_path_returns_none_when_model_not_pulled(tmp_path):
+    (tmp_path / "herbert-terms.dvc").write_text(DVC_FILE, encoding="utf-8")
+    repo = ProjectRepository(model_dir=tmp_path)
+
+    assert repo.get_model_path("herbert-terms") is None
+
+
+def test_get_model_dvc_identification_returns_md5_from_dvc_file(tmp_path):
+    (tmp_path / "herbert-terms.dvc").write_text(DVC_FILE, encoding="utf-8")
+    repo = ProjectRepository(model_dir=tmp_path)
+
+    result = repo.get_model_dvc_identification("herbert-terms")
+
+    assert result == "3f4f4515f9f711339985daf237a61ff2.dir"
+
+
+def test_get_model_dvc_identification_returns_none_without_dvc_file(tmp_path):
+    repo = ProjectRepository(model_dir=tmp_path)
+
+    assert repo.get_model_dvc_identification("herbert-terms") is None
+
+
+def test_get_model_dvc_identification_raises_value_error_without_md5(tmp_path):
+    (tmp_path / "herbert-terms.dvc").write_text("outs: []\n", encoding="utf-8")
+    repo = ProjectRepository(model_dir=tmp_path)
+
+    with pytest.raises(ValueError, match="md5"):
+        repo.get_model_dvc_identification("herbert-terms")
+
+
+def test_is_model_dvc_synced_true_for_unchanged_model(dvc_model_dir):
+    repo = ProjectRepository(model_dir=dvc_model_dir)
+
+    assert repo.is_model_dvc_synced("m1") is True
+
+
+def test_is_model_dvc_synced_false_after_model_changed_in_place(dvc_model_dir):
+    # someone retrained into the same folder without `dvc add`
+    (dvc_model_dir / "m1" / "weights.txt").write_text("v1", encoding="utf-8")
+    repo = ProjectRepository(model_dir=dvc_model_dir)
+
+    assert repo.is_model_dvc_synced("m1") is False
+
+
+def test_is_model_dvc_synced_ignores_changes_in_other_dvc_data(dvc_model_dir):
+    (dvc_model_dir / "m2" / "weights.txt").write_text("v1", encoding="utf-8")
+    repo = ProjectRepository(model_dir=dvc_model_dir)
+
+    assert repo.is_model_dvc_synced("m1") is True
+
+
+def test_is_model_dvc_synced_raises_value_error_without_dvc_file(tmp_path):
+    repo = ProjectRepository(model_dir=tmp_path)
+
+    with pytest.raises(ValueError, match="herbert-terms.dvc"):
+        repo.is_model_dvc_synced("herbert-terms")

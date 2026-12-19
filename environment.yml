@@ -52,4 +52,5 @@ dependencies:
       - pytest==9.1.1
       - pytest-mock==3.17.0
       - dvc[gdrive]==3.67.1
+      - pyyaml==6.0.3  # read models/*.dvc (ProjectRepository)
       - pyOpenSSL==24.2.1

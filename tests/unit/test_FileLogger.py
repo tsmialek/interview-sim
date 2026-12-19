@@ -1,7 +1,9 @@
 from datetime import datetime, timezone
+import json
 import random
 
-from log_runs import FileRunRepository, RunConfig
+from log_runs import FileRunRepository, HerbertConfig, RunConfig
+from utils import get_sha256
 
 
 def test_new_run_id_returns_proper_run_id(tmp_path, mocker):
@@ -24,3 +26,38 @@ def test_generate_config_id_ommits_field_order(default_run_config, tmp_path, moc
     mocker.patch.object(RunConfig, "model_dump", return_value=reversed_dict)
 
     assert repo._generate_config_id(default_run_config) == expected_id
+
+
+def test_generate_config_id_without_herbert_keeps_id_from_before_herbert(
+    default_run_config, tmp_path
+):
+    # configs saved before HerbertConfig existed must keep their config_id
+    repo = FileRunRepository(tmp_path)
+    dumped = default_run_config.model_dump(
+        mode="json", exclude={"config_id", "created_at", "herbert"}
+    )
+    id_before_herbert = get_sha256(json.dumps(dumped, sort_keys=True), length=8)
+
+    assert repo._generate_config_id(default_run_config) == id_before_herbert
+
+
+def test_generate_config_id_changes_with_herbert_model(default_run_config, tmp_path):
+    repo = FileRunRepository(tmp_path)
+    herbert = HerbertConfig(
+        model_path="models/herbert-terms",
+        model_md5="3f4f4515f9f711339985daf237a61ff2.dir",
+        aggregation_strategy="first",
+        min_score=0.5,
+    )
+    with_v0 = default_run_config.model_copy(update={"herbert": herbert})
+    with_v1 = default_run_config.model_copy(
+        update={"herbert": herbert.model_copy(update={"model_md5": "other.dir"})}
+    )
+
+    ids = {
+        repo._generate_config_id(default_run_config),
+        repo._generate_config_id(with_v0),
+        repo._generate_config_id(with_v1),
+    }
+
+    assert len(ids) == 3

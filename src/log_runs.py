@@ -61,6 +61,28 @@ class SlmConfig(BaseModel):
     temperature: float
 
 
+class HerbertConfig(BaseModel):
+    """Settings of the HerBERT term detector.
+
+    Only what is chosen at run time is listed. What lives inside the model
+    (labels, base model, weights) is identified by ``model_md5``, the directory
+    hash from ``models/herbert-terms.dvc``, so a retrained model produces a new
+    config instead of silently changing the meaning of an old one.
+
+    - model_path: model directory relative to the project root
+    - model_md5: ``outs[0].md5`` from the model's .dvc file
+    - aggregation_strategy: how the token-classification pipeline turns
+      sub-word tokens into words; the model was trained with labels on the
+      first sub-word token only, so "first" matches training
+    - min_score: detections with a lower pipeline score are dropped
+    """
+
+    model_path: str
+    model_md5: str
+    aggregation_strategy: Literal["simple", "first", "average", "max"]
+    min_score: float
+
+
 class DictionaryConfig(BaseModel):
     """Settings of the dictionary based correction.
 
@@ -124,6 +146,13 @@ class RunConfig(BaseModel):
     whisper: WhisperConfig
     dictionary: DictionaryConfig | None = None
     slm: SlmConfig | None = None
+    herbert: HerbertConfig | None = None
+
+
+# Sections added to RunConfig after runs were already saved. When such a section
+# is None it is left out of the config hash, so configs saved before it existed
+# keep their config_id.
+_HASH_OMIT_IF_NONE = {"herbert"}
 
 
 AudioSplit = Literal["dev", "test"]
@@ -421,12 +450,17 @@ class FileRunRepository(RunRepository):
         """Hash the config content into an 8 character id.
 
         ``config_id`` and ``created_at`` are excluded, and keys are sorted, so
-        the id depends only on the settings and not on field order.
+        the id depends only on the settings and not on field order. Sections
+        from ``_HASH_OMIT_IF_NONE`` are excluded while None, so adding a new
+        optional section does not change the id of older configs.
         """
-        config_json_string = json.dumps(
-            run_config.model_dump(mode="json", exclude={"config_id", "created_at"}),
-            sort_keys=True,
+        dumped = run_config.model_dump(
+            mode="json", exclude={"config_id", "created_at"}
         )
+        for field in _HASH_OMIT_IF_NONE:
+            if dumped.get(field) is None:
+                dumped.pop(field, None)
+        config_json_string = json.dumps(dumped, sort_keys=True)
 
         return get_sha256(config_json_string, length=8)
 
