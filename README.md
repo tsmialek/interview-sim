@@ -64,6 +64,8 @@ question = generate_question("Backend developer, .NET", client)
 
 Never put the key in code, notebooks or committed files. Calls send the answer transcript to OpenAI.
 
+#### Default model used in project is `gpt-6-luna`
+
 ## Data
 
 Recordings and annotations are versioned with [DVC](https://dvc.org/) and stored in a private Google Drive folder. Git keeps only the small `.dvc` pointer files. Recordings are personal data, so never commit them to Git.
