@@ -66,6 +66,30 @@ Never put the key in code, notebooks or committed files. Calls send the answer t
 
 #### Default model used in project is `gpt-6-luna`
 
+## Application
+
+The Gradio app covers the whole path: job description, question, recorded answer, assessment.
+
+1. Create or update the conda environment (see [Setup](#setup)).
+2. Set the OpenAI key (see [OpenAI API](#openai-api)). The app also reads `OPENAI_API_KEY` from a `.env` file in the project root, which Git ignores. Without a key you still get the transcript and fluency, but no generated question and no scores.
+3. Download the HerBERT model (see [DVC setup](#dvc-setup)). `dvc pull` without arguments also downloads the sample recordings:
+
+   ```bash
+   dvc pull models/herbert-terms.dvc
+   ```
+
+4. Start the app from the project root:
+
+   ```bash
+   python src/app.py
+   ```
+
+The browser opens at <http://127.0.0.1:7860>. The first start also downloads the Whisper model (about 1.6 GB).
+
+Record an answer with the microphone or upload a file, e.g. `data/audio/rec_005.wav`. Processing runs on the CPU and takes about 35-40 s for a 70 s answer. The recording stays on your computer; the transcript is sent to OpenAI for the assessment.
+
+Until `src/pipeline.py` is merged, the app uses `src/interim_pipeline.py`, which has the same interface.
+
 ## Data
 
 Recordings and annotations are versioned with [DVC](https://dvc.org/) and stored in a private Google Drive folder. Git keeps only the small `.dvc` pointer files. Recordings are personal data, so never commit them to Git.

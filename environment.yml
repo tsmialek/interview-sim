@@ -46,6 +46,9 @@ dependencies:
       - pydantic==2.14.1
       - openai==3.72.0
 
+      # UI; 6.17.3 is the last version that accepts huggingface-hub < 1.0 (whisperx, transformers)
+      - gradio==6.17.3
+
       # tooling
       - jupyterlab==4.6.4
       - ipykernel==7.4.0
