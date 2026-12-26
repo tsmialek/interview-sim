@@ -1,5 +1,5 @@
 from typing import Iterator, Protocol
-from faster_whisper.tokenizer import Tokenizer
+from faster_whisper.tokenizer import Tokenizer as WhisperTokenizer
 import re
 from rapidfuzz import fuzz
 from rapidfuzz.process import extractOne
@@ -125,6 +125,25 @@ def ensure_hotwords_fit(
         )
 
 
+
+def load_whisper_model(config: WhisperConfig) -> WhisperModel:
+    """Load Whisper and check that ``config.hotwords`` fit in its prompt.
+
+    Shared by the experiment runners and the end-to-end pipeline. Raises
+    ValueError (from ensure_hotwords_fit) when hotwords would be cut.
+    """
+    model = WhisperModel(
+        config.model, device=config.device, compute_type=config.compute_type
+    )
+    tokenizer = WhisperTokenizer(
+        model.hf_tokenizer,
+        model.model.is_multilingual,
+        task="transcribe",
+        language=config.language,
+    )
+    ensure_hotwords_fit(config.hotwords, tokenizer, model.max_length)
+    return model
+
 # Every correction step only PROPOSES replacements (list[Replacement]).
 # apply_replacements is the only function that changes the text.
 # None of these functions read files or know about run_id / RunRepository.
@@ -217,9 +236,7 @@ def looks_like_term(fragment: str, term: str, strict: bool = False) -> bool:
 
 
 def find_dictionary_detections(
-    text: str,
-    dictionary: pd.DataFrame,
-    config: DictionaryConfig,
+    text: str, dictionary: pd.DataFrame, rapidfuzz_threshold: float
 ) -> list[Detection]:
     """Variant 3: find every dictionary term in `text`, written correctly or not.
 
@@ -272,10 +289,7 @@ def find_dictionary_detections(
             if len(candidate) < MIN_FUZZY_LENGTH:
                 continue
             match = extractOne(
-                candidate,
-                aliases,
-                scorer=fuzz.ratio,
-                score_cutoff=config.rapidfuzz_threshold,
+                candidate, aliases, scorer=fuzz.ratio, score_cutoff=rapidfuzz_threshold
             )
             if match is not None:
                 detect(i, n, start, end, alias_terms[match[2]])

@@ -26,7 +26,7 @@ Ner = Callable[[str], list[dict[str, Any]]]
 
 # Punctuation the pipeline glues to the end of a word ("Jenkins," / "Next.js.").
 # Only the end is trimmed, so ".NET" and "Node.js" keep their dots.
-TRAILING_PUNCTUATION = ".,!?;:…)\"»"
+TRAILING_PUNCTUATION = '.,!?;:…)"»'
 
 
 def load_herbert(
@@ -128,7 +128,5 @@ def gate_detections(
         for d in dictionary
         if any(overlaps(d, h) for h in herbert)
     ]
-    herbert_only = [
-        h for h in herbert if not any(overlaps(h, d) for d in dictionary)
-    ]
+    herbert_only = [h for h in herbert if not any(overlaps(h, d) for d in dictionary)]
     return sorted(confirmed + herbert_only, key=lambda d: d.position)

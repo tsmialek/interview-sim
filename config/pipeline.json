@@ -1,0 +1,52 @@
+{
+  "whisper": {
+    "model": "large-v3-turbo",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": "pl",
+    "beam_size": 5,
+    "temperature": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "vad_filter": true,
+    "word_timestamps": true,
+    "initial_prompt": null,
+    "no_speech_threshold": null,
+    "log_prob_threshold": null,
+    "compression_ratio_threshold": null,
+    "hotwords": [
+      "pgvector",
+      "Vocare",
+      "RAG",
+      "feature",
+      "C#",
+      "Railway",
+      "Hangfire",
+      "Vercel",
+      "branch",
+      "Jira",
+      "merge request",
+      "CI/CD",
+      "PostgreSQL",
+      "cache",
+      "Kafka",
+      "hotfix"
+    ],
+    "hotwords_source": "manual: 1v dev errors"
+  },
+  "detector": "dictionary+herbert",
+  "rapidfuzz_threshold": 80.0,
+  "herbert": {
+    "model_path": "models/herbert-terms",
+    "model_md5": "3f4f4515f9f711339985daf237a61ff2.dir",
+    "aggregation_strategy": "first",
+    "min_score": 0.5
+  },
+  "corrector": "none",
+  "llm_model": "gpt-6-luna"
+}

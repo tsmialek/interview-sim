@@ -2,8 +2,6 @@ import time
 from typing import Callable
 
 import pandas as pd
-from faster_whisper import WhisperModel
-from faster_whisper.tokenizer import Tokenizer
 
 from constants import KEY_PROJECT_PACKAGES
 from herbert_detector import Ner, find_herbert_detections, gate_detections, load_herbert
@@ -19,12 +17,12 @@ from log_runs import (
 from process import (
     apply_replacements,
     build_hotwords,
-    ensure_hotwords_fit,
+    load_whisper_model,
     build_dictionary_replacements,
     find_dictionary_detections,
     transcribe,
 )
-from project_data import ProjectRepository
+from project_data import ProjectRepository, require_synced_model
 from validate_data import find_missing_hidden_terms
 
 HOTWORDS_SOURCE = "data/hotwords.txt (terms v1 gets wrong on dev)"
@@ -41,19 +39,7 @@ def run_variant_first(
     config_id = run_repo.save_config(config)
     recordings = project_repo.get_recordings(split)
 
-    whisper_model = WhisperModel(
-        config.whisper.model,
-        device=config.whisper.device,
-        compute_type=config.whisper.compute_type,
-    )
-
-    tokenizer = Tokenizer(
-        whisper_model.hf_tokenizer,
-        whisper_model.model.is_multilingual,
-        task="transcribe",
-        language=config.whisper.language,
-    )
-    ensure_hotwords_fit(config.whisper.hotwords, tokenizer, whisper_model.max_length)
+    whisper_model = load_whisper_model(config.whisper)
 
     with run_repo.start_run(
         config_id=config_id, split=split, key_packages=key_packages
@@ -168,8 +154,8 @@ def run_variant_third(
             start = time.perf_counter()
             detections = find_dictionary_detections(
                 text=text,
-                config=dictionary_config,
                 dictionary=dictionary,
+                rapidfuzz_threshold=dictionary_config.rapidfuzz_threshold,
             )
             replacements = build_dictionary_replacements(detections)
             final_text = apply_replacements(text, replacements)
@@ -232,18 +218,7 @@ def run_variant_fifth_a(
     parent, source_run = _source_of_correction(config, split, run_repo)
     dictionary, dictionary_config = _dictionary_for_detection(config, project_repo)
 
-    if project_repo.get_model_path(HERBERT_MODEL) is None:
-        raise ValueError(
-            f"Model {HERBERT_MODEL} not found, run: dvc pull models/{HERBERT_MODEL}.dvc"
-        )
-    if not project_repo.is_model_dvc_synced(HERBERT_MODEL):
-        raise ValueError(
-            f"Model {HERBERT_MODEL} on disk differs from models/{HERBERT_MODEL}.dvc "
-            "(retrained in place?): run dvc pull, or dvc add the new model"
-        )
-    model_md5 = project_repo.get_model_dvc_identification(HERBERT_MODEL)
-    if model_md5 is None:
-        raise ValueError(f"models/{HERBERT_MODEL}.dvc not found")
+    model_md5 = require_synced_model(project_repo, HERBERT_MODEL)
 
     herbert_config = config.herbert.model_copy(
         update={"model_path": f"models/{HERBERT_MODEL}", "model_md5": model_md5}
@@ -271,7 +246,9 @@ def run_variant_fifth_a(
 
             start = time.perf_counter()
             dictionary_detections = find_dictionary_detections(
-                text=text, config=dictionary_config, dictionary=dictionary
+                text=text,
+                dictionary=dictionary,
+                rapidfuzz_threshold=dictionary_config.rapidfuzz_threshold,
             )
             herbert_detections = find_herbert_detections(
                 text, ner, herbert_config.min_score
