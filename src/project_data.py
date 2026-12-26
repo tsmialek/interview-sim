@@ -165,3 +165,22 @@ class ProjectRepository:
         hidden_terms_txt = ",".join(sorted(self.get_hidden_terms()))
 
         return get_sha256(hidden_terms_txt)
+
+
+def require_synced_model(project_repo: ProjectRepository, name: str) -> str:
+    """Return the DVC hash of model `name` after checking it can be used.
+
+    Raises ValueError with the command to run when the model was not pulled,
+    differs from its .dvc file (e.g. retrained in place) or has no .dvc file.
+    """
+    if project_repo.get_model_path(name) is None:
+        raise ValueError(f"Model {name} not found, run: dvc pull models/{name}.dvc")
+    if not project_repo.is_model_dvc_synced(name):
+        raise ValueError(
+            f"Model {name} on disk differs from models/{name}.dvc "
+            "(retrained in place?): run dvc pull, or dvc add the new model"
+        )
+    model_md5 = project_repo.get_model_dvc_identification(name)
+    if model_md5 is None:
+        raise ValueError(f"models/{name}.dvc not found")
+    return model_md5

@@ -17,7 +17,7 @@ def test_find_dictionary_detections_finds_correctly_written_term(
     dictionary = make_dictionary({"Docker": ["dołker"]})
     text = "Często korzystam z Dockerem"
 
-    result = find_dictionary_detections(text, dictionary, default_dictionary_config)
+    result = find_dictionary_detections(text, dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert result == [
         Detection(text="Dockerem", position=19, base_term="Docker", source="dictionary")
@@ -30,7 +30,7 @@ def test_find_dictionary_detections_finds_misspelled_term_by_alias(
     dictionary = make_dictionary({"Jira": ["dżira", "dżirze"]})
     text = "pracuję w dżirze"
 
-    result = find_dictionary_detections(text, dictionary, default_dictionary_config)
+    result = find_dictionary_detections(text, dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert result == [
         Detection(text="dżirze", position=10, base_term="Jira", source="dictionary")
@@ -44,7 +44,7 @@ def test_find_dictionary_detections_prefers_longer_window(default_dictionary_con
     )
     text = "mamy feature flagę na to"
 
-    result = find_dictionary_detections(text, dictionary, default_dictionary_config)
+    result = find_dictionary_detections(text, dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert [(d.text, d.base_term) for d in result] == [
         ("feature flagę", "feature flag")
@@ -57,7 +57,7 @@ def test_find_dictionary_detections_prefers_longer_alias(default_dictionary_conf
     )
     text = "wrzuciłem pul rikłest do review"
 
-    result = find_dictionary_detections(text, dictionary, default_dictionary_config)
+    result = find_dictionary_detections(text, dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert [(d.text, d.base_term) for d in result] == [("pul rikłest", "pull request")]
 
@@ -70,7 +70,7 @@ def test_find_dictionary_detections_term_goes_before_longer_alias(
     dictionary = make_dictionary({"frontend": ["front end"]})
     text = "backend i a frontend"
 
-    result = find_dictionary_detections(text, dictionary, default_dictionary_config)
+    result = find_dictionary_detections(text, dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert result == [
         Detection(
@@ -84,7 +84,7 @@ def test_find_dictionary_detections_short_word_is_not_fuzzy_matched(
 ):
     dictionary = make_dictionary({"stack": ["stak"]})
 
-    result = find_dictionary_detections("no tak", dictionary, default_dictionary_config)
+    result = find_dictionary_detections("no tak", dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert result == []
 
@@ -95,7 +95,7 @@ def test_find_dictionary_detections_window_does_not_cross_punctuation(
     dictionary = make_dictionary({"pull request": ["pul rikłest"]})
     text = "to był pul, rikłest"
 
-    result = find_dictionary_detections(text, dictionary, default_dictionary_config)
+    result = find_dictionary_detections(text, dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert result == []
 
@@ -113,7 +113,7 @@ def test_find_dictionary_detections_positions_point_at_text_and_do_not_overlap(
     )
     text = "Na Jirze mam ticket, potem dokera i pull requesty, a CI/CD stoi."
 
-    result = find_dictionary_detections(text, dictionary, default_dictionary_config)
+    result = find_dictionary_detections(text, dictionary, default_dictionary_config.rapidfuzz_threshold)
 
     assert [d.base_term for d in result] == ["Jira", "Docker", "pull request", "CI/CD"]
     for detection in result:

@@ -28,7 +28,7 @@ class OpenAiClient:
             model=self.model,
             instructions=system,
             input=user,
-            text={"format": text_format},
+            text={"format": text_format},  # type: ignore
         )
         return response.output_text
 
